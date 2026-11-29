@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3d1c5c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Light of Advent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Light of Advent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* Layout: one centered column on a phone (two columns on a wide or unfolded screen).
+   The wreath sits at the top of the today card; prayers open in a sheet.
+   Colors: Advent violet, rose, gold, evergreen and candlelight. */
+:root{
+  --bg:#f6f1ea;            /* warm parchment */
+  --paper:#fffdf9;
+  --ink:#231f2e;
+  --muted:#6a6475;
+  --line:#e4dccf;
+  --violet:#5b2d86;        /* Advent violet */
+  --violet-soft:#ede5f5;
+  --rose:#b94f78;          /* Gaudete rose, deep enough for text */
+  --rose-deep:#8e3358;
+  --rose-light:#e9a3bc;
+  --rose-soft:#f7dde7;
+  --green:#2f5c40;
+  --glow:rgba(247,183,51,.5);
+  --bud:#ece6da;
+  --bud-edge:#b3aa9a;
+  --gold:#c9a24a; --gold-text:#94701c;   /* deeper gold so text stays readable in light mode */
+  --gold-ink:#6f5418;
+  --gold-soft:#f4e9cb;
+  --shadow:0 1px 2px rgba(35,31,46,.06),0 8px 24px rgba(35,31,46,.07);
+  --note:#fbf0da; --note-ink:#6a5520;
+  --wreath-bg:radial-gradient(ellipse at 50% 70%,#f6ead2 0%,rgba(246,234,210,0) 70%);
+  --f-display:"Cormorant Garamond","EB Garamond",Garamond,Georgia,serif;
+  --f-body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+  --f-ui:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#130f1d; --paper:#1d1729; --ink:#ece8f2; --muted:#a69fb4; --line:#322a42;
+  --violet:#c3a3ea; --violet-soft:#2c2140; --rose:#e47fa2; --rose-deep:#b4557a; --rose-light:#f2a9c2; --rose-soft:#4a2638; --green:#7fb08c;
+  --glow:rgba(255,190,80,.55); --bud:#272036; --bud-edge:#5f5672;
+  --gold:#d7b462; --gold-text:#d7b462; --gold-ink:#2b2008; --gold-soft:#3a3018; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+  --note:#2c2614; --note-ink:#e6d39c; --wreath-bg:radial-gradient(ellipse at 50% 70%,rgba(255,190,90,.13) 0%,rgba(255,190,90,0) 70%); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#130f1d; --paper:#1d1729; --ink:#ece8f2; --muted:#a69fb4; --line:#322a42;
+  --violet:#c3a3ea; --violet-soft:#2c2140; --rose:#e47fa2; --rose-deep:#b4557a; --rose-light:#f2a9c2; --rose-soft:#4a2638; --green:#7fb08c;
+  --glow:rgba(255,190,80,.55); --bud:#272036; --bud-edge:#5f5672;
+  --gold:#d7b462; --gold-text:#d7b462; --gold-ink:#2b2008; --gold-soft:#3a3018; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+  --note:#2c2614; --note-ink:#e6d39c; --wreath-bg:radial-gradient(ellipse at 50% 70%,rgba(255,190,90,.13) 0%,rgba(255,190,90,0) 70%); color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px;display:flex;flex-direction:column;gap:20px}
+.main{display:flex;flex-direction:column;gap:20px}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+@media (min-width:640px){
+  .wrap{max-width:1040px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+  .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
+
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.eyebrow{font-family:var(--f-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:500}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(30px,8vw,42px);line-height:1.05;margin:4px 0 0;text-wrap:balance;color:var(--violet)}
+.theme-btn{flex:none;min-width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--paper);font-family:var(--f-ui);font-size:13px;padding:0 14px;color:var(--muted)}
+.install-btn{display:inline-flex;align-items:center;gap:6px;color:var(--paper);background:var(--violet);border-color:var(--violet);font-weight:500;padding:0 14px}
+.lock-btn{padding:0;width:44px;display:grid;place-items:center;color:var(--violet)}
+.head-btns{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+
+/* mode switch */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:4px;box-shadow:var(--shadow)}
+.modes button{min-height:46px;border:none;border-radius:99px;background:none;font-family:var(--f-ui);font-size:15px;font-weight:500;color:var(--muted);transition:background .2s,color .2s}
+.modes button[aria-pressed="true"]{background:var(--violet);color:var(--paper)}
+
+.card{background:var(--paper);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.card h2{font-family:var(--f-display);font-weight:600;font-size:25px;margin:0;line-height:1.15}
+.label{font-family:var(--f-ui);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.intent-text{font-family:var(--f-display);font-size:22px;line-height:1.3;font-style:italic;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.intent-text.empty{color:var(--muted)}
+.intent-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.meta{font-family:var(--f-ui);font-size:13px;color:var(--muted)}
+textarea{width:100%;box-sizing:border-box;min-height:96px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;padding:10px 12px}
+.link-btn{background:none;border:none;color:var(--violet);font-family:var(--f-ui);font-size:14px;font-weight:500;padding:8px 2px;min-height:40px}
+.link-row{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}
+
+/* today card */
+.today-set{font-family:var(--f-display);font-weight:600;font-size:30px;line-height:1.1;margin:0;color:var(--violet)}
+.today-why{font-style:italic;color:var(--muted);margin:0;font-size:16px}
+.count-text{font-family:var(--f-ui);font-size:15px;font-weight:500}
+
+.note{background:var(--note);color:var(--note-ink);border-radius:12px;padding:12px 14px;font-size:16px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-family:var(--f-ui);font-size:15px;font-weight:500;padding:10px 14px;line-height:1.25}
+.btn.primary{background:var(--violet);border-color:var(--violet);color:var(--paper)}
+.btn.rose{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.sync{font-family:var(--f-ui);font-size:12px;color:var(--muted);text-align:center}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:12px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:82px}
+.stat b{font-family:var(--f-display);font-weight:700;font-size:30px;line-height:1;color:var(--violet)}
+.stat span{font-family:var(--f-ui);font-size:12px;color:var(--muted);margin-top:4px;line-height:1.25}
+.stat.hl b{color:var(--rose)}
+
+/* calendar */
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-head h2{text-align:center;flex:1}
+.cal-nav{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font-family:var(--f-ui);font-size:20px;line-height:1;color:var(--violet)}
+.cal-nav:disabled{opacity:.3;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-wd{font-family:var(--f-ui);font-size:11.5px;color:var(--muted);text-align:center;padding:2px 0;letter-spacing:.04em}
+.cal-d{position:relative;aspect-ratio:1;min-height:38px;border:none;border-radius:50%;background:none;font-family:var(--f-ui);font-size:14px;font-weight:500;color:var(--ink);display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent}
+.cal-d.p1{background:var(--rose-soft);color:var(--rose-deep)}
+.cal-d.p2{background:var(--rose);color:#fff}
+.cal-d.today{box-shadow:inset 0 0 0 2px var(--violet)}
+.cal-d.future{color:var(--muted);opacity:.45;cursor:default}
+.cal-d .st{position:absolute;top:-2px;right:-1px;width:13px;height:13px}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-family:var(--f-ui);font-size:12px;color:var(--muted)}
+.cal-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+:root[data-theme="dark"] .cal-d.p1{color:var(--rose-light)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cal-d.p1{color:var(--rose-light)}}
+
+/* achievements */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 8px}
+.badge{border:none;background:none;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;-webkit-tap-highlight-color:transparent}
+.badge svg{width:68px;height:68px;overflow:visible}
+.badge .b-name{font-family:var(--f-display);font-weight:600;font-size:16px;line-height:1.15}
+.badge .b-sub{font-family:var(--f-ui);font-size:11.5px;color:var(--muted);line-height:1.3}
+.badge.locked .b-name{color:var(--muted)}
+.medal .m-bg{fill:var(--gold)}
+.medal .m-ring{fill:none;stroke:var(--gold-ink);stroke-opacity:.5;stroke-width:1.2}
+.medal .m-ink{fill:#6f5418}
+.medal .m-inks{fill:none;stroke:#6f5418;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.medal .m-txt{fill:#6f5418;font-family:var(--f-display);font-weight:700;text-anchor:middle}
+.medal .m-rose{fill:#b8324f;stroke:#86203a;stroke-width:.8}
+.medal .m-rosei{fill:#e57f93;stroke:#86203a;stroke-width:.6}
+.medal .m-leaf{fill:#5f7f5e}
+.medal.locked .m-bg{fill:var(--bud)}
+.medal.locked .m-ring{stroke:var(--bud-edge);stroke-opacity:1}
+.medal.locked .m-ink,.medal.locked .m-txt,.medal.locked .m-leaf{fill:var(--bud-edge)}
+.medal.locked .m-inks{stroke:var(--bud-edge)}
+.medal.locked .m-rose,.medal.locked .m-rosei{fill:var(--bud);stroke:var(--bud-edge)}
+.medal .m-lock{fill:var(--muted)}
+.medal .m-lock-s{fill:none;stroke:var(--muted);stroke-width:2.4}
+.badge-big svg{width:132px;height:132px;overflow:visible;display:block;margin:6px auto 4px;animation:medalin .8s cubic-bezier(.2,.9,.25,1.3)}
+@keyframes medalin{0%{transform:scale(.3) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+
+.hist-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.hist-item{display:flex;gap:12px;align-items:center;padding:14px 2px;border-top:1px solid var(--line)}
+.hist-item:last-child{border-bottom:1px solid var(--line)}
+.hist-body{flex:1;min-width:0}
+.hist-intent{font-family:var(--f-display);font-size:19px;font-style:italic;line-height:1.25;overflow-wrap:anywhere;margin:0}
+.bar{height:6px;border-radius:3px;background:var(--bud);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--rose);border-radius:3px}
+.chip{display:inline-block;font-family:var(--f-ui);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--violet-soft);color:var(--violet);margin-right:6px}
+.chip.done{background:var(--rose);color:#fff}
+.empty-hist{color:var(--muted);font-style:italic;font-size:16px}
+
+/* overlays */
+.overlay{position:fixed;inset:0;background:rgba(10,15,25,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--paper);color:var(--ink);width:100%;max-width:720px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;box-sizing:border-box;padding:18px max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));box-shadow:0 -10px 40px rgba(0,0,0,.2);overscroll-behavior:contain}
+.sheet h3{font-family:var(--f-display);font-weight:600;font-size:26px;margin:0;line-height:1.15}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-18px;background:var(--paper);padding:6px 0 10px;z-index:1}
+.close{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font-size:22px;line-height:1;flex:none}
+.pray-intent{background:var(--violet-soft);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.pray-intent p{margin:4px 0 0;font-family:var(--f-display);font-style:italic;font-size:19px;line-height:1.3;white-space:pre-wrap;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer;font-family:var(--f-display);font-size:21px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary .n{flex:none;width:28px;height:28px;border-radius:14px;border:1px solid var(--gold);color:var(--gold-ink);background:var(--gold);font-family:var(--f-ui);font-size:13px;display:grid;place-items:center}
+summary::after{content:"+";margin-left:auto;font-family:var(--f-ui);font-size:22px;color:var(--muted)}
+details[open] > summary::after{content:"–"}
+.prayer{font-size:18.5px;line-height:1.7;max-width:62ch;padding:0 2px 18px}
+.prayer p{margin:0 0 .8em}
+.prayer .rub{font-family:var(--f-ui);font-size:13px;color:var(--muted);letter-spacing:.02em;line-height:1.55}
+.prayer ol{padding-left:22px;margin:0 0 .8em}
+.prayer h4{font-family:var(--f-ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin:14px 0 4px;font-weight:600}
+.dialog{border-radius:20px;margin:0 auto}
+.dialog .row{display:flex;gap:10px;margin-top:14px}
+.dialog .row .btn{flex:1}
+.popup-day{font-family:var(--f-display);font-size:25px;font-weight:600;line-height:1.2}
+.check{display:flex;align-items:center;gap:10px;min-height:48px;font-family:var(--f-ui);font-size:15px}
+.check input{width:22px;height:22px;accent-color:var(--violet)}
+.r-list{list-style:none;margin:10px 0 0;padding:0}
+.r-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0}
+.r-list li:last-child{border-bottom:1px solid var(--line)}
+.r-list .r-main{font-family:var(--f-body);font-size:17px;line-height:1.3}
+.r-list .r-sub{font-family:var(--f-ui);font-size:12.5px;color:var(--muted)}
+.done-box{margin:8px 0 14px;background:var(--gold-soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.done-box p{margin:0;font-family:var(--f-display);font-weight:600;font-size:21px;color:var(--gold-ink)}
+:root[data-theme="dark"] .done-box p{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .done-box p{color:var(--gold)}}
+.done-box .btn{min-height:46px}
+.nov-info{background:var(--gold-soft);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-family:var(--f-ui);font-size:14px;line-height:1.45}
+.nov-info b{font-family:var(--f-display);font-size:20px;font-weight:600;display:block}
+
+.petal-fall{position:fixed;top:-30px;width:14px;height:18px;border-radius:70% 0 70% 0;background:var(--rose);opacity:.9;z-index:140;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot));opacity:.2}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);font-family:var(--f-ui);font-size:14px;padding:10px 16px;border-radius:99px;z-index:150;max-width:calc(100% - 32px);text-align:center}
+.head-left{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0}
+.head-right{display:flex;align-items:center;gap:8px;flex:none}
+.fs-ctl{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:var(--bg);padding:3px;gap:2px}
+.fs-ctl button{width:38px;height:36px;border:none;border-radius:99px;background:none;color:var(--ink);font-family:var(--f-display);font-weight:600;line-height:1;display:grid;place-items:center}
+.fs-ctl button:active{background:var(--violet-soft)}
+.fs-ctl button:disabled{opacity:.35;cursor:default}
+.fs-a{font-size:16px}.fs-A{font-size:24px}
+/* prayer text size, set by the a / A buttons */
+#prayBody{--ps:1}
+#prayBody .prayer{font-size:calc(18.5px*var(--ps))}
+#prayBody .prayer .rub{font-size:calc(13px*var(--ps))}
+#prayBody .prayer h4{font-size:calc(12px*var(--ps))}
+#prayBody > details > summary{font-size:calc(21px*var(--ps))}
+#prayBody details.myst > summary{font-size:calc(18.5px*var(--ps))}
+#prayBody .verses{font-size:calc(17px*var(--ps))}
+#prayBody .pray-intent p{font-size:calc(19px*var(--ps))}
+.lang-btn{display:inline-flex;align-items:center;gap:2px;min-height:40px;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--bg)}
+.lang-btn span{font-family:var(--f-ui);font-size:13px;font-weight:600;letter-spacing:.04em;padding:6px 11px;border-radius:99px;color:var(--muted);transition:background .2s,color .2s}
+.lang-btn[data-lang="en"] span[data-l="en"],.lang-btn[data-lang="la"] span[data-l="la"]{background:var(--violet);color:var(--paper)}
+/* PIN lock */
+body.locked .wrap,body.locked .overlay{filter:blur(18px);pointer-events:none;user-select:none}
+.lock{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(120,135,160,.35);background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lock-card{background:var(--paper);border-radius:24px;box-shadow:0 20px 60px rgba(10,15,25,.28);width:100%;max-width:340px;padding:26px 22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lock-medal{width:56px;height:56px;display:block}
+.lock-card h2{font-family:var(--f-display);font-weight:600;font-size:26px;margin:8px 0 0}
+.noscript-note{font-family:var(--f-ui);font-size:14px;line-height:1.45;color:var(--rose);background:var(--note);border-radius:10px;padding:10px 12px;margin:6px 0 0}
+.lock-msg{font-family:var(--f-ui);font-size:14px;color:var(--muted);min-height:20px;margin:0}
+.lock-msg.err{color:var(--rose)}
+.dots{display:flex;gap:16px;margin:14px 0 18px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--violet);box-sizing:border-box;transition:background .15s}
+.dots i.on{background:var(--violet)}
+.dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}
+.keypad button{width:72px;height:72px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-family:var(--f-ui);font-size:26px;font-weight:500}
+.keypad button:active{background:var(--violet-soft)}
+.keypad .ghost{border:none;background:none;font-size:15px;color:var(--muted)}
+.lock-foot{display:flex;gap:16px;justify-content:center;margin-top:8px;min-height:40px}
+@media (max-height:600px){.keypad{grid-template-columns:repeat(3,60px);gap:8px}.keypad button{width:60px;height:60px;font-size:22px}.lock-card{padding:16px}}
+.site-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 5px;text-align:center;font-family:var(--f-ui);font-size:12px;letter-spacing:0;color:var(--muted);padding-top:12px;border-top:1px solid var(--line)}
+.install-steps{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:st}
+.install-steps li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.5;counter-increment:st}
+.install-steps li::before{content:counter(st);flex:none;width:28px;height:28px;border-radius:14px;background:var(--gold);color:var(--gold-ink);font-family:var(--f-ui);font-size:13px;font-weight:600;display:grid;place-items:center;margin-top:1px}
+.install-steps svg{vertical-align:-3px;color:var(--violet)}
+.j-head{font-family:var(--f-ui);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:14px 0 2px}
+.j-list{list-style:none;margin:0;padding:0}
+.j-item{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:4px}
+.j-text{font-family:var(--f-display);font-size:19px;font-style:italic;line-height:1.3;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.j-item.done .j-text{color:var(--muted)}
+.j-actions{display:flex;flex-wrap:wrap;gap:0 16px}
+.j-actions .link-btn{min-height:36px;padding:4px 0}
+.j-empty{color:var(--muted);font-style:italic;font-size:16px;margin:6px 0}
+.pick-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pick-chips button{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:8px 12px;font-family:var(--f-body);font-style:italic;font-size:16px;line-height:1.3;max-width:100%;text-align:left;overflow-wrap:anywhere;color:var(--ink)}
+.pick-chips button.sel{border-color:var(--violet);background:var(--violet-soft)}
+@media (max-width:430px){.install-btn span{display:none}.install-btn{padding:0;width:44px;justify-content:center}}
+@media (max-width:360px){.head-btns{gap:6px}.head-btns .theme-btn{min-width:40px;height:40px}.head-btns .lock-btn{width:40px}.stats{gap:6px}.stat b{font-size:26px}}
+.refl-star{fill:var(--gold);stroke:var(--gold-ink);stroke-width:1;stroke-linejoin:round}
+.refl-preview{margin-top:12px;background:var(--bg);border-radius:12px;padding:10px 14px;max-height:180px;overflow:auto}
+.refl-preview .label{display:inline-flex;align-items:center;gap:6px}
+.refl-preview p{margin:4px 0 0;font-family:var(--f-display);font-style:italic;font-size:18px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea.notepad{min-height:224px;line-height:32px;padding:4px 12px;margin-top:6px;background-color:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--line) 31px,var(--line) 32px);background-position:0 4px;background-attachment:local}
+/* prayers written in lines (St. Joseph): centered, each line kept whole where it fits and wrapped evenly where it doesn’t */
+.prayer p.lines{text-align:center}
+.prayer p.lines span{display:block;text-wrap:balance}
+.intent-insert{color:var(--violet);font-style:italic}
+.site-foot a{color:var(--violet);text-decoration:none;font-weight:500}
+.site-foot a:hover{text-decoration:underline}
+.site-foot .mail-link{display:inline-grid;place-items:center;min-width:24px;min-height:32px}
+/* gold for finished parts of the prayers */
+#prayBody > details.sec-done > summary{color:var(--gold-text)}
+#prayBody > details.sec-done > summary .n{background:var(--gold);box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--gold)}
+#prayBody > details.sec-done > .prayer,#prayBody > details.sec-done > .prayer :is(p,li,h4,strong,em,span,summary,ol){color:var(--gold-text)!important;transition:color .4s}
+
+
+/* ---------- Light of Advent ---------- */
+.eyebrow{color:var(--rose)}
+.wreath-box{position:relative;margin:-4px -6px 0;background:var(--wreath-bg);border-radius:14px}
+.wreath{display:block;width:100%;height:auto;max-height:46vh;overflow:visible;-webkit-tap-highlight-color:transparent;user-select:none}
+.wreath .cand{cursor:pointer}
+.wreath .cand:focus{outline:none}
+.wreath .cand:focus-visible .hit{stroke:var(--violet);stroke-width:2;stroke-dasharray:4 3}
+.wreath .hit{fill:transparent}
+.wreath .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 3.2s ease-in-out infinite}
+.wreath .glow{transform-box:fill-box;transform-origin:50% 50%;animation:glowp 3.2s ease-in-out infinite}
+.wreath .lighting .fl,.wreath .lighting .glow{animation:lightup .9s cubic-bezier(.2,.9,.3,1.2) both}
+.wreath .next .wick{stroke:var(--gold);stroke-width:2.2}
+.wreath .next .hint{animation:nbpulse 2.4s ease-in-out infinite}
+@keyframes flicker{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(.96,1.05) rotate(-1.5deg)}50%{transform:scale(1.03,.97) rotate(1deg)}75%{transform:scale(.98,1.03) rotate(-.6deg)}}
+@keyframes glowp{0%,100%{opacity:.9}50%{opacity:.7}}
+@keyframes lightup{0%{transform:scale(.1);opacity:0}100%{transform:none;opacity:1}}
+@keyframes nbpulse{0%,100%{opacity:.35}50%{opacity:1}}
+.wreath-cap{text-align:center;font-family:var(--f-ui);font-size:13px;color:var(--muted);margin:-2px 0 0;min-height:20px}
+.today-set{color:var(--violet)}
+@media (max-width:380px){header{flex-wrap:wrap}header h1{white-space:nowrap;font-size:30px}}
+.today-set.gaudete{color:var(--rose)}
+.today-status{display:flex;align-items:center;gap:8px;font-family:var(--f-ui);font-size:15px;font-weight:500;min-height:30px}
+.today-status svg{width:22px;height:22px;flex:none}
+.today-status.done{color:var(--gold-text)}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Advent calendar */
+.cal-d.sun{box-shadow:inset 0 0 0 1.6px var(--violet)}
+.cal-d.gaud{box-shadow:inset 0 0 0 1.6px var(--rose)}
+.cal-d.p1{background:var(--violet);color:var(--paper)}
+.cal-d.p1.gaud{background:var(--rose);color:#fff}
+.cal-d.today{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--gold)}
+.cal-d.xmas{color:var(--gold-text);font-weight:600}
+.cal-d.xmas.p1{background:var(--gold);color:var(--gold-ink)}
+.cal-d.pad{visibility:hidden}
+.cal-d .mo{position:absolute;bottom:-1px;left:0;right:0;font-size:9px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+:root[data-theme="dark"] .cal-d.p1{color:#1d1729}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cal-d.p1{color:#1d1729}}
+.cal-d.p1 .mo{opacity:.9}
+.cal-wk{font-family:var(--f-ui);font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;grid-column:1/-1;margin:4px 0 -2px}
+.bar i{background:var(--violet)}
+.chip{background:var(--violet-soft);color:var(--violet)}
+.chip.done{background:var(--gold);color:var(--gold-ink)}
+.hist-intent{font-style:normal;font-weight:600}
+/* prayers */
+.prayer .ln{margin:0 0 .8em}
+.role{display:inline-block;font-family:var(--f-ui);font-size:calc(11px*var(--ps,1));letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--violet);margin-right:8px;vertical-align:1px}
+.role.all{color:var(--rose)}
+.vr{font-family:var(--f-ui);font-weight:600;color:var(--rose);margin-right:6px}
+.ref-line{font-family:var(--f-ui);font-size:calc(13px*var(--ps,1));color:var(--muted);margin:0 0 6px!important}
+.sum-sub{display:block;font-family:var(--f-ui);font-size:12.5px;font-weight:400;color:var(--muted);letter-spacing:.02em}
+summary .st-t{min-width:0}
+.fam-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.mode-pill{display:inline-flex;align-items:center;gap:2px;min-height:40px;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--bg)}
+.mode-pill button{border:none;background:none;font-family:var(--f-ui);font-size:13px;font-weight:600;letter-spacing:.04em;padding:6px 12px;border-radius:99px;color:var(--muted);min-height:34px}
+.mode-pill button[aria-pressed="true"]{background:var(--violet);color:var(--paper)}
+.day-info{background:var(--violet-soft);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-family:var(--f-ui);font-size:14px;line-height:1.45}
+.day-info b{font-family:var(--f-display);font-size:21px;font-weight:600;display:block;color:var(--violet)}
+.day-info.gaudete{background:var(--rose-soft)}.day-info.gaudete b{color:var(--rose)}
+.wreath-mini{max-width:340px;margin:0 auto 6px}
+.count15{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 6px}
+.c15{width:38px;height:44px;border:none;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+.c15 svg{width:100%;height:100%;overflow:visible;display:block}
+.c15 .cb{fill:transparent;stroke:var(--bud-edge);stroke-width:1.6}
+.c15 .cf{fill:transparent;stroke:var(--bud-edge);stroke-width:1.2;stroke-dasharray:2 2}
+.c15.on .cb{fill:var(--violet);stroke:var(--violet)}
+.c15.on .cf{fill:#f7b733;stroke:#e08a1e;stroke-dasharray:none;filter:drop-shadow(0 0 3px var(--glow))}
+.c15.gold .cb{fill:var(--gold);stroke:var(--gold)}
+.c15.pop svg{animation:lightup .45s cubic-bezier(.2,.9,.25,1.3)}
+.c15-n{font-family:var(--f-ui);font-size:13px;color:var(--muted)}
+.prev-note{background:var(--note);color:var(--note-ink);border-radius:12px;padding:10px 14px;font-family:var(--f-ui);font-size:14px;margin-bottom:12px}
+/* medals */
+.medal .m-vio{fill:#5b2d86;stroke:#3d1c5c;stroke-width:.6}
+.medal .m-rose{fill:#d9849f;stroke:#8e3358;stroke-width:.6}
+.medal .m-white{fill:#fbf6ea;stroke:#8a7a5a;stroke-width:.6}
+.medal .m-flame{fill:#fff4c9;stroke:#e08a1e;stroke-width:.8}
+.medal .m-leaf{fill:#2f5c40}
+.medal .m-leaf2{fill:#4f8a5c}
+.medal .m-star{fill:#fff4c9;stroke:#6f5418;stroke-width:.7;stroke-linejoin:round}
+.medal.locked .m-vio,.medal.locked .m-rose,.medal.locked .m-white,.medal.locked .m-flame,.medal.locked .m-star{fill:var(--bud);stroke:var(--bud-edge)}
+.medal.locked .m-leaf,.medal.locked .m-leaf2{fill:var(--bud-edge)}
+/* celebration: soft sparks of candlelight */
+.spark{position:fixed;top:-20px;width:9px;height:9px;border-radius:50%;background:#f7c45a;box-shadow:0 0 10px 3px rgba(247,183,51,.55);z-index:140;pointer-events:none;animation:fall linear forwards}
+.spark.v{background:#b48ee0;box-shadow:0 0 10px 3px rgba(150,100,210,.45)}
+.spark.r{background:#eaa0bb;box-shadow:0 0 10px 3px rgba(220,120,160,.45)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">The Advent Wreath</div>
+      <h1>Light of Advent</h1>
+    </div>
+    <div class="head-btns">
+      <button class="theme-btn install-btn" id="installBtn" hidden aria-label="Install this app on your home screen">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span>Install</span>
+      </button>
+      <button class="theme-btn lock-btn" id="lockNowBtn" aria-label="Lock the page" title="Lock">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button class="theme-btn lock-btn" id="journalBtn" aria-label="Open intentions journal" title="Intentions journal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2.5v3M15 2.5v3M9 11h6M9 15h4"/></svg>
+      </button>
+      <button class="theme-btn" id="themeBtn" aria-label="Change light or dark mode">Auto</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="col">
+      <section class="card" id="todayCard" aria-live="polite"></section>
+      <section class="card" id="intentCard"></section>
+      <div class="note" id="dailyNote" hidden></div>
+      <section class="card" id="statsCard">
+        <h2 id="statsTitle">This Advent</h2>
+        <div class="stats" id="stats"></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card" id="calCard"></section>
+      <section class="card">
+        <h2>Your Advents</h2>
+        <ul class="hist-list" id="adventHist"></ul>
+      </section>
+      <section class="card" id="badgeCard">
+        <div class="intent-row"><h2>Achievements</h2><span class="meta" id="badgeCount"></span></div>
+        <div class="badges" id="badges"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="sync">Your history is saved on this phone.
+    <div style="display:flex;flex-wrap:wrap;column-gap:16px;justify-content:center;margin-top:4px">
+      <button class="link-btn" id="exportBtn">Save a backup</button>
+      <button class="link-btn" id="importBtn">Restore a backup</button>
+      <button class="link-btn" id="changePinBtn">Change PIN</button>
+      <button class="link-btn" id="clearHistBtn" style="color:var(--rose)">Clear history</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div></div>
+
+  <footer class="site-foot">
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v1</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Light%20of%20Advent" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+  </footer>
+</div>
+
+<div class="lock" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card">
+    <svg class="lock-medal" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#3d1c5c"/><circle cx="32" cy="32" r="18" fill="none" stroke="#2f5c40" stroke-width="7"/><circle cx="32" cy="32" r="18" fill="none" stroke="#4f8a5c" stroke-width="2.2" stroke-dasharray="3 3"/><g fill="#f7b733"><path d="M19.3,13.3 c2,2.6 2,4.6 0,5.8 c-2,-1.2 -2,-3.2 0,-5.8z"/><path d="M44.7,13.3 c2,2.6 2,4.6 0,5.8 c-2,-1.2 -2,-3.2 0,-5.8z"/><path d="M44.7,38.7 c2,2.6 2,4.6 0,5.8 c-2,-1.2 -2,-3.2 0,-5.8z"/><path d="M19.3,38.7 c2,2.6 2,4.6 0,5.8 c-2,-1.2 -2,-3.2 0,-5.8z"/></g><polygon points="32,24.5 34,30 39.5,30.2 35.2,33.6 36.7,39 32,35.8 27.3,39 28.8,33.6 24.5,30.2 30,30" fill="#c9a24a" stroke="#f0d99a" stroke-width=".8"/></svg>
+    <h2 id="lockTitle">Enter your PIN</h2>
+    <p class="noscript-note" id="noJsNote">This preview can’t run the Advent wreath. On an iPhone, open it from a web address in Safari instead of from Files, Messages or Mail.</p>
+    <p class="lock-msg" id="lockMsg" aria-live="polite"></p>
+    <div class="dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="keypad" id="keypad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button class="ghost" id="lockCancel" style="visibility:hidden">Cancel</button><button data-k="0">0</button><button class="ghost" data-k="del" aria-label="Delete last digit">⌫</button>
+    </div>
+    <div class="lock-foot" id="lockFoot"><button class="link-btn" id="forgotBtn" hidden>Forgot PIN?</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="prayOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="prayTitle">
+    <div class="sheet-head"><div class="head-left"><h3 id="prayTitle">Advent Prayers</h3><button class="lang-btn" id="langBtn" data-lang="en" aria-label="Show prayers in Latin"><span data-l="en">English</span><span data-l="la">Latin</span></button></div><div class="head-right"><div class="fs-ctl" role="group" aria-label="Text size"><button id="fsDown" aria-label="Smaller prayer text"><span class="fs-a">a</span></button><button id="fsUp" aria-label="Larger prayer text"><span class="fs-A">A</span></button></div><button class="close" id="prayClose" aria-label="Close prayers">×</button></div></div>
+    <div id="prayBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="markOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="markTitle">
+    <h3 id="markTitle">Mark today prayed</h3>
+    <p class="meta" id="markMeta" style="margin:6px 0 12px"></p>
+    <label class="check"><input type="checkbox" id="markFamily"> Prayed together as a family</label>
+    <label class="check"><input type="checkbox" id="markLatin"> Prayed in Latin</label>
+    <div class="row"><button class="btn" id="markCancel">Cancel</button><button class="btn gold" id="markGo">Mark prayed</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="confirmOverlay" hidden>
+  <div class="sheet dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <p id="confirmText" style="margin:8px 0 0"></p>
+    <div class="row"><button class="btn" id="confirmNo">Keep it</button><button class="btn rose" id="confirmYes">Unmark</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="calDayOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="calDayTitle">
+    <div class="sheet-head" style="top:0;padding-top:0"><div class="popup-day" id="calDayTitle">Today</div><button class="close" id="calDayClose" aria-label="Close">×</button></div>
+    <p class="meta" id="calDaySub" style="margin:0 0 2px;color:var(--violet)"></p>
+    <p class="meta" id="calDayMeta" style="margin:0"></p>
+    <div class="refl-preview" id="calDayRefl" hidden><span class="label"><svg width="13" height="13" viewBox="-8 -8 16 16" aria-hidden="true"><polygon class="refl-star" points="0.00,-7.50 1.88,-2.59 7.13,-2.32 3.04,0.99 4.41,6.07 0.00,3.20 -4.41,6.07 -3.04,0.99 -7.13,-2.32 -1.88,-2.59"/></svg> Your reflection</span><p id="calDayReflText"></p></div>
+    <div class="row"><button class="btn gold" id="calDayReflBtn">Add reflection</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="calDayPray">Open this day’s prayers</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="calDayAdd">I prayed this day</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="installOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <h3 id="installTitle">Add to your home screen</h3>
+    <p class="meta" style="margin:6px 0 14px">Light of Advent opens like an app, works offline, and keeps your Advent on this phone.</p>
+    <ol class="install-steps" id="installSteps"></ol>
+    <div class="row"><button class="btn primary" id="installDone">Got it</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="journalOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="journalTitle">
+    <div class="sheet-head"><h3 id="journalTitle">Intentions journal</h3><button class="close" id="journalClose" aria-label="Close journal">×</button></div>
+    <p class="meta" style="margin:0 0 14px">Write down intentions as they come to you, and bring one to the wreath each day.</p>
+    <label class="label" for="journalInput">New intention</label>
+    <textarea id="journalInput" placeholder="Someone or something to pray for…" style="margin-top:6px;min-height:80px"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn primary" id="journalAdd">Add to journal</button></div>
+    <div id="journalList" style="margin-top:18px"></div>
+  </div>
+</div>
+
+<div class="overlay" id="reflOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="reflTitle">
+    <h3 id="reflTitle">Reflection</h3>
+    <p class="meta" id="reflMeta" style="margin:4px 0 12px"></p>
+    <label class="label" for="reflText">What stood out to you while you prayed?</label>
+    <textarea id="reflText" class="notepad" placeholder="A word of Scripture, a thought that stayed with you…"></textarea>
+    <div class="row"><button class="btn" id="reflCancel">Cancel</button><button class="btn primary" id="reflSave">Save reflection</button></div>
+    <div style="text-align:center;margin-top:6px"><button class="link-btn" id="reflDelete" style="color:var(--rose)" hidden>Delete reflection</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="badgeOverlay" hidden style="align-items:center;z-index:130">
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="badgeTitle" style="text-align:center;max-width:380px;border-radius:24px;margin:16px">
+    <div class="label" id="badgeEyebrow" style="color:var(--rose)">Achievement</div>
+    <div class="badge-big" id="badgeBig"></div>
+    <h3 id="badgeTitle">First Candle</h3>
+    <p class="meta" id="badgeText" style="margin:6px 0 0;font-size:14px"></p>
+    <div class="row"><button class="btn primary" id="badgeOk">Thanks be to God</button></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   ✎  EDIT PRAYERS HERE
+   Every text is traditional and public domain: Douay-Rheims and the
+   Clementine Vulgate for Scripture; the traditional Roman Missal and
+   Breviary for the collects, versicles, O Antiphons and Alma Redemptoris
+   Mater. English for the Latin prayers is a fresh literal translation.
+   Each prayer is a list of lines: [who, text]
+     "all"  = everyone        "lead" = the leader      "read" = the reader
+     "v"    = versicle (leader)  "r" = response (all)  "rub" = small gray note
+   In Family mode the app shows Leader / All / Reader before each line;
+   otherwise versicles show V. and R.
+   ===================================================================== */
+const PRAYERS = {
+  signOfCross: [["all","In the name of the Father, and of the Son, and of the Holy Spirit. Amen."]],
+  blessing: [
+    ["rub","The First Sunday of Advent (or the evening before). The leader blesses the wreath before the first candle is lit."],
+    ["v","Our help is in the name of the Lord."],
+    ["r","Who made heaven and earth."],
+    ["lead","Let us pray. O God, by whose word all things are made holy, pour forth Thy blessing upon this wreath, and grant that we who use it may prepare our hearts for the coming of Christ, and may receive from Thee abundant graces. Through Christ our Lord."],
+    ["r","Amen."],
+    ["rub","The wreath may be sprinkled with holy water."]
+  ],
+  candleRubric: {
+    1:"Light the first violet candle.",
+    2:"Light the first two violet candles.",
+    3:"Light the two violet candles and the rose candle.",
+    4:"Light all four candles.",
+    5:"Light all four candles and the white Christ candle in the center."
+  },
+  candle: {
+    1:[["v","Drop down dew, ye heavens, from above, and let the clouds rain the just."],["r","Let the earth be opened, and bud forth a Saviour."]],
+    2:[["v","Out of Sion the loveliness of His beauty."],["r","God shall come manifestly."]],
+    3:[["v","Stir up Thy might, O Lord."],["r","And come to save us."]],
+    4:[["v","The Lord is nigh unto all them that call upon Him."],["r","To all that call upon Him in truth."]],
+    5:[["v","The Word was made flesh, alleluia."],["r","And dwelt among us, alleluia."]]
+  },
+  comeLord: [["all","Come, Lord Jesus."]],
+  collect: {
+    1:"Let us pray. Stir up Thy power, we beseech Thee, O Lord, and come: that from the threatening dangers of our sins we may be rescued by Thy protection, and saved by Thy deliverance: Who livest and reignest with God the Father, in the unity of the Holy Ghost, God, world without end.",
+    2:"Let us pray. Stir up our hearts, O Lord, to make ready the ways of Thine only-begotten Son: that through His coming we may be worthy to serve Thee with purified minds: Who liveth and reigneth with Thee, in the unity of the Holy Ghost, God, world without end.",
+    3:"Let us pray. Incline Thine ear, we beseech Thee, O Lord, to our prayers: and enlighten the darkness of our minds by the grace of Thy visitation: Who livest and reignest with God the Father, in the unity of the Holy Ghost, God, world without end.",
+    4:"Let us pray. Stir up Thy power, we beseech Thee, O Lord, and come, and succor us with great might: that by the help of Thy grace, what our sins hinder, the mercy of Thy forgiveness may hasten: Who livest and reignest with God the Father, in the unity of the Holy Ghost, God, world without end.",
+    5:"Let us pray. O God, who hast made this most holy night to shine with the brightness of the true Light: grant, we beseech Thee, that we who have known the mysteries of that Light on earth may also come to the enjoyment of its joys in heaven: Who liveth and reigneth with Thee, in the unity of the Holy Ghost, God, world without end."
+  },
+  amen: "Amen.",
+  oAntiphon: {
+    17:["O Wisdom","O Wisdom, who camest forth from the mouth of the Most High, reaching from end to end, and ordering all things mightily and sweetly: come, and teach us the way of prudence."],
+    18:["O Adonai","O Adonai, and Leader of the house of Israel, who didst appear to Moses in the flame of the burning bush, and didst give him the law on Sinai: come, and redeem us with an outstretched arm."],
+    19:["O Root of Jesse","O Root of Jesse, who standest for an ensign of the peoples, before whom kings shall keep silence, unto whom the Gentiles shall make supplication: come to deliver us, and tarry not."],
+    20:["O Key of David","O Key of David, and Sceptre of the house of Israel, who openest and no man shutteth, who shuttest and no man openeth: come, and bring forth from the prison house the captive who sitteth in darkness and in the shadow of death."],
+    21:["O Dayspring","O Dayspring, brightness of the light eternal, and Sun of justice: come, and enlighten them that sit in darkness and in the shadow of death."],
+    22:["O King of the Gentiles","O King of the Gentiles and their Desired One, the Cornerstone that makest both one: come, and save man, whom Thou didst form out of the slime of the earth."],
+    23:["O Emmanuel","O Emmanuel, our King and Lawgiver, the Expected of the nations and their Saviour: come to save us, O Lord our God."]
+  },
+  ourFather: [["lead","Our Father, who art in heaven, hallowed be Thy name; Thy kingdom come; Thy will be done on earth as it is in heaven."],["all","Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen."]],
+  hailMary: [["lead","Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus."],["all","Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."]],
+  gloryBe: [["lead","Glory be to the Father, and to the Son, and to the Holy Spirit."],["all","As it was in the beginning, is now, and ever shall be, world without end. Amen."]],
+  closing: [
+    ["all","Loving Mother of the Redeemer, who remainest the open gate of heaven and star of the sea, help thy fallen people who strive to rise: thou who, while nature marvelled, didst bear thy holy Creator, Virgin before and after, receiving from the mouth of Gabriel that Ave, have mercy on sinners."],
+    ["v","The Angel of the Lord declared unto Mary."],
+    ["r","And she conceived of the Holy Ghost."],
+    ["lead","Let us pray. O God, who didst will that Thy Word should take flesh, at the message of an Angel, in the womb of the Blessed Virgin Mary: grant to us Thy suppliants, that we who believe her to be truly the Mother of God may be helped by her intercession with Thee. Through the same Christ our Lord."],
+    ["r","Amen."],
+    ["v","May the divine assistance remain always with us."],
+    ["r","Amen."],
+    ["all","In the name of the Father, and of the Son, and of the Holy Spirit. Amen."]
+  ],
+  // from Christmas on, the Alma Redemptoris Mater takes the Christmas versicle and prayer
+  closingChristmas: [
+    ["all","Loving Mother of the Redeemer, who remainest the open gate of heaven and star of the sea, help thy fallen people who strive to rise: thou who, while nature marvelled, didst bear thy holy Creator, Virgin before and after, receiving from the mouth of Gabriel that Ave, have mercy on sinners."],
+    ["v","After childbirth, O Virgin, thou didst remain inviolate."],
+    ["r","Mother of God, intercede for us."],
+    ["lead","Let us pray. O God, who by the fruitful virginity of blessed Mary hast bestowed upon mankind the rewards of eternal salvation: grant, we beseech Thee, that we may feel the help of her intercession, through whom we were made worthy to receive the Author of life, our Lord Jesus Christ, Thy Son."],
+    ["r","Amen."],
+    ["v","May the divine assistance remain always with us."],
+    ["r","Amen."],
+    ["all","In the name of the Father, and of the Son, and of the Holy Spirit. Amen."]
+  ],
+  andrew: "Hail and blessed be the hour and moment in which the Son of God was born of the most pure Virgin Mary, at midnight, in Bethlehem, in piercing cold. In that hour vouchsafe, O my God, to hear my prayer and grant my desires, through the merits of Our Saviour Jesus Christ, and of His blessed Mother. Amen.",
+  andrewRubric: "From the Feast of St. Andrew (November 30) until Christmas, this prayer is said fifteen times a day. Tap a candle each time."
+};
+const PRAYERS_LA = {
+  signOfCross: [["all","In nomine Patris, et Filii, et Spiritus Sancti. Amen."]],
+  blessing: [
+    ["rub","Dominica prima Adventus (vel vespere ante). Qui praeest coronam benedicit antequam prima candela accenditur."],
+    ["v","Adiutorium nostrum in nomine Domini."],
+    ["r","Qui fecit caelum et terram."],
+    ["lead","Oremus. Deus, cuius verbo sanctificantur omnia, benedictionem tuam effunde super coronam istam, et praesta, ut qui ea utimur, praeparemus corda nostra ad adventum Christi, et ad percipienda abs te munera abundantia. Per Christum Dominum nostrum."],
+    ["r","Amen."],
+    ["rub","Corona aqua benedicta aspergi potest."]
+  ],
+  candleRubric: {
+    1:"Accende primam candelam violaceam.",
+    2:"Accende duas candelas violaceas.",
+    3:"Accende duas candelas violaceas et candelam roseam.",
+    4:"Accende omnes quattuor candelas.",
+    5:"Accende omnes quattuor candelas et candelam albam Christi in medio."
+  },
+  candle: {
+    1:[["v","Rorate, caeli, desuper, et nubes pluant iustum."],["r","Aperiatur terra, et germinet Salvatorem."]],
+    2:[["v","Ex Sion species decoris eius."],["r","Deus noster manifeste veniet."]],
+    3:[["v","Excita, Domine, potentiam tuam."],["r","Et veni, ut salvos facias nos."]],
+    4:[["v","Prope est Dominus omnibus invocantibus eum."],["r","Omnibus qui invocant eum in veritate."]],
+    5:[["v","Verbum caro factum est, alleluia."],["r","Et habitavit in nobis, alleluia."]]
+  },
+  comeLord: [["all","Veni, Domine Iesu."]],
+  collect: {
+    1:"Oremus. Excita, quaesumus, Domine, potentiam tuam, et veni: ut ab imminentibus peccatorum nostrorum periculis, te mereamur protegente eripi, te liberante salvari: Qui vivis et regnas cum Deo Patre in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum.",
+    2:"Oremus. Excita, Domine, corda nostra ad praeparandas Unigeniti tui vias: ut per eius adventum purificatis tibi mentibus servire mereamur: Qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum.",
+    3:"Oremus. Aurem tuam, quaesumus, Domine, precibus nostris accommoda: et mentis nostrae tenebras gratia tuae visitationis illustra: Qui vivis et regnas cum Deo Patre in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum.",
+    4:"Oremus. Excita, quaesumus, Domine, potentiam tuam, et veni, et magna nobis virtute succurre: ut per auxilium gratiae tuae, quod nostra peccata praepediunt, indulgentia tuae propitiationis acceleret: Qui vivis et regnas cum Deo Patre in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum.",
+    5:"Oremus. Deus, qui hanc sacratissimam noctem veri luminis fecisti illustratione clarescere: da, quaesumus, ut cuius lucis mysteria in terra cognovimus, eius quoque gaudiis in caelo perfruamur: Qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum."
+  },
+  amen: "Amen.",
+  oAntiphon: {
+    17:["O Sapientia","O Sapientia, quae ex ore Altissimi prodiisti, attingens a fine usque ad finem, fortiter suaviterque disponens omnia: veni ad docendum nos viam prudentiae."],
+    18:["O Adonai","O Adonai, et Dux domus Israel, qui Moysi in igne flammae rubi apparuisti, et ei in Sina legem dedisti: veni ad redimendum nos in brachio extento."],
+    19:["O Radix Iesse","O Radix Iesse, qui stas in signum populorum, super quem continebunt reges os suum, quem Gentes deprecabuntur: veni ad liberandum nos, iam noli tardare."],
+    20:["O Clavis David","O Clavis David, et sceptrum domus Israel, qui aperis, et nemo claudit; claudis, et nemo aperit: veni, et educ vinctum de domo carceris, sedentem in tenebris et umbra mortis."],
+    21:["O Oriens","O Oriens, splendor lucis aeternae, et sol iustitiae: veni, et illumina sedentes in tenebris et umbra mortis."],
+    22:["O Rex Gentium","O Rex Gentium, et desideratus earum, lapisque angularis, qui facis utraque unum: veni, et salva hominem, quem de limo formasti."],
+    23:["O Emmanuel","O Emmanuel, Rex et legifer noster, exspectatio Gentium, et Salvator earum: veni ad salvandum nos, Domine, Deus noster."]
+  },
+  ourFather: [["lead","Pater noster, qui es in caelis, sanctificetur nomen tuum. Adveniat regnum tuum. Fiat voluntas tua, sicut in caelo et in terra."],["all","Panem nostrum quotidianum da nobis hodie, et dimitte nobis debita nostra, sicut et nos dimittimus debitoribus nostris. Et ne nos inducas in tentationem, sed libera nos a malo. Amen."]],
+  hailMary: [["lead","Ave Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus."],["all","Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen."]],
+  gloryBe: [["lead","Gloria Patri, et Filio, et Spiritui Sancto."],["all","Sicut erat in principio, et nunc, et semper, et in saecula saeculorum. Amen."]],
+  closing: [
+    ["all","Alma Redemptoris Mater, quae pervia caeli porta manes, et stella maris, succurre cadenti, surgere qui curat, populo: tu quae genuisti, natura mirante, tuum sanctum Genitorem, Virgo prius ac posterius, Gabrielis ab ore sumens illud Ave, peccatorum miserere."],
+    ["v","Angelus Domini nuntiavit Mariae."],
+    ["r","Et concepit de Spiritu Sancto."],
+    ["lead","Oremus. Deus, qui de beatae Mariae Virginis utero Verbum tuum, Angelo nuntiante, carnem suscipere voluisti: praesta supplicibus tuis, ut qui vere eam Dei Genitricem credimus, eius apud te intercessionibus adiuvemur. Per eundem Christum Dominum nostrum."],
+    ["r","Amen."],
+    ["v","Divinum auxilium maneat semper nobiscum."],
+    ["r","Amen."],
+    ["all","In nomine Patris, et Filii, et Spiritus Sancti. Amen."]
+  ],
+  closingChristmas: [
+    ["all","Alma Redemptoris Mater, quae pervia caeli porta manes, et stella maris, succurre cadenti, surgere qui curat, populo: tu quae genuisti, natura mirante, tuum sanctum Genitorem, Virgo prius ac posterius, Gabrielis ab ore sumens illud Ave, peccatorum miserere."],
+    ["v","Post partum, Virgo, inviolata permansisti."],
+    ["r","Dei Genitrix, intercede pro nobis."],
+    ["lead","Oremus. Deus, qui salutis aeternae, beatae Mariae virginitate fecunda, humano generi praemia praestitisti: tribue, quaesumus, ut ipsam pro nobis intercedere sentiamus, per quam meruimus auctorem vitae suscipere, Dominum nostrum Iesum Christum Filium tuum."],
+    ["r","Amen."],
+    ["v","Divinum auxilium maneat semper nobiscum."],
+    ["r","Amen."],
+    ["all","In nomine Patris, et Filii, et Spiritus Sancti. Amen."]
+  ],
+  // the St. Andrew prayer has no traditional Latin text, so it stays in English
+  andrew: "Hail and blessed be the hour and moment in which the Son of God was born of the most pure Virgin Mary, at midnight, in Bethlehem, in piercing cold. In that hour vouchsafe, O my God, to hear my prayer and grant my desires, through the merits of Our Saviour Jesus Christ, and of His blessed Mother. Amen.",
+  andrewRubric: "A festo Sancti Andreae (30 Novembris) usque ad Nativitatem, haec oratio quindecies in die dicitur (Anglice tantum). Tange candelam singulis vicibus."
+};
+// Scripture for each day. Sundays: the traditional Missal Gospel (the Epistle on Gaudete Sunday).
+// Weekdays of weeks 1-3: Isaias, as in the Advent Breviary. December 17-24 replace the weekday reading.
+const READINGS = {
+  sun1: {ref:"Luke 21:25-28, 33", refLa:"Lc 21:25-28, 33",
+    en:"And there shall be signs in the sun and in the moon and in the stars; and upon the earth distress of nations, by reason of the confusion of the roaring of the sea, and of the waves: Men withering away for fear and expectation of what shall come upon the whole world. For the powers of heaven shall be moved. And then they shall see the Son of man coming in a cloud, with great power and majesty. But when these things begin to come to pass, look up and lift up your heads, because your redemption is at hand. Heaven and earth shall pass away: but my words shall not pass away.",
+    la:"Et erunt signa in sole, et luna, et stellis, et in terris pressura gentium prae confusione sonitus maris, et fluctuum: arescentibus hominibus prae timore, et exspectatione, quae supervenient universo orbi: nam virtutes caelorum movebuntur: et tunc videbunt Filium hominis venientem in nube cum potestate magna et maiestate. His autem fieri incipientibus, respicite, et levate capita vestra: quoniam appropinquat redemptio vestra. Caelum et terra transibunt: verba autem mea non transibunt."},
+  sun2: {ref:"Matthew 11:2-6", refLa:"Mt 11:2-6",
+    en:"Now when John had heard in prison the works of Christ: sending two of his disciples he said to him: Art thou he that art to come, or look we for another? And Jesus making answer said to them: Go and relate to John what you have heard and seen. The blind see, the lame walk, the lepers are cleansed, the deaf hear, the dead rise again, the poor have the gospel preached to them. And blessed is he that shall not be scandalized in me.",
+    la:"Ioannes autem cum audisset in vinculis opera Christi, mittens duos de discipulis suis, ait illi: Tu es, qui venturus es, an alium exspectamus? Et respondens Iesus ait illis: Euntes renuntiate Ioanni quae audistis, et vidistis. Caeci vident, claudi ambulant, leprosi mundantur, surdi audiunt, mortui resurgunt, pauperes evangelizantur: et beatus est, qui non fuerit scandalizatus in me."},
+  sun3: {ref:"Philippians 4:4-7", refLa:"Phil 4:4-7",
+    en:"Rejoice in the Lord always: again, I say, rejoice. Let your modesty be known to all men. The Lord is nigh. Be nothing solicitous: but in every thing, by prayer and supplication, with thanksgiving, let your petitions be made known to God. And the peace of God, which surpasseth all understanding, keep your hearts and minds in Christ Jesus.",
+    la:"Gaudete in Domino semper: iterum dico gaudete. Modestia vestra nota sit omnibus hominibus: Dominus prope est. Nihil solliciti sitis: sed in omni oratione, et obsecratione, cum gratiarum actione petitiones vestrae innotescant apud Deum. Et pax Dei, quae exuperat omnem sensum, custodiat corda vestra, et intelligentias vestras in Christo Iesu."},
+  sun4: {ref:"Luke 3:3-6", refLa:"Lc 3:3-6",
+    en:"And he came into all the country about the Jordan, preaching the baptism of penance for the remission of sins. As it was written in the book of the sayings of Isaias the prophet: A voice of one crying in the wilderness: Prepare ye the way of the Lord, make straight his paths. Every valley shall be filled and every mountain and hill shall be brought low: and the crooked shall be made straight, and the rough ways plain. And all flesh shall see the salvation of God.",
+    la:"Et venit in omnem regionem Iordanis, praedicans baptismum poenitentiae in remissionem peccatorum, sicut scriptum est in libro sermonum Isaiae prophetae: Vox clamantis in deserto: Parate viam Domini; rectas facite semitas eius: omnis vallis implebitur, et omnis mons, et collis humiliabitur: et erunt prava in directa, et aspera in vias planas: et videbit omnis caro salutare Dei."},
+  w1d1: {ref:"Isaias 2:2-3, 5", refLa:"Is 2:2-3, 5",
+    en:"And in the last days the mountain of the house of the Lord shall be prepared on the top of mountains, and it shall be exalted above the hills, and all nations shall flow unto it. And many people shall go, and say: Come and let us go up to the mountain of the Lord, and to the house of the God of Jacob, and he will teach us his ways, and we will walk in his paths: for the law shall come forth from Sion, and the word of the Lord from Jerusalem. O house of Jacob, come ye, and let us walk in the light of the Lord.",
+    la:"Et erit in novissimis diebus: praeparatus mons domus Domini in vertice montium, et elevabitur super colles; et fluent ad eum omnes gentes, et ibunt populi multi, et dicent: Venite, et ascendamus ad montem Domini, et ad domum Dei Iacob; et docebit nos vias suas, et ambulabimus in semitis eius, quia de Sion exibit lex, et verbum Domini de Ierusalem. Domus Iacob, venite, et ambulemus in lumine Domini."},
+  w1d2: {ref:"Isaias 9:2, 6-7", refLa:"Is 9:2, 6-7",
+    en:"The people that walked in darkness, have seen a great light: to them that dwelt in the region of the shadow of death, light is risen. For a child is born to us, and a son is given to us, and the government is upon his shoulder: and his name shall be called Wonderful, Counsellor, God the Mighty, the Father of the world to come, the Prince of Peace. His empire shall be multiplied, and there shall be no end of peace: he shall sit upon the throne of David, and upon his kingdom; to establish it and strengthen it with judgment and with justice, from henceforth and for ever: the zeal of the Lord of hosts will perform this.",
+    la:"Populus qui ambulabat in tenebris, vidit lucem magnam; habitantibus in regione umbrae mortis, lux orta est eis. Parvulus enim natus est nobis, et filius datus est nobis, et factus est principatus super humerum eius: et vocabitur nomen eius, Admirabilis, Consiliarius, Deus, Fortis, Pater futuri saeculi, Princeps pacis. Multiplicabitur eius imperium, et pacis non erit finis; super solium David, et super regnum eius sedebit, ut confirmet illud et corroboret in iudicio et iustitia, amodo et usque in sempiternum: zelus Domini exercituum faciet hoc."},
+  w1d3: {ref:"Isaias 25:6, 8-9", refLa:"Is 25:6, 8-9",
+    en:"And the Lord of hosts shall make unto all people in this mountain, a feast of fat things, a feast of wine, of fat things full of marrow, of wine purified from the lees. He shall cast death down headlong for ever: and the Lord God shall wipe away tears from every face, and the reproach of his people he shall take away from off the whole earth: for the Lord hath spoken it. And they shall say in that day: Lo, this is our God, we have waited for him, and he will save us: this is the Lord, we have patiently waited for him, we shall rejoice and be joyful in his salvation.",
+    la:"Et faciet Dominus exercituum omnibus populis in monte hoc convivium pinguium, convivium vindemiae, pinguium medullatorum, vindemiae defaecatae. Praecipitabit mortem in sempiternum; et auferet Dominus Deus lacrimam ab omni facie, et opprobrium populi sui auferet de universa terra: quia Dominus locutus est. Et dicet in die illa: Ecce Deus noster iste; exspectavimus eum, et salvabit nos; iste Dominus, sustinuimus eum: exsultabimus, et laetabimur in salutari eius."},
+  w1d4: {ref:"Isaias 26:1-4", refLa:"Is 26:1-4",
+    en:"In that day shall this canticle be sung in the land of Juda. Sion the city of our strength a saviour, a wall and a bulwark shall be set therein. Open ye the gates, and let the just nation, that keepeth the truth, enter in. The old error is passed away: thou wilt keep peace: peace, because we have hoped in thee. You have hoped in the Lord for evermore, in the Lord God mighty for ever.",
+    la:"In die illa cantabitur canticum istud in terra Iuda: Urbs fortitudinis nostrae Sion; salvator ponetur in ea murus et antemurale. Aperite portas, et ingrediatur gens iusta, custodiens veritatem. Vetus error abiit: servabis pacem; pacem, quia in te speravimus. Sperastis in Domino in saeculis aeternis; in Domino Deo forti in perpetuum."},
+  w1d5: {ref:"Isaias 29:18-19", refLa:"Is 29:18-19",
+    en:"And in that day the deaf shall hear the words of the book, and out of darkness and obscurity the eyes of the blind shall see. And the meek shall increase their joy in the Lord, and the poor men shall rejoice in the Holy One of Israel.",
+    la:"Et audient in die illa surdi verba libri, et de tenebris et caligine oculi caecorum videbunt. Et addent mites in Domino laetitiam, et pauperes homines in Sancto Israël exsultabunt."},
+  w1d6: {ref:"Isaias 30:19-21", refLa:"Is 30:19-21",
+    en:"For the people of Sion shall dwell in Jerusalem: weeping thou shalt not weep, he will surely have pity on thee: at the voice of thy cry, as soon as he shall hear, he will answer thee. And the Lord will give you spare bread, and short water: and will not cause thy teacher to flee away from thee any more, and thy eyes shall see thy teacher. And thy ears shall hear the word of one admonishing thee behind thy back: This is the way, walk ye in it: and go not aside neither to the right hand, nor to the left.",
+    la:"Populus enim Sion habitabit in Ierusalem: plorans nequaquam plorabis: miserans miserebitur tui, ad vocem clamoris tui: statim ut audierit, respondebit tibi. Et dabit vobis Dominus panem arctum, et aquam brevem; et non faciet avolare a te ultra doctorem tuum; et erunt oculi tui videntes praeceptorem tuum. Et aures tuae audient verbum post tergum monentis: Haec est via; ambulate in ea, et non declinetis neque ad dexteram, neque ad sinistram."},
+  w2d1: {ref:"Isaias 35:1-4", refLa:"Is 35:1-4",
+    en:"The land that was desolate and impassable shall be glad, and the wilderness shall rejoice, and shall flourish like the lily. It shall bud forth and blossom, and shall rejoice with joy and praise: the glory of Libanus is given to it: the beauty of Carmel, and Saron, they shall see the glory of the Lord, and the beauty of our God. Strengthen ye the feeble hands, and confirm the weak knees. Say to the fainthearted: Take courage, and fear not: behold your God will bring the revenge of recompense: God himself will come and will save you.",
+    la:"Laetabitur deserta et invia, et exsultabit solitudo, et florebit quasi lilium. Germinans germinabit, et exsultabit laetabunda et laudans: gloria Libani data est ei, decor Carmeli et Saron; ipsi videbunt gloriam Domini, et decorem Dei nostri. Confortate manus dissolutas, et genua debilia roborate. Dicite pusillanimis: Confortamini, et nolite timere: ecce Deus vester ultionem adducet retributionis; Deus ipse veniet, et salvabit vos."},
+  w2d2: {ref:"Isaias 40:1-5", refLa:"Is 40:1-5",
+    en:"Be comforted, be comforted, my people, saith your God. Speak ye to the heart of Jerusalem, and call to her: for her evil is come to an end, her iniquity is forgiven: she hath received of the hand of the Lord double for all her sins. The voice of one crying in the desert: Prepare ye the way of the Lord, make straight in the wilderness the paths of our God. Every valley shall be exalted, and every mountain and hill shall be made low, and the crooked shall become straight, and the rough ways plain. And the glory of the Lord shall be revealed, and all flesh together shall see, that the mouth of the Lord hath spoken.",
+    la:"Consolamini, consolamini, popule meus, dicit Deus vester. Loquimini ad cor Ierusalem, et advocate eam, quoniam completa est malitia eius, dimissa est iniquitas illius: suscepit de manu Domini duplicia pro omnibus peccatis suis. Vox clamantis in deserto: Parate viam Domini, rectas facite in solitudine semitas Dei nostri. Omnis vallis exaltabitur, et omnis mons et collis humiliabitur, et erunt prava in directa, et aspera in vias planas: et revelabitur gloria Domini, et videbit omnis caro pariter quod os Domini locutum est."},
+  w2d3: {ref:"Isaias 40:28-31", refLa:"Is 40:28-31",
+    en:"Knowest thou not, or hast thou not heard? the Lord is the everlasting God, who hath created the ends of the earth: he shall not faint, nor labour, neither is there any searching out of his wisdom. It is he that giveth strength to the weary, and increaseth force and might to them that are not. You shall faint, and labour, and young men shall fall by infirmity. But they that hope in the Lord shall renew their strength, they shall take wings as eagles, they shall run and not be weary, they shall walk and not faint.",
+    la:"Numquid nescis, aut non audisti? Deus sempiternus Dominus, qui creavit terminos terrae: non deficiet, neque laborabit, nec est investigatio sapientiae eius. Qui dat lasso virtutem, et his qui non sunt, fortitudinem et robur multiplicat. Deficient pueri, et laborabunt, et iuvenes in infirmitate cadent; qui autem sperant in Domino mutabunt fortitudinem, assument pennas sicut aquilae: current et non laborabunt, ambulabunt et non deficient."},
+  w2d4: {ref:"Isaias 41:10, 13", refLa:"Is 41:10, 13",
+    en:"Fear not, for I am with thee: turn not aside, for I am thy God: I have strengthened thee, and have helped thee, and the right hand of my just one hath upheld thee. For I am the Lord thy God, who take thee by the hand, and say to thee: Fear not, I have helped thee.",
+    la:"Ne timeas, quia ego tecum sum; ne declines, quia ego Deus tuus: confortavi te, et auxiliatus sum tibi, et suscepit te dextera Iusti mei. Quia ego Dominus Deus tuus, apprehendens manum tuam, dicensque tibi: Ne timeas: ego adiuvi te."},
+  w2d5: {ref:"Isaias 48:17-18", refLa:"Is 48:17-18",
+    en:"Thus saith the Lord thy redeemer, the Holy One of Israel: I am the Lord thy God that teach thee profitable things, that govern thee in the way that thou walkest. O that thou hadst hearkened to my commandments: thy peace had been as a river, and thy justice as the waves of the sea.",
+    la:"Haec dicit Dominus, redemptor tuus, Sanctus Israël: Ego Dominus Deus tuus, docens te utilia, gubernans te in via qua ambulas. Utinam attendisses mandata mea: facta fuisset sicut flumen pax tua, et iustitia tua sicut gurgites maris."},
+  w2d6: {ref:"Malachias 4:5-6", refLa:"Mal 4:5-6",
+    en:"Behold, I will send you Elias the prophet, before the coming of the great and dreadful day of the Lord. And he shall turn the heart of the fathers to the children, and the heart of the children to their fathers: lest I come, and strike the earth with anathema.",
+    la:"Ecce ego mittam vobis Eliam prophetam, antequam veniat dies Domini magnus et horribilis. Et convertet cor patrum ad filios, et cor filiorum ad patres eorum: ne forte veniam, et percutiam terram anathemate."},
+  w3d1: {ref:"Numbers 24:17a", refLa:"Num 24:17a",
+    en:"I shall see him, but not now: I shall behold him, but not near. A star shall rise out of Jacob and a sceptre shall spring up from Israel.",
+    la:"Videbo eum, sed non modo: intuebor illum, sed non prope. Orietur stella ex Iacob, et consurget virga de Israel."},
+  w3d2: {ref:"Sophonias 3:14-17", refLa:"Soph 3:14-17",
+    en:"Give praise, O daughter of Sion: shout, O Israel: be glad, and rejoice with all thy heart, O daughter of Jerusalem. The Lord hath taken away thy judgment, he hath turned away thy enemies: the king of Israel, the Lord, is in the midst of thee, thou shalt fear evil no more. In that day it shall be said to Jerusalem: Fear not: to Sion: Let not thy hands be weakened. The Lord thy God in the midst of thee is mighty, he will save: he will rejoice over thee with gladness, he will be silent in his love, he will be joyful over thee in praise.",
+    la:"Lauda, filia Sion; iubila, Israël: laetare, et exsulta in omni corde, filia Ierusalem. Abstulit Dominus iudicium tuum; avertit inimicos tuos. Rex Israël Dominus in medio tui: non timebis malum ultra. In die illa dicetur Ierusalem: Noli timere; Sion: Non dissolvantur manus tuae. Dominus Deus tuus in medio tui fortis, ipse salvabit: gaudebit super te in laetitia, silebit in dilectione sua, exsultabit super te in laude."},
+  w3d3: {ref:"Isaias 7:10-14", refLa:"Is 7:10-14",
+    en:"And the Lord spoke again to Achaz, saying: Ask thee a sign of the Lord thy God, either unto the depth of hell, or unto the height above. And Achaz said: I will not ask, and I will not tempt the Lord. And he said: Hear ye therefore, O house of David: Is it a small thing for you to be grievous to men, that you are grievous to my God also? Therefore the Lord himself shall give you a sign. Behold a virgin shall conceive, and bear a son and his name shall be called Emmanuel.",
+    la:"Et adiecit Dominus loqui ad Achaz, dicens: Pete tibi signum a Domino Deo tuo, in profundum inferni, sive in excelsum supra. Et dixit Achaz: Non petam, et non tentabo Dominum. Et dixit: Audite ergo, domus David. Numquid parum vobis est molestos esse hominibus, quia molesti estis et Deo meo? Propter hoc dabit Dominus ipse vobis signum: ecce virgo concipiet, et pariet filium, et vocabitur nomen eius Emmanuel."},
+  w3d4: {ref:"Isaias 54:10", refLa:"Is 54:10",
+    en:"For the mountains shall be moved, and the hills shall tremble; but my mercy shall not depart from thee, and the covenant of my peace shall not be moved: said the Lord that hath mercy on thee.",
+    la:"Montes enim commovebuntur, et colles contremiscent; misericordia autem mea non recedet a te, et foedus pacis meae non movebitur, dixit miserator tuus Dominus."},
+  w3d5: {ref:"Isaias 11:1-5", refLa:"Is 11:1-5",
+    en:"And there shall come forth a rod out of the root of Jesse, and a flower shall rise up out of his root. And the spirit of the Lord shall rest upon him: the spirit of wisdom, and of understanding, the spirit of counsel, and of fortitude, the spirit of knowledge, and of godliness. And he shall be filled with the spirit of the fear of the Lord, He shall not judge according to the sight of the eyes, nor reprove according to the hearing of the ears. But he shall judge the poor with justice, and shall reprove with equity the meek of the earth: and he shall strike the earth with the rod of his mouth, and with the breath of his lips he shall slay the wicked. And justice shall be the girdle of his loins: and faith the girdle of his reins.",
+    la:"Et egredietur virga de radice Iesse, et flos de radice eius ascendet. Et requiescet super eum spiritus Domini: spiritus sapientiae et intellectus, spiritus consilii et fortitudinis, spiritus scientiae et pietatis; et replebit eum spiritus timoris Domini. Non secundum visionem oculorum iudicabit, neque secundum auditum aurium arguet; sed iudicabit in iustitia pauperes, et arguet in aequitate pro mansuetis terrae; et percutiet terram virga oris sui, et spiritu labiorum suorum interficiet impium. Et erit iustitia cingulum lumborum eius, et fides cinctorium renum eius."},
+  w3d6: {ref:"Isaias 45:8", refLa:"Is 45:8",
+    en:"Drop down dew, ye heavens, from above, and let the clouds rain the just: let the earth be opened, and bud forth a saviour: and let justice spring up together: I the Lord have created him.",
+    la:"Rorate, caeli, desuper, et nubes pluant iustum; aperiatur terra, et germinet Salvatorem, et iustitia oriatur simul: ego Dominus creavi eum."},
+  d17: {ref:"Genesis 49:10", refLa:"Gen 49:10",
+    en:"The sceptre shall not be taken away from Juda, nor a ruler from his thigh, till he come that is to be sent, and he shall be the expectation of nations.",
+    la:"Non auferetur sceptrum de Iuda, et dux de femore eius, donec veniat qui mittendus est, et ipse erit expectatio gentium."},
+  d18: {ref:"Jeremias 23:5-6", refLa:"Ier 23:5-6",
+    en:"Behold the days come, saith the Lord, and I will raise up to David a just branch: and a king shall reign, and shall be wise: and shall execute judgment and justice in the earth. In those days shall Juda be saved, and Israel shall dwell confidently: and this is the name that they shall call him: The Lord our just one.",
+    la:"Ecce dies veniunt, dicit Dominus, et suscitabo David germen iustum: et regnabit rex, et sapiens erit, et faciet iudicium et iustitiam in terra. In diebus illis salvabitur Iuda, et Israël habitabit confidenter: et hoc est nomen quod vocabunt eum: Dominus iustus noster."},
+  d19: {ref:"Luke 1:13-17", refLa:"Lc 1:13-17",
+    en:"But the angel said to him: Fear not, Zachary, for thy prayer is heard: and thy wife Elizabeth shall bear thee a son. And thou shalt call his name John. And thou shalt have joy and gladness: and many shall rejoice in his nativity. For he shall be great before the Lord and shall drink no wine nor strong drink: and he shall be filled with the Holy Ghost, even from his mother's womb. And he shall convert many of the children of Israel to the Lord their God. And he shall go before him in the spirit and power of Elias: that he may turn the hearts of the fathers unto the children and the incredulous to the wisdom of the just, to prepare unto the Lord a perfect people.",
+    la:"Ait autem ad illum angelus: Ne timeas, Zacharia, quoniam exaudita est deprecatio tua: et uxor tua Elisabeth pariet tibi filium, et vocabis nomen eius Ioannem: et erit gaudium tibi, et exsultatio, et multi in nativitate eius gaudebunt: erit enim magnus coram Domino: et vinum et siceram non bibet, et Spiritu Sancto replebitur adhuc ex utero matris suae: et multos filiorum Israël convertet ad Dominum Deum ipsorum: et ipse praecedet ante illum in spiritu et virtute Eliae: ut convertat corda patrum in filios, et incredulos ad prudentiam iustorum, parare Domino plebem perfectam."},
+  d20: {ref:"Luke 1:26-28, 30-33", refLa:"Lc 1:26-28, 30-33",
+    en:"And in the sixth month, the angel Gabriel was sent from God into a city of Galilee, called Nazareth, To a virgin espoused to a man whose name was Joseph, of the house of David: and the virgin's name was Mary. And the angel being come in, said unto her: Hail, full of grace, the Lord is with thee: blessed art thou among women. And the angel said to her: Fear not, Mary, for thou hast found grace with God. Behold thou shalt conceive in thy womb and shalt bring forth a son: and thou shalt call his name Jesus. He shall be great and shall be called the Son of the Most High. And the Lord God shall give unto him the throne of David his father: and he shall reign in the house of Jacob for ever. And of his kingdom there shall be no end.",
+    la:"In mense autem sexto, missus est angelus Gabriel a Deo in civitatem Galilaeae, cui nomen Nazareth, ad virginem desponsatam viro, cui nomen erat Ioseph, de domo David: et nomen virginis Maria. Et ingressus angelus ad eam dixit: Ave gratia plena: Dominus tecum: benedicta tu in mulieribus. Et ait angelus ei: Ne timeas, Maria: invenisti enim gratiam apud Deum. Ecce concipies in utero, et paries filium, et vocabis nomen eius Iesum: hic erit magnus, et Filius Altissimi vocabitur, et dabit illi Dominus Deus sedem David patris eius: et regnabit in domo Iacob in aeternum, et regni eius non erit finis."},
+  d21: {ref:"Luke 1:39-45", refLa:"Lc 1:39-45",
+    en:"And Mary rising up in those days, went into the hill country with haste into a city of Juda. And she entered into the house of Zachary and saluted Elizabeth. And it came to pass that when Elizabeth heard the salutation of Mary, the infant leaped in her womb. And Elizabeth was filled with the Holy Ghost. And she cried out with a loud voice and said: Blessed art thou among women and blessed is the fruit of thy womb. And whence is this to me that the mother of my Lord should come to me? For behold as soon as the voice of thy salutation sounded in my ears, the infant in my womb leaped for joy. And blessed art thou that hast believed, because those things shall be accomplished that were spoken to thee by the Lord.",
+    la:"Exsurgens autem Maria in diebus illis, abiit in montana cum festinatione, in civitatem Iuda: et intravit in domum Zachariae, et salutavit Elisabeth. Et factum est, ut audivit salutationem Mariae Elisabeth, exsultavit infans in utero eius: et repleta est Spiritu Sancto Elisabeth: et exclamavit voce magna, et dixit: Benedicta tu inter mulieres, et benedictus fructus ventris tui. Et unde hoc mihi, ut veniat mater Domini mei ad me? Ecce enim ut facta est vox salutationis tuae in auribus meis, exsultavit in gaudio infans in utero meo. Et beata, quae credidisti, quoniam perficientur ea, quae dicta sunt tibi a Domino."},
+  d22: {ref:"Luke 1:46-50", refLa:"Lc 1:46-50",
+    en:"And Mary said: My soul doth magnify the Lord. And my spirit hath rejoiced in God my Saviour. Because he hath regarded the humility of his handmaid: for behold from henceforth all generations shall call me blessed. Because he that is mighty hath done great things to me: and holy is his name. And his mercy is from generation unto generations, to them that fear him.",
+    la:"Et ait Maria: Magnificat anima mea Dominum: et exsultavit spiritus meus in Deo salutari meo. Quia respexit humilitatem ancillae suae: ecce enim ex hoc beatam me dicent omnes generationes, quia fecit mihi magna qui potens est: et sanctum nomen eius, et misericordia eius a progenie in progenies timentibus eum."},
+  d23: {ref:"Luke 1:76-79", refLa:"Lc 1:76-79",
+    en:"And thou, child, shalt be called the prophet of the Highest: for thou shalt go before the face of the Lord to prepare his ways: To give knowledge of salvation to his people, unto the remission of their sins. Through the bowels of the mercy of our God, in which the Orient from on high hath visited us: To enlighten them that sit in darkness and in the shadow of death: to direct our feet into the way of peace.",
+    la:"Et tu puer, propheta Altissimi vocaberis: praeibis enim ante faciem Domini parare vias eius, ad dandam scientiam salutis plebi eius in remissionem peccatorum eorum per viscera misericordiae Dei nostri, in quibus visitavit nos, oriens ex alto: illuminare his qui in tenebris et in umbra mortis sedent: ad dirigendos pedes nostros in viam pacis."},
+  d24: {ref:"Matthew 1:18-21", refLa:"Mt 1:18-21",
+    en:"Now the generation of Christ was in this wise. When as his mother Mary was espoused to Joseph, before they came together, she was found with child, of the Holy Ghost. Whereupon Joseph her husband, being a just man, and not willing publicly to expose her, was minded to put her away privately. But while he thought on these things, behold the Angel of the Lord appeared to him in his sleep, saying: Joseph, son of David, fear not to take unto thee Mary thy wife, for that which is conceived in her, is of the Holy Ghost. And she shall bring forth a son: and thou shalt call his name Jesus. For he shall save his people from their sins.",
+    la:"Christi autem generatio sic erat: cum esset desponsata mater eius Maria Ioseph, antequam convenirent inventa est in utero habens de Spiritu Sancto. Ioseph autem vir eius cum esset iustus, et nollet eam traducere, voluit occulte dimittere eam. Haec autem eo cogitante, ecce angelus Domini apparuit in somnis ei, dicens: Ioseph, fili David, noli timere accipere Mariam coniugem tuam: quod enim in ea natum est, de Spiritu Sancto est. Pariet autem filium: et vocabis nomen eius Iesum: ipse enim salvum faciet populum suum a peccatis eorum."},
+  d25: {ref:"Luke 2:10-14", refLa:"Lc 2:10-14",
+    en:"And the angel said to them: Fear not; for, behold, I bring you good tidings of great joy that shall be to all the people: For, this day is born to you a Saviour, who is Christ the Lord, in the city of David. And this shall be a sign unto you. You shall find the infant wrapped in swaddling clothes and laid in a manger. And suddenly there was with the angel a multitude of the heavenly army, praising God and saying: Glory to God in the highest: and on earth peace to men of good will.",
+    la:"Et dixit illis angelus: Nolite timere: ecce enim evangelizo vobis gaudium magnum, quod erit omni populo: quia natus est vobis hodie Salvator, qui est Christus Dominus, in civitate David. Et hoc vobis signum: invenietis infantem pannis involutum, et positum in praesepio. Et subito facta est cum angelo multitudo militiae caelestis laudantium Deum, et dicentium: Gloria in altissimis Deo, et in terra pax hominibus bonae voluntatis."}
+};
+/* ===================== end of editable section ===================== */
+
+const APP_VERSION="1";
+const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
+const LS_KEY="lightofadvent-data", THEME_KEY="lightofadvent-theme", PIN_KEY="lightofadvent-pin";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uidGen=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ANDREW_N=15, ADVENT_PRAYED_MIN=7;   // an Advent counts toward "Advents in a row" with at least 7 days prayed
+
+function blankState(){return{v:1,days:{},lit:{},andrew:{},reflections:{},intention:"",journal:[],badges:{},updatedAt:0}}
+let state=blankState();
+try{const raw=localStorage.getItem(LS_KEY);if(raw){const s=JSON.parse(raw);if(s&&s.days&&typeof s.days==="object")state=Object.assign(blankState(),s);}}catch(e){}
+
+/* ---------- dates: a day runs midnight to midnight on this phone's clock ---------- */
+const pad=n=>String(n).padStart(2,"0");
+const dk=d=>{const x=new Date(d);return x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate())};
+const fromDk=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(k,n)=>{const d=fromDk(k);d.setDate(d.getDate()+n);return dk(d)};
+const todayK=()=>dk(new Date());
+const daysBetween=(a,b)=>Math.round((fromDk(b)-fromDk(a))/86400000);
+const fmtDate=iso=>new Date(iso).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"});
+const fmtLong=d=>new Date(d).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+const fmtShort=iso=>new Date(iso).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+const fmtTime=iso=>new Date(iso).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+const num=n=>n.toLocaleString();
+
+function save(){
+  state.updatedAt=Date.now();
+  try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}
+}
+
+/* ---------- the Advent season, worked out from the phone's clock ---------- */
+// First Sunday of Advent: the fourth Sunday before Christmas
+function adventStart(y){const xmas=new Date(y,11,25);return new Date(y,11,25-(xmas.getDay()||7)-21)}
+function season(k){
+  const d=fromDk(k),y=d.getFullYear(),s=dk(adventStart(y)),eve=`${y}-12-24`,xm=`${y}-12-25`;
+  if(k>=s&&k<=eve){const n=daysBetween(s,k);return{kind:"advent",ay:y,start:s,idx:n,week:Math.floor(n/7)+1,dow:d.getDay(),total:daysBetween(s,eve)+1}}
+  if(k===xm)return{kind:"christmas",ay:y,start:s};
+  const next=k<s?s:dk(adventStart(y+1));
+  return{kind:"none",next,tide:(d.getMonth()===11&&k>xm)||(d.getMonth()===0&&d.getDate()<=6)};
+}
+const adventDays=ay=>{const s=dk(adventStart(ay)),out=[];for(let k=s;k<=`${ay}-12-24`;k=addDays(k,1))out.push(k);return out};
+const sundayOf=(ay,w)=>addDays(dk(adventStart(ay)),7*(w-1));
+const ORD=["First","Second","Third","Fourth"],ROM=["I","II","III","IV"];
+const WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const WD_LA=["Dominica","Feria II","Feria III","Feria IV","Feria V","Feria VI","Sabbato"];
+const CANDLE=["first violet candle","second violet candle","rose candle","last violet candle"];
+const CANDLE_LA=["prima candela violacea","secunda candela violacea","candela rosea","ultima candela violacea"];
+function oDay(k){const d=fromDk(k);return d.getMonth()===11&&d.getDate()>=17&&d.getDate()<=23?d.getDate():0}
+function andrewDay(k){const d=fromDk(k);return (d.getMonth()===10&&d.getDate()===30)||(d.getMonth()===11&&d.getDate()<=24)}
+function dayTitle(k,la){
+  const s=season(k),d=fromDk(k);
+  if(s.kind==="christmas")return la?"In Nativitate Domini":"The Nativity of the Lord";
+  if(s.kind!=="advent")return "";
+  const eve=d.getMonth()===11&&d.getDate()===24,o=oDay(k);
+  if(s.dow===0){const t=la?`Dominica ${ROM[s.week-1]} Adventus${s.week===3?" (Gaudete)":""}`:`${ORD[s.week-1]} Sunday of Advent${s.week===3?" (Gaudete)":""}`;
+    return eve?(la?t+" · Vigilia Nativitatis":t+" · Christmas Eve"):t}
+  if(eve)return la?"Vigilia Nativitatis Domini":"Christmas Eve";
+  if(o)return la?`Die ${o} Decembris · ${PRAYERS_LA.oAntiphon[o][0]}`:`December ${o} · ${PRAYERS.oAntiphon[o][0]}`;
+  return la?`${WD_LA[s.dow]} hebdomadae ${ROM[s.week-1]} Adventus`:`${WD[s.dow]} of the ${ORD[s.week-1]} Week of Advent`;
+}
+function readingKey(k){
+  const s=season(k),d=fromDk(k),m=d.getMonth(),dt=d.getDate();
+  if(s.kind==="christmas")return "d25";
+  if(m===11&&dt===24)return "d24";
+  if(s.dow===0)return "sun"+s.week;
+  if(m===11&&dt>=17)return "d"+dt;
+  const key=`w${s.week}d${s.dow}`;return READINGS[key]?key:"sun"+s.week;
+}
+
+/* ---------- days prayed ---------- */
+const prayedKeys=()=>Object.keys(state.days).sort();
+function streaks(){
+  const days=prayedKeys(),t=todayK();let longest=0,run=0,prev=null;
+  for(const k of days){run=(prev&&addDays(prev,1)===k)?run+1:1;longest=Math.max(longest,run);prev=k}
+  let k=state.days[t]?t:(state.days[addDays(t,-1)]?addDays(t,-1):null),cur=0;
+  while(k&&state.days[k]){cur++;k=addDays(k,-1)}
+  return{cur,longest};
+}
+function adventSummary(ay){
+  const ks=adventDays(ay),t=todayK(),p=ks.filter(k=>state.days[k]);
+  let longest=0,run=0;for(const k of ks){run=state.days[k]?run+1:0;longest=Math.max(longest,run)}
+  return{ay,total:ks.length,soFar:ks.filter(k=>k<=t).length,prayed:p.length,sundays:[1,2,3,4].filter(w=>state.days[sundayOf(ay,w)]).length,longest,xmas:!!state.days[`${ay}-12-25`],every:p.length===ks.length};
+}
+// the Advent shown in the tracker: the current one, or the one coming next
+function focusAdvent(){const s=season(todayK());if(s.kind!=="none")return s.ay;const d=new Date();return d.getMonth()===0?d.getFullYear()-1:d.getFullYear()}
+function addDay(k,o){
+  const t=todayK();let at;if(k===t)at=new Date().toISOString();else{const d=fromDk(k);d.setHours(12,0,0,0);at=d.toISOString()}
+  state.days[k]={at,src:o.src||"mark",lang:o.lang||"en",fam:!!o.fam};save();render();evalBadges(true);
+}
+// unmarking a day (button, calendar or menu) resets that day's prayers: no gold, nothing lit
+function unmarkDay(k){
+  delete state.days[k];
+  for(const key in state.lit)if(dk(state.lit[key])===k)delete state.lit[key];
+  delete state.andrew[k];clearSecGold(k);save();render();evalBadges(false);
+  if(!$("prayOverlay").hidden)redrawKeepingPlace();
+}
+const STAR_PTS="0.00,-7.50 1.88,-2.59 7.13,-2.32 3.04,0.99 4.41,6.07 0.00,3.20 -4.41,6.07 -3.04,0.99 -7.13,-2.32 -1.88,-2.59";
+const starSvg=cls=>`<svg class="${cls}" viewBox="-8 -8 16 16" aria-hidden="true"><polygon class="refl-star" points="${STAR_PTS}"/></svg>`;
+
+/* =====================================================================
+   The wreath: drawn in SVG, four candles (violet, violet, rose, violet)
+   on an evergreen ring, and the white Christ candle in the middle.
+   ===================================================================== */
+function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const LEAF=["#1e3f2c","#2f5c40","#4f8a5c"],BERRY="#b8324f";
+const leafP=(x,y,a,L,w,f)=>`<path d="M0,${-L}C${w},${-L/2} ${w},${L/2} 0,${L}C${-w},${L/2} ${-w},${-L/2} 0,${-L}Z" fill="${f}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${a.toFixed(0)})"/>`;
+const W={cx:160,cy:170,rx:118,ry:36,angs:[196,284,16,104]};
+let ringCache=null;
+function ringParts(){
+  if(ringCache)return ringCache;
+  const r=rng(7),back=[],front=[],n=70;
+  for(let layer=0;layer<2;layer++){const cols=layer?[LEAF[1],LEAF[2]]:[LEAF[0],LEAF[1]];
+    for(let i=0;i<n;i++){const t=2*Math.PI*(i+layer*.5)/n;
+      for(const side of[-1,1]){const rr=1+side*.11+(r()-.5)*.06,x=W.cx+W.rx*rr*Math.cos(t),y=W.cy+W.ry*rr*Math.sin(t);
+        const tang=Math.atan2(W.ry*Math.cos(t),-W.rx*Math.sin(t))*180/Math.PI,a=tang+side*35+(r()-.5)*30;
+        (Math.sin(t)>.02?front:back).push(leafP(x,y,a,12*(.85+r()*.25),4.6,cols[Math.floor(r()*2)]))}}}
+  for(let i=0;i<14;i++){const t=2*Math.PI*(i+.3)/14,x=W.cx+W.rx*Math.cos(t)+(r()-.5)*8,y=W.cy+W.ry*Math.sin(t)+(r()-.5)*6;
+    (Math.sin(t)>.02?front:back).push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${BERRY}"/>`)}
+  return ringCache={back:back.join(""),front:front.join("")};
+}
+const CCOL=[["#5b2d86","#3d1c5c"],["#5b2d86","#3d1c5c"],["#d9849f","#b85f7e"],["#5b2d86","#3d1c5c"]],CWHITE=["#fbf6ea","#e2d6bd"];
+function flameSvg(x,y,gid){
+  return `<circle class="glow" cx="${x}" cy="${y-9}" r="24" fill="url(#${gid})"/><g class="fl"><path d="M${x},${y-22}C${x+7},${y-12} ${x+7},${y-3} ${x},${y}C${x-7},${y-3} ${x-7},${y-12} ${x},${y-22}Z" fill="#f7b733"/><path d="M${x},${y-13}C${x+3.2},${y-7} ${x+3.2},${y-2.5} ${x},${y-.5}C${x-3.2},${y-2.5} ${x-3.2},${y-7} ${x},${y-13}Z" fill="#fff4c9"/></g>`;
+}
+function candleSvg(id,x,base,h,col,w,lit,next,lighting,label,gid){
+  const top=base-h;
+  return `<g class="cand${lit?" lit":""}${next?" next":""}${lighting?" lighting":""}" data-c="${id}" role="button" tabindex="0" aria-label="${esc(label)}">`+
+    `<rect class="hit" x="${x-24}" y="${top-34}" width="48" height="${h+42}" rx="10"/>`+
+    `<rect x="${x-w/2}" y="${top}" width="${w}" height="${h}" rx="2" fill="${col[0]}"/><rect x="${x+w/2-w*.3}" y="${top}" width="${w*.3}" height="${h}" fill="${col[1]}" opacity=".55"/>`+
+    `<ellipse cx="${x}" cy="${top}" rx="${w/2}" ry="${w*.18}" fill="${col[1]}"/><line class="wick" x1="${x}" y1="${top}" x2="${x}" y2="${top-5}" stroke="#3a2a1a" stroke-width="1.4" stroke-linecap="round"/>`+
+    (lit?flameSvg(x,top-3,gid):next?`<circle class="hint" cx="${x}" cy="${top-14}" r="9" fill="none" stroke="#c9a24a" stroke-width="1.6" stroke-dasharray="3 3"/>`:"")+`</g>`;
+}
+// which candles burn on day k
+function wreathState(k){
+  const s=season(k),t=todayK();
+  if(s.kind==="advent"){const N=s.week,rec=state.lit[`${s.ay}-w${N}`],cur=!!(rec&&dk(rec)<=k);
+    const lit=[0,1,2,3].map(i=>i<N-1||(i===N-1&&cur));return{s,lit,christ:false,next:k===t&&!cur?N-1:-1,christNext:false}}
+  if(s.kind==="christmas"){const rec=state.lit[`${s.ay}-c`];const c=!!rec;return{s,lit:[1,1,1,1].map(Boolean),christ:c,next:-1,christNext:k===t&&!c}}
+  const all=!!s.tide;return{s,lit:[all,all,all,all],christ:all,next:-1,christNext:false};
+}
+let lightingId=null,wreathN=0;
+function wreathSvg(k){
+  const ws=wreathState(k),gid="wg"+(++wreathN),parts=ringParts(),la=lang==="la";
+  const pos=W.angs.map(a=>[W.cx+W.rx*Math.cos(a*Math.PI/180),W.cy+W.ry*Math.sin(a*Math.PI/180)]);
+  const order=[0,1,2,3].sort((a,b)=>pos[a][1]-pos[b][1]);let o="",christDone=false;
+  const christ=()=>candleSvg("c",W.cx,W.cy+2,104,CWHITE,18,ws.christ,ws.christNext,lightingId==="c",(la?"Candela Christi":"White Christ candle")+(ws.christ?(la?", accensa":", lit"):""),gid);
+  for(const i of order){
+    if(!christDone&&pos[i][1]>W.cy){o+=christ();christDone=true}
+    const name=la?CANDLE_LA[i]:CANDLE[i];
+    o+=candleSvg(i,Math.round(pos[i][0]),Math.round(pos[i][1])+2,82,CCOL[i],16,ws.lit[i],ws.next===i,lightingId===i,name.charAt(0).toUpperCase()+name.slice(1)+(ws.lit[i]?(la?", accensa":", lit"):ws.next===i?(la?". Tange ut accendas":". Tap to light it"):""),gid);
+  }
+  if(!christDone)o+=christ();
+  return `<svg class="wreath" viewBox="0 0 320 232" role="group" aria-label="${la?"Corona Adventus":"Advent wreath"}"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset=".45" stop-color="#ffc35a" stop-opacity=".25"/><stop offset="1" stop-color="#ffc35a" stop-opacity="0"/></radialGradient></defs>${parts.back}${o}${parts.front}</svg>`;
+}
+function wreathCaption(k){
+  const ws=wreathState(k),s=ws.s,t=todayK();
+  if(s.kind==="advent"){const N=s.week;
+    if(k!==t)return "";
+    if(ws.next>=0)return `Tap the ${CANDLE[ws.next]} to light it`;
+    return `${N===1?"One candle":N===2?"Two candles":N===3?"Three candles":"All four candles"} burning · tap the newest to take it back`}
+  if(s.kind==="christmas")return k!==t?"":ws.christ?"Christ is born. Tap the Christ candle to take it back":"Tap the white Christ candle to light it";
+  return s.tide?"The wreath burns through Christmastide":"The wreath rests until Advent";
+}
+function onCandle(c,k){
+  const t=todayK();
+  if(k!==t){toast(T("Candles can be lit only for today","Candelae tantum hodie accendi possunt"));return}
+  const s=season(k);
+  if(s.kind==="advent"){const N=s.week;
+    if(c==="c"){toast(T("The white Christ candle is lit at Christmas","Candela Christi in Nativitate accenditur"));return}
+    const i=+c;
+    if(i<N-1){toast(`The ${CANDLE[i]} has burned since the ${ORD[i]} Sunday`);return}
+    if(i>N-1){toast(`The ${CANDLE[i]} is lit on the ${ORD[i]} Sunday, ${fmtShort(fromDk(sundayOf(s.ay,i+1)))}`);return}
+    const key=`${s.ay}-w${N}`;
+    if(state.lit[key]&&dk(state.lit[key])<=k){delete state.lit[key];lightingId=null;save();redrawWreaths();toast(`The ${CANDLE[i]} is taken back`);evalBadges(false);return}
+    state.lit[key]=new Date().toISOString();lightingId=i;save();redrawWreaths();lightingId=null;
+    toast(`The ${CANDLE[i]} is lit. Come, Lord Jesus.`);evalBadges(true);return;
+  }
+  if(s.kind==="christmas"){
+    if(c!=="c"){toast("All four candles burn at Christmas. Light the Christ candle in the middle.");return}
+    const key=`${s.ay}-c`;
+    if(state.lit[key]){delete state.lit[key];save();redrawWreaths();toast("The Christ candle is taken back");evalBadges(false);return}
+    state.lit[key]=new Date().toISOString();lightingId="c";save();redrawWreaths();lightingId=null;toast("Christ is born! Glory to God in the highest.");evalBadges(true);return;
+  }
+  toast(s.tide?"Merry Christmas. The wreath rests after Christmastide until Advent.":`The wreath rests until Advent begins on ${fmtLong(fromDk(s.next))}`);
+}
+function redrawWreaths(){
+  const h=$("homeWreath");if(h){h.innerHTML=wreathSvg(todayK());$("homeCap").textContent=wreathCaption(todayK())}
+  const m=$("sheetWreath");if(m&&!$("prayOverlay").hidden)m.innerHTML=wreathSvg(prayCtx.k);
+}
+function wreathEvents(el,getK){
+  el.addEventListener("click",e=>{const c=e.target.closest(".cand");if(c)onCandle(c.dataset.c,getK())});
+  el.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest(".cand")){e.preventDefault();onCandle(e.target.closest(".cand").dataset.c,getK())}});
+}
+
+/* ---------- today card ---------- */
+function drawToday(){
+  const t=todayK(),s=season(t),now=new Date(),day=state.days[t],c=$("todayCard");
+  let title="",why="",acts="",links="";
+  if(s.kind==="advent"){title=dayTitle(t);const left=daysBetween(t,`${s.ay}-12-25`);
+    why=`Day ${s.idx+1} of ${s.total} · ${left===1?"Christmas is tomorrow":`${left} days until Christmas`}`}
+  else if(s.kind==="christmas"){title=dayTitle(t);why="Christ is born! Light the white Christ candle."}
+  else{title=`Advent begins ${fmtLong(fromDk(s.next))}`;const n=daysBetween(t,s.next);why=s.tide?"Merry Christmas. The wreath rests until Advent.":`In ${n} ${n===1?"day":"days"}. You can read the prayers ahead of time.`}
+  const inSeason=s.kind!=="none";
+  const status=!inSeason?"":day?`<div class="today-status done">${checkSvg()}<span>${day.src==="app"?"Prayed today":"Marked prayed today"} at ${fmtTime(day.at)}${day.fam?" · as a family":""}</span></div>`
+    :`<div class="today-status"><span style="color:var(--muted)">Not yet prayed today</span></div>`;
+  if(inSeason){acts=`<div class="actions"><button class="btn primary" id="prayBtn">Pray today’s prayers</button>${day?`<button class="btn" id="unmarkBtn">Unmark today</button>`:`<button class="btn gold" id="markBtn">Mark today prayed</button>`}</div>`;
+    const hasRefl=!!(state.reflections[t]&&state.reflections[t].text);
+    links=`<div class="link-row"><button class="link-btn" id="todayReflBtn">${hasRefl?"View today’s reflection":"Write a reflection"}</button><button class="link-btn" id="todayDayBtn">See today</button></div>`}
+  else acts=`<div class="actions" style="grid-template-columns:1fr"><button class="btn primary" id="prayBtn">Preview the prayers</button></div>`;
+  c.innerHTML=`<span class="label">Today · ${esc(fmtLong(now))}</span>
+    <p class="today-set${s.kind==="advent"&&s.week===3&&s.dow===0?" gaudete":""}">${esc(title)}</p><p class="today-why">${esc(why)}</p>
+    <div class="wreath-box" id="homeWreath">${wreathSvg(t)}</div><p class="wreath-cap" id="homeCap">${esc(wreathCaption(t))}</p>
+    ${status}${acts}${links}`;
+  $("prayBtn").onclick=()=>openPrayers(t);
+  if($("markBtn"))$("markBtn").onclick=()=>openMark(t);
+  if($("unmarkBtn"))$("unmarkBtn").onclick=()=>confirmBox("Unmark today?","Today will show as not prayed. Today’s prayers go back to the start: no gold, and today’s candles go out.","Unmark",()=>{unmarkDay(t);toast("Today unmarked")});
+  if($("todayReflBtn"))$("todayReflBtn").onclick=()=>openRefl({k:t});
+  if($("todayDayBtn"))$("todayDayBtn").onclick=()=>openCalDay(t);
+}
+const checkSvg=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--gold)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="var(--gold-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+wreathEvents($("todayCard"),()=>todayK());
+
+/* ---------- intention card ---------- */
+let editing=false;
+function drawIntent(){
+  const c=$("intentCard");
+  if(editing){
+    c.innerHTML=`<label class="label" for="editIntent">Your intention at the wreath</label><textarea id="editIntent" placeholder="Someone or something to pray for…">${esc(state.intention||"")}</textarea>
+      <div class="intent-row"><span class="meta">Shown at the top of the prayers</span><span><button class="link-btn" id="editCancel">Cancel</button> <button class="link-btn" id="editSave">Save</button></span></div>`;
+    $("editIntent").focus();
+    $("editCancel").onclick=()=>{editing=false;drawIntent()};
+    $("editSave").onclick=()=>{state.intention=$("editIntent").value.trim();editing=false;save();render();toast("Intention saved")};
+    return;
+  }
+  c.innerHTML=`<span class="label">Praying for</span>
+    <p class="intent-text${state.intention?"":" empty"}">${state.intention?esc(state.intention):"No intention written yet."}</p>
+    <div class="intent-row"><button class="link-btn" id="pickJBtn">From your journal</button><button class="link-btn" id="editBtn">${state.intention?"Edit intention":"Add an intention"}</button></div>`;
+  $("editBtn").onclick=()=>{editing=true;drawIntent()};
+  $("pickJBtn").onclick=()=>{jEdit=null;jDel=null;drawJournal();show("journalOverlay")};
+}
+
+/* ---------- gentle notes ---------- */
+function drawDailyNote(){
+  const el=$("dailyNote"),t=todayK(),s=season(t);el.hidden=true;
+  if(s.kind!=="advent"||state.days[t])return;
+  const before=adventDays(s.ay).filter(k=>k<t&&state.days[k]),st=streaks();
+  if(!before.length){if(s.idx>0){el.textContent=`Advent began on ${fmtLong(fromDk(s.start))}. It isn’t too late: light the candles and begin today, whenever you’re ready.`;el.hidden=false}return}
+  const last=before[before.length-1],gap=daysBetween(last,t);
+  if(gap===1&&st.cur>=2){el.textContent=`You’ve prayed ${st.cur} days in a row. The candles are ready whenever you are today.`;el.hidden=false}
+  else if(gap>=2){el.textContent=`Your last time at the wreath was ${fmtLong(fromDk(last))}. Missed days happen to everyone; Our Lord is glad whenever you return. Pray today whenever you’re ready.`;el.hidden=false}
+}
+
+/* ---------- stats ---------- */
+function drawStats(){
+  const ay=focusAdvent(),a=adventSummary(ay),st=streaks();
+  const advs=[...new Set(prayedKeys().map(k=>season(k).ay).filter(Boolean))].length;
+  $("statsTitle").textContent=`Advent ${ay}`;
+  const box=(n,l,hl)=>`<div class="stat${hl?" hl":""}"><b>${n}</b><span>${l}</span></div>`;
+  $("stats").innerHTML=box(num(a.prayed),`Days prayed, of ${a.soFar} so far`,true)+box(num(st.cur),st.cur===1?"Day in a row":"Days in a row")+box(num(st.longest),"Longest streak")+
+    box(`${a.sundays}/4`,"Sundays prayed")+box(num(Object.values(state.reflections).filter(r=>r&&r.text).length),"Reflections")+box(num(advs),advs===1?"Advent prayed":"Advents prayed");
+}
+
+/* ---------- calendar of Advent days ---------- */
+let calY=null;
+function drawCal(){
+  const fa=focusAdvent();if(!calY)calY=fa;
+  const years=prayedKeys().map(k=>season(k).ay).filter(Boolean),minY=Math.min(fa,...years),t=todayK();
+  const s=dk(adventStart(calY)),end=`${calY}-12-25`,gaud=sundayOf(calY,3);
+  let cells=["S","M","T","W","T","F","S"].map(w=>`<div class="cal-wd" aria-hidden="true">${w}</div>`).join(""),w=0;
+  for(let k=s;k<=end;k=addDays(k,1)){
+    const d=fromDk(k),dow=d.getDay();
+    if(dow===0||k===s){w++;cells+=`<div class="cal-wk">${k===end?"Christmas":`Week ${w}`}</div>`;if(k===s)for(let i=0;i<dow;i++)cells+=`<div></div>`}
+    const p=state.days[k],fut=k>t,refl=state.reflections[k]&&state.reflections[k].text,xm=k===end;
+    const cls=["cal-d",p?"p1":"",dow===0&&!xm?(k===gaud?"gaud":"sun"):"",xm?"xmas":"",k===t?"today":"",fut?"future":""].join(" ");
+    const mo=d.getDate()===1||k===s?`<span class="mo">${d.toLocaleDateString(undefined,{month:"short"})}</span>`:"";
+    const lbl=fromDk(k).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+(xm?", Christmas":dow===0?`, ${k===gaud?"Gaudete Sunday":"Sunday of Advent"}`:"")+(p?", prayed":", not prayed")+(refl?", has a reflection":"");
+    cells+=`<button class="${cls}" data-k="${k}" ${fut?"disabled":""} aria-label="${esc(lbl)}">${d.getDate()}${mo}${refl?starSvg("st"):""}</button>`;
+  }
+  const a=adventSummary(calY);
+  $("calCard").innerHTML=`<div class="cal-head"><button class="cal-nav" id="calPrev" aria-label="Earlier Advent" ${calY<=minY?"disabled":""}>‹</button><h2>Advent ${calY}</h2><button class="cal-nav" id="calNext" aria-label="Later Advent" ${calY>=fa?"disabled":""}>›</button></div>
+    <div class="meta" style="text-align:center;margin-top:-4px">${a.prayed} of ${a.total} days prayed${a.xmas?" · and Christmas Day":""}</div>
+    <div class="cal-grid">${cells}</div>
+    <div class="cal-legend"><span><i style="background:var(--violet)"></i>Prayed</span><span><i style="box-shadow:inset 0 0 0 1.6px var(--violet)"></i>Sunday</span><span><i style="box-shadow:inset 0 0 0 1.6px var(--rose)"></i>Gaudete Sunday</span><span><i style="background:var(--gold)"></i>Christmas</span><span><svg width="12" height="12" viewBox="-8 -8 16 16" aria-hidden="true" style="vertical-align:-1px;margin-right:4px"><polygon class="refl-star" points="${STAR_PTS}"/></svg>Reflection</span></div>`;
+  $("calPrev").onclick=()=>{calY--;drawCal()};$("calNext").onclick=()=>{calY++;drawCal()};
+}
+$("calCard").addEventListener("click",e=>{const b=e.target.closest(".cal-d");if(b&&!b.disabled)openCalDay(b.dataset.k)});
+
+let calDayK=null;
+function openCalDay(k){calDayK=k;drawCalDay();show("calDayOverlay")}
+function drawCalDay(){
+  const k=calDayK,p=state.days[k],t=todayK();
+  $("calDayTitle").textContent=k===t?`Today, ${fmtShort(fromDk(k))}`:fmtLong(fromDk(k));
+  $("calDaySub").textContent=dayTitle(k);
+  $("calDayMeta").textContent=p?`${p.src==="app"?"Prayed here":"Marked prayed"} at ${fmtTime(p.at)}${p.fam?" · as a family":""}${p.lang==="la"?" · in Latin":""}`:(k===t?"Not yet prayed today.":"Not marked as prayed.");
+  const r=state.reflections[k];
+  $("calDayRefl").hidden=!(r&&r.text);if(r&&r.text)$("calDayReflText").textContent=r.text;
+  $("calDayReflBtn").textContent=r&&r.text?"View or edit reflection":"Add reflection";
+  const add=$("calDayAdd");add.textContent=p?(k===t?"Unmark today":"Unmark this day"):(k===t?"Mark today prayed":"I prayed this day");
+  add.classList.toggle("rose",!!p);
+}
+$("calDayClose").onclick=()=>hide("calDayOverlay");
+$("calDayReflBtn").onclick=()=>{hide("calDayOverlay");openRefl({k:calDayK,back:"calDayOverlay"})};
+$("calDayPray").onclick=()=>{hide("calDayOverlay");openPrayers(calDayK)};
+$("calDayAdd").onclick=()=>{const k=calDayK;hide("calDayOverlay");
+  if(state.days[k])confirmBox(k===todayK()?"Unmark today?":"Unmark this day?",`${fmtLong(fromDk(k))} will show as not prayed, and that day’s prayers go back to the start: no gold, nothing lit.`,"Unmark",()=>{unmarkDay(k);toast("Day unmarked");drawCalDay();show("calDayOverlay")},()=>show("calDayOverlay"));
+  else openMark(k)};
+
+/* ---------- past Advents, kept for comparison ---------- */
+function drawHist(){
+  const fa=focusAdvent(),years=[...new Set([fa,...prayedKeys().map(k=>season(k).ay).filter(Boolean)])].sort((a,b)=>b-a);
+  $("adventHist").innerHTML=years.map(y=>{const a=adventSummary(y),cur=y===fa;
+    const chip=a.every?`<span class="chip done">Every day</span>`:cur?`<span class="chip">${season(todayK()).kind==="none"&&todayK()<dk(adventStart(y))?"Coming":"This Advent"}</span>`:"";
+    return `<li class="hist-item"><div class="hist-body">${chip}<p class="hist-intent">Advent ${y}</p><div class="bar"><i style="width:${(a.prayed/a.total*100).toFixed(1)}%"></i></div><div class="meta">${a.prayed} of ${a.total} days · ${a.sundays} of 4 Sundays · longest run ${a.longest} ${a.longest===1?"day":"days"}${a.xmas?" · Christmas Day":""}</div></div><button class="link-btn" data-y="${y}">Calendar</button></li>`}).join("");
+}
+$("adventHist").addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b)return;calY=+b.dataset.y;drawCal();$("calCard").scrollIntoView({behavior:"smooth",block:"start"})});
+
+/* ---------- mark a day prayed (from a printed booklet) ---------- */
+let markK=null;
+function openMark(k){
+  markK=k;const t=todayK();
+  $("markTitle").textContent=k===t?"Mark today prayed":"Mark a day prayed";
+  $("markMeta").textContent=(k===t?`For today, ${fmtLong(new Date())}.`:`For ${fmtLong(fromDk(k))}.`)+" Use this when you pray from a printed booklet.";
+  $("markLatin").checked=lang==="la";$("markFamily").checked=family;
+  show("markOverlay");
+}
+$("markCancel").onclick=()=>hide("markOverlay");
+$("markGo").onclick=()=>{const k=markK,t=todayK();hide("markOverlay");
+  addDay(k,{src:"mark",lang:$("markLatin").checked?"la":"en",fam:$("markFamily").checked});
+  toast(k===t?"Today is marked prayed. God bless you.":`Marked prayed for ${fmtShort(fromDk(k))}`)};
+
+/* ---------- confirm box ---------- */
+let confirmCb=null,confirmCancelCb=null;
+function confirmBox(title,text,yes,cb,cancelCb){$("confirmTitle").textContent=title;$("confirmText").textContent=text;$("confirmYes").textContent=yes;confirmCb=cb;confirmCancelCb=cancelCb||null;show("confirmOverlay")}
+$("confirmNo").onclick=()=>{hide("confirmOverlay");const c=confirmCancelCb;confirmCb=confirmCancelCb=null;if(c)c()};
+$("confirmYes").onclick=()=>{hide("confirmOverlay");const c=confirmCb;confirmCb=confirmCancelCb=null;if(c)c()};
+
+/* ---------- reflections notepad ---------- */
+let reflCtx=null,reflDelArmed=false;
+const reflGet=c=>state.reflections[c.k]&&state.reflections[c.k].text?state.reflections[c.k]:null;
+function openRefl(c){
+  reflCtx=c;const r=reflGet(c);
+  $("reflTitle").textContent=c.k===todayK()?"Today’s reflection":`Reflection for ${fmtShort(fromDk(c.k))}`;
+  const sub=dayTitle(c.k);
+  $("reflMeta").textContent=[sub,state.intention?`Praying for: ${state.intention}`:"",r?`Last saved ${fmtShort(r.updatedAt)}`:""].filter(Boolean).join(" · ");
+  $("reflText").value=r?r.text:"";reflDelArmed=false;$("reflDelete").textContent="Delete reflection";$("reflDelete").hidden=!r;
+  show("reflOverlay");setTimeout(()=>$("reflText").focus(),50);
+}
+function reflBack(){const b=reflCtx&&reflCtx.back;if(b==="calDayOverlay"){drawCalDay();show(b)}}
+$("reflCancel").onclick=()=>{hide("reflOverlay");reflBack()};
+$("reflSave").onclick=()=>{
+  const t=$("reflText").value.trim();
+  if(t)state.reflections[reflCtx.k]={text:t,updatedAt:new Date().toISOString()};else delete state.reflections[reflCtx.k];
+  save();render();hide("reflOverlay");toast(t?"Reflection saved":"Reflection removed");evalBadges(true);reflBack();
+};
+$("reflDelete").onclick=()=>{
+  if(!reflDelArmed){reflDelArmed=true;$("reflDelete").textContent="Tap again to delete this reflection";return}
+  delete state.reflections[reflCtx.k];save();render();hide("reflOverlay");toast("Reflection deleted");evalBadges(false);reflBack();
+};
+
+/* =====================================================================
+   Achievements
+   ===================================================================== */
+const B=(id,name,hint,icon,label)=>({id,name,hint,icon,label});
+const BADGES=[
+  B("candle1","First Candle","Light your first candle on the wreath","candle1"),
+  B("sun1","First Sunday","Pray on the First Sunday of Advent","sun","I"),
+  B("sun2","Second Sunday","Pray on the Second Sunday of Advent","sun","II"),
+  B("sun3","Gaudete Sunday","Pray on Gaudete Sunday, the rose Third Sunday of Advent","gaudete"),
+  B("sun4","Fourth Sunday","Pray on the Fourth Sunday of Advent","sun","IV"),
+  B("sundays","Every Sunday","Pray on all four Sundays of one Advent","sundays"),
+  B("allLit","All Four Lit","Light all four candles of the wreath","allLit"),
+  B("week","A Full Week","Pray every day of one week of Advent, Sunday to Saturday","week"),
+  B("whole","Whole Advent","Pray every day of Advent, from the First Sunday to Christmas Eve","whole"),
+  B("oant","The O Antiphons","Pray every day from December 17 to 23, all seven O Antiphons","oant"),
+  B("ember","Ember Days","Pray on the Ember Wednesday, Friday and Saturday after Gaudete Sunday","ember"),
+  B("eve","Christmas Eve","Pray on Christmas Eve","star"),
+  B("xmas","Christ Is Born","Pray on Christmas Day","christ"),
+  B("streak3","3 Days in a Row","Pray 3 days in a row","flame","3"),
+  B("streak7","7 Days in a Row","Pray 7 days in a row","flame","7"),
+  B("streak14","14 Days in a Row","Pray 14 days in a row","flame","14"),
+  B("family","Family at the Wreath","Pray together as a family (Family mode, or mark a day prayed as a family)","family"),
+  B("family7","Family Week","Pray together as a family on 7 days","family","7"),
+  B("andrew1","Fifteen Hails","Pray the St. Andrew prayer 15 times in one day","andrew","15"),
+  B("andrew","St. Andrew Novena","Pray the St. Andrew prayer 15 times every day from November 30 to Christmas Eve","andrewStar"),
+  B("latin","Veni, Domine","Pray the prayers in Latin","latin"),
+  B("refl1","First Reflection","Write your first reflection","quill"),
+  B("refl10","10 Reflections","Write 10 reflections","stars","10"),
+  B("advent2","Two Advents","Pray at least 7 days in each of two Advents in a row","rings","2"),
+  B("advent3","Three Advents","Pray at least 7 days in each of three Advents in a row","rings","3"),
+  B("advent5","Five Advents","Pray at least 7 days in each of five Advents in a row","rings","5")
+];
+function earnedDates(){
+  const D=state.days,keys=prayedKeys(),e={},at=k=>D[k].at;
+  const lits=Object.entries(state.lit).filter(([k])=>/-w\d$/.test(k)).map(([,v])=>v).sort();if(lits.length)e.candle1=lits[0];
+  const w4=Object.entries(state.lit).filter(([k])=>/-w4$/.test(k)).map(([,v])=>v).sort();if(w4.length)e.allLit=w4[0];
+  const years=[...new Set(keys.map(k=>season(k).ay).filter(Boolean))].sort();
+  const firstAt=(list)=>list.every(k=>D[k])?list.map(at).sort().pop():null;
+  const earliest=(id,v)=>{if(v&&(!e[id]||v<e[id]))e[id]=v};
+  for(const y of years){
+    for(let w=1;w<=4;w++){const k=sundayOf(y,w);if(D[k])earliest("sun"+w,at(k))}
+    earliest("sundays",firstAt([1,2,3,4].map(w=>sundayOf(y,w))));
+    const ad=adventDays(y);
+    for(let w=0;w*7+6<ad.length;w++)earliest("week",firstAt(ad.slice(w*7,w*7+7)));
+    earliest("whole",firstAt(ad));
+    earliest("oant",firstAt([17,18,19,20,21,22,23].map(d=>`${y}-12-${d}`)));
+    const em=[3,5,6].map(n=>addDays(sundayOf(y,3),n));if(em.every(k=>k<=`${y}-12-24`))earliest("ember",firstAt(em));
+    if(D[`${y}-12-24`])earliest("eve",at(`${y}-12-24`));
+    if(D[`${y}-12-25`])earliest("xmas",at(`${y}-12-25`));
+    const an=[`${y}-11-30`,...Array.from({length:24},(_,i)=>`${y}-12-${pad(i+1)}`)];
+    if(an.every(k=>(state.andrew[k]||0)>=ANDREW_N))earliest("andrew",new Date(fromDk(`${y}-12-24`).setHours(21)).toISOString());
+  }
+  // streaks
+  let run=0,prev=null;
+  for(const k of keys){run=(prev&&addDays(prev,1)===k)?run+1:1;prev=k;for(const n of[3,7,14])if(run===n&&!e["streak"+n])e["streak"+n]=at(k)}
+  const fam=keys.filter(k=>D[k].fam);if(fam.length)e.family=at(fam[0]);if(fam.length>=7)e.family7=at(fam[6]);
+  const a15=Object.keys(state.andrew).filter(k=>state.andrew[k]>=ANDREW_N).sort();if(a15.length)e.andrew1=(state.andrewAt&&state.andrewAt[a15[0]])||new Date(fromDk(a15[0]).setHours(21)).toISOString();
+  const la=keys.find(k=>D[k].lang==="la");if(la)e.latin=at(la);
+  const refl=Object.values(state.reflections).filter(r=>r&&r.text).map(r=>r.updatedAt).sort();
+  if(refl.length)e.refl1=refl[0];if(refl.length>=10)e.refl10=refl[9];
+  // Advents in a row (at least 7 days prayed in each)
+  const good=years.filter(y=>adventDays(y).filter(k=>D[k]).length>=ADVENT_PRAYED_MIN);let r=0,p=null;
+  for(const y of good){r=(p!==null&&y===p+1)?r+1:1;p=y;const when=adventDays(y).filter(k=>D[k]).map(at)[ADVENT_PRAYED_MIN-1];
+    for(const n of[2,3,5])if(r===n&&!e["advent"+n])e["advent"+n]=when}
+  return e;
+}
+function evalBadges(announce){
+  const e=earnedDates(),fresh=[];
+  for(const b of BADGES){
+    if(e[b.id]&&!state.badges[b.id]){state.badges[b.id]=e[b.id];fresh.push(b)}
+    else if(e[b.id]&&state.badges[b.id]!==e[b.id])state.badges[b.id]=e[b.id];
+    else if(!e[b.id]&&state.badges[b.id])delete state.badges[b.id];
+  }
+  save();drawBadges();
+  if(announce&&fresh.length)showBadges(fresh,true);
+}
+/* medal icons: drawn in the same style as the wreath */
+const txt=(t,y,fs,x)=>`<text class="m-txt" x="${x||0}" y="${y}" font-size="${fs}">${esc(t)}</text>`;
+const starP=(x,y,s,cls)=>`<polygon class="${cls||"m-star"}" transform="translate(${x},${y}) scale(${s})" points="${STAR_PTS}"/>`;
+const mFlame=(x,y,s)=>`<path class="m-flame" transform="translate(${x},${y}) scale(${s||1})" d="M0,-9 C3,-5 3,-2 0,-.5 C-3,-2 -3,-5 0,-9Z"/>`;
+const mCandle=(x,base,h,cls,w,lit)=>`<rect class="${cls}" x="${x-w/2}" y="${base-h}" width="${w}" height="${h}" rx="1"/>`+(lit?mFlame(x,base-h-.5):"");
+function mSprig(y,w,n){const r=rng(11);let s="";for(let k=0;k<n;k++){const x=-w/2+w*k/(n-1);s+=`<path class="${r()<.5?"m-leaf":"m-leaf2"}" d="M0,-4.2C1.6,-2.1 1.6,2.1 0,4.2C-1.6,2.1 -1.6,-2.1 0,-4.2Z" transform="translate(${x.toFixed(1)},${(y+(r()-.5)*3).toFixed(1)}) rotate(${(50+r()*80).toFixed(0)})"/>`}return s}
+function mRing(R,n){const r=rng(5);let s="";for(let k=0;k<n;k++){const a=k/n*2*Math.PI,x=R*Math.cos(a),y=R*Math.sin(a);s+=`<path class="${k%2?"m-leaf":"m-leaf2"}" d="M0,-4.4C1.7,-2.2 1.7,2.2 0,4.4C-1.7,2.2 -1.7,-2.2 0,-4.4Z" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(a*180/Math.PI+40+r()*20).toFixed(0)})"/>`}return s}
+const FOUR=["m-vio","m-vio","m-rose","m-vio"];
+const MEDAL_ICON={
+  candle1:b=>mCandle(0,14,22,"m-vio",8,1)+mSprig(16,26,9),
+  sun:b=>mCandle(-8,14,20,"m-vio",7,1)+mSprig(16,30,10)+txt(b.label,11,b.label.length>2?12:15,9),
+  gaudete:b=>mCandle(0,14,22,"m-rose",8,1)+mSprig(16,26,9)+starP(-13,-10,.55)+starP(13,-10,.55),
+  sundays:b=>[0,1,2,3].map(i=>mCandle(-12+8*i,12,[17,19,19,17][i],FOUR[i],6,1)).join("")+mSprig(14,34,12),
+  allLit:b=>mRing(17,22)+[0,1,2,3].map(i=>{const a=(45+90*i)*Math.PI/180;return `<circle class="${FOUR[i]}" cx="${(17*Math.cos(a)).toFixed(1)}" cy="${(17*Math.sin(a)).toFixed(1)}" r="3.2"/>`+mFlame(+(17*Math.cos(a)).toFixed(1),+(17*Math.sin(a)).toFixed(1)-2.5,.75)}).join("")+starP(0,0,.95,"m-star"),
+  week:b=>[0,1,2,3,4,5,6].map(i=>`<circle class="${i===0?"m-vio":"m-ink"}" cx="${-15+5*i}" cy="12" r="2.2"/>`).join("")+txt("7",5,19),
+  whole:b=>[0,1,2,3].map(i=>mCandle([-14,-7,7,14][i],12,[15,17,17,15][i],FOUR[i],5.5,1)).join("")+mCandle(0,12,22,"m-white",6,1)+mSprig(14,34,12),
+  oant:b=>txt("O",9,28)+[0,1,2,3,4,5,6].map(i=>{const a=(-90+i*360/7)*Math.PI/180;return `<circle class="m-vio" cx="${(15.5*Math.cos(a)).toFixed(1)}" cy="${(-1+15.5*Math.sin(a)).toFixed(1)}" r="1.9"/>`}).join(""),
+  ember:b=>`<ellipse class="m-ink" cx="0" cy="13" rx="16" ry="3.5"/>`+mFlame(-9,10,1.25)+mFlame(0,9,1.6)+mFlame(9,10,1.25),
+  star:b=>starP(0,-5,1.75)+mSprig(16,30,10),
+  christ:b=>mCandle(0,15,20,"m-white",8,1)+starP(0,-17,.62)+mSprig(17,28,9),
+  flame:b=>mFlame(0,-3,1.9)+txt(b.label,17,b.label.length>1?12:14),
+  family:b=>[[-11,3,.8],[0,0,1],[11,3,.8]].map(([x,y,s])=>`<g transform="translate(${x},${y}) scale(${s})"><circle class="m-ink" cy="-8" r="4"/><path class="m-ink" d="M-6,9 C-6,0 -4,-3 0,-3 C4,-3 6,0 6,9Z"/></g>`).join("")+(b.label?txt(b.label,22,10):mFlame(0,-15,.7)),
+  andrew:b=>`<path class="m-inks" style="stroke-width:3.4" d="M-10,-14 L10,6 M10,-14 L-10,6"/>`+txt(b.label,19,11),
+  andrewStar:b=>`<path class="m-inks" style="stroke-width:3.4" d="M-10,-13 L10,7 M10,-13 L-10,7"/>`+starP(0,15,.7),
+  latin:b=>txt("VENI",5,13),
+  quill:b=>`<path class="m-vio" d="M-9,14 C-6,0 2,-12 13,-17 C10,-6 3,4 -7,15Z"/><path class="m-ink" d="M-11,17 l2,-4 2.5,2z"/>`+starP(11,9,.6),
+  stars:b=>starP(0,-7,1.2)+txt(b.label,16,13),
+  rings:b=>mRing(17,24)+txt(b.label,6,17)
+};
+function medalSvg(b,on){
+  return `<svg class="medal${on?"":" locked"}" viewBox="-36 -36 72 72" aria-hidden="true"><circle class="m-bg" r="32"/><circle class="m-ring" r="26.5"/>${MEDAL_ICON[b.icon](b)}${on?"":`<g transform="translate(22,22)"><circle r="9" style="fill:var(--paper)"/><rect class="m-lock" x="-4.5" y="-1" width="9" height="7" rx="1.2"/><path class="m-lock-s" style="stroke-width:1.6" d="M-2.6,-1 v-2.2 a2.6,2.6 0 0 1 5.2,0 v2.2"/></g>`}</svg>`;
+}
+function drawBadges(){
+  const got=BADGES.filter(b=>state.badges[b.id]).length;
+  $("badgeCount").textContent=`${got} of ${BADGES.length} earned`;
+  $("badges").innerHTML=BADGES.map(b=>{const d=state.badges[b.id];
+    return `<button class="badge${d?"":" locked"}" data-b="${b.id}" aria-label="${esc(b.name)}: ${d?`earned ${fmtDate(d)}`:`locked. ${esc(b.hint)}`}">${medalSvg(b,!!d)}<span class="b-name">${esc(b.name)}</span><span class="b-sub">${d?`Earned ${fmtShort(d)}${new Date(d).getFullYear()!==new Date().getFullYear()?", "+new Date(d).getFullYear():""}`:esc(b.hint)}</span></button>`}).join("");
+}
+$("badges").addEventListener("click",e=>{const el=e.target.closest("[data-b]");if(!el)return;const b=BADGES.find(x=>x.id===el.dataset.b);showBadges([b],false)});
+let badgeQueue=[];
+function showBadges(list,fresh){badgeQueue=list.map(b=>({b,fresh}));nextBadge()}
+function nextBadge(){
+  const it=badgeQueue.shift();if(!it){hide("badgeOverlay");return}
+  const {b,fresh}=it,d=state.badges[b.id];
+  $("badgeEyebrow").textContent=fresh?"Achievement unlocked":d?"Achievement":"Not yet earned";
+  $("badgeBig").innerHTML=medalSvg(b,!!d);
+  $("badgeTitle").textContent=b.name;
+  $("badgeText").textContent=d?`${b.hint}. Earned ${fmtDate(d)}.`:`${b.hint}.`;
+  $("badgeOk").textContent=fresh?"Thanks be to God":"Close";
+  show("badgeOverlay");if(fresh)celebrate();
+}
+$("badgeOk").onclick=()=>nextBadge();
+
+/* ---------- render ---------- */
+function render(){drawToday();drawIntent();drawDailyNote();drawStats();drawCal();drawHist();drawBadges()}
+
+/* =====================================================================
+   Prayers sheet
+   ===================================================================== */
+let prayCtx={k:todayK()};
+let lang="en";try{lang=localStorage.getItem(LS_KEY+"-lang")==="la"?"la":"en"}catch(e){}
+let family=false;try{family=localStorage.getItem(LS_KEY+"-fam")==="1"}catch(e){}
+const T=(en,la)=>lang==="la"?la:en;
+function roleTag(who){
+  if(family){const r=who==="lead"||who==="v"?T("Leader","Praeses"):who==="all"||who==="r"?T("All","Omnes"):who==="read"?T("Reader","Lector"):"";
+    return r?`<span class="role${who==="all"||who==="r"?" all":""}">${r}</span>`:""}
+  return who==="v"?`<span class="vr">V.</span>`:who==="r"?`<span class="vr">R.</span>`:"";
+}
+const lines=arr=>arr.map(([who,t])=>who==="rub"?`<p class="rub">${esc(t)}</p>`:`<p class="ln">${roleTag(who)}${esc(t)}</p>`).join("");
+// the day whose prayers are shown (outside Advent: the coming First Sunday, as a preview)
+function prayDay(){const s=season(prayCtx.k);return s.kind==="none"?{k:s.next,preview:true,s:season(s.next)}:{k:prayCtx.k,preview:false,s}}
+function drawPrayers(){
+  const P=lang==="la"?PRAYERS_LA:PRAYERS,pd=prayDay(),k=pd.k,s=pd.s,xmas=s.kind==="christmas";
+  $("prayTitle").textContent=T(xmas?"Christmas Prayers":"Advent Prayers",xmas?"Preces Nativitatis":"Preces Adventus");
+  const lb=$("langBtn");lb.dataset.lang=lang;lb.setAttribute("aria-label",T("Show prayers in Latin","Show prayers in English"));
+  $("prayBody").lang=lang==="la"?"la":"en";
+  const it=state.intention;
+  let h=it?`<div class="pray-intent"><span class="label">${T("Praying for","Pro intentione")}</span><p>${esc(it)}</p></div>`:"";
+  if(pd.preview)h+=`<div class="prev-note">${T(`A preview: these are the prayers for the First Sunday of Advent, ${fmtLong(fromDk(k))}.`,`Praevisio: preces Dominicae I Adventus, ${fmtLong(fromDk(k))}.`)}</div>`;
+  const info=xmas?T("Christmas Day · Christ is born!","Dies Nativitatis · Christus natus est!"):T(`Week ${s.week} · Day ${s.idx+1} of ${s.total}${s.week===3?" · Rejoice, the Lord is near":""}`,`Hebdomada ${ROM[s.week-1]} · dies ${s.idx+1} ex ${s.total}${s.week===3?" · Gaudete, Dominus prope est":""}`);
+  h+=`<div class="day-info${!xmas&&s.week===3&&s.dow===0?" gaudete":""}"><b>${esc(dayTitle(k,lang==="la"))}</b>${esc(info)}${k!==todayK()&&!pd.preview?` · ${esc(fmtLong(fromDk(k)))}`:""}</div>`;
+  h+=`<div class="fam-row"><span class="label">${T("Praying","Orantes")}</span><span class="mode-pill" role="group" aria-label="${T("Family mode","Modus familiae")}"><button id="famOff" aria-pressed="${!family}">${T("Just me","Solus")}</button><button id="famOn" aria-pressed="${family}">${T("Family","Familia")}</button></span></div>`;
+  const sec=(n,title,sub,body)=>`<details><summary><span class="n">${n}</span><span class="st-t">${title}${sub?`<span class="sum-sub">${esc(sub)}</span>`:""}</span></summary><div class="prayer">${body}</div></details>`;
+  const R=READINGS[readingKey(k)],wk=xmas?5:s.week;
+  let i=1;
+  h+=sec(i++,T("Sign of the Cross","Signum Crucis"),"",lines(P.signOfCross));
+  if(!xmas&&s.idx===0)h+=sec(i++,T("Blessing of the Wreath","Benedictio Coronae"),T("First Sunday only","Dominica I tantum"),lines(P.blessing));
+  h+=sec(i++,T("Scripture","Lectio"),lang==="la"?R.refLa:R.ref,`<p class="ref-line">${esc(lang==="la"?R.refLa:R.ref)}${lang==="la"?"":" · Douay-Rheims"}</p><p class="ln">${roleTag("read")}${esc(lang==="la"?R.la:R.en)}</p>`);
+  h+=sec(i++,T(xmas?"Lighting the Christ Candle":"Lighting the Candles","Accensio candelarum"),P.candleRubric[wk],`<p class="rub">${esc(P.candleRubric[wk])}${!pd.preview&&k===todayK()?T(" Tap the wreath as you light them."," Tange coronam dum accendis."):""}</p><div class="wreath-mini" id="sheetWreath">${wreathSvg(k)}</div>`+lines(P.candle[wk])+(xmas?"":lines(P.comeLord)));
+  h+=sec(i++,xmas?T("Collect of Christmas","Collecta Nativitatis"):T(`Collect of the ${ORD[wk-1]} Sunday`,`Collecta Dominicae ${ROM[wk-1]}`),wk===3?T("Aurem tuam","Aurem tuam"):xmas?"":T("Excita","Excita"),lines([["lead",P.collect[wk]],["r",P.amen]]));
+  const o=oDay(k);if(o)h+=sec(i++,T("O Antiphon","Antiphona O"),P.oAntiphon[o][0],lines([["all",P.oAntiphon[o][1]]]));
+  h+=sec(i++,T("Our Father","Pater Noster"),"",lines(P.ourFather));
+  h+=sec(i++,T("Hail Mary","Ave Maria"),"",lines(P.hailMary));
+  h+=sec(i++,T("Glory Be","Gloria Patri"),"",lines(P.gloryBe));
+  h+=sec(i++,T("Closing Prayer","Oratio conclusiva"),"Alma Redemptoris Mater",lines(xmas?P.closingChristmas:P.closing));
+  if(andrewDay(k))h+=sec(i++,T("St. Andrew Christmas Novena","Novena Sancti Andreae"),T("15 times a day","quindecies in die"),`<p class="rub">${esc(P.andrewRubric)}</p><p class="ln">${roleTag("all")}${esc(P.andrew)}</p><div id="andrewSlot">${andrewRow(k)}</div>`);
+  h+=`<div id="doneSlot" style="margin-top:14px">${doneBox()}</div>`;
+  $("prayBody").innerHTML=h;
+  applySecDone();bindDone();
+}
+/* St. Andrew counter: fifteen small candles, tap one each time the prayer is said */
+function andrewRow(k){
+  const c=state.andrew[k]||0,full=c>=ANDREW_N;let b="";
+  for(let i=0;i<ANDREW_N;i++)b+=`<button type="button" class="c15${i<c?" on":""}${full?" gold":""}" data-i="${i}" aria-label="${T("Prayer","Oratio")} ${i+1}${i<c?T(", said",", dicta"):""}"><svg viewBox="-10 -20 20 40" aria-hidden="true"><rect class="cb" x="-4" y="-2" width="8" height="18" rx="1.2"/><path class="cf" d="M0,-16 C4,-10 4,-6 0,-4 C-4,-6 -4,-10 0,-16Z"/></svg></button>`;
+  return `<div class="count15" role="group" aria-label="${T("Times said","Quoties dicta")}: ${c} / ${ANDREW_N}">${b}</div><div class="c15-n">${c} ${T("of","ex")} ${ANDREW_N}${full?T(" · complete for today. Thanks be to God."," · completa hodie. Deo gratias."):""}</div>`;
+}
+$("prayBody").addEventListener("click",e=>{
+  const b=e.target.closest(".c15");if(!b)return;e.preventDefault();
+  const k=prayDay().k;if(prayDay().preview){toast(T("The St. Andrew prayer counts from November 30","Ab die 30 Novembris numeratur"));return}
+  if(k>todayK())return;
+  const c=state.andrew[k]||0,i=+b.dataset.i,nc=(i===c-1)?c-1:Math.min(ANDREW_N,c+1);   // tap the newest to take it back
+  if(nc)state.andrew[k]=nc;else delete state.andrew[k];
+  if(!state.andrewAt)state.andrewAt={};if(nc===ANDREW_N)state.andrewAt[k]=new Date().toISOString();
+  save();$("andrewSlot").innerHTML=andrewRow(k);
+  if(nc>c){const nb=$("andrewSlot").querySelectorAll(".c15")[nc-1];if(nb)nb.classList.add("pop")}
+  if(nc===ANDREW_N&&c<ANDREW_N){toast(T("Fifteen times prayed. Thanks be to God.","Quindecies dicta. Deo gratias."));evalBadges(true)}
+  else if(c===ANDREW_N&&nc<c)evalBadges(false);
+});
+wreathEvents($("prayBody"),()=>prayDay().preview?"preview":prayDay().k);
+$("prayBody").addEventListener("click",e=>{
+  if(e.target.closest("#famOn")){setFamily(true)}else if(e.target.closest("#famOff")){setFamily(false)}});
+function setFamily(v){family=v;try{localStorage.setItem(LS_KEY+"-fam",v?"1":"0")}catch(e){}redrawKeepingPlace()}
+// the finish button at the very bottom: the day counts only when it is pressed
+function doneBox(){
+  const pd=prayDay(),k=pd.k,t=todayK(),d=state.days[k];
+  if(pd.preview)return `<div class="done-box" id="doneBox"><p>${T("Advent has not begun","Adventus nondum incepit")}</p><span class="meta">${T(`Days count from the First Sunday of Advent, ${fmtLong(fromDk(k))}.`,`Dies numerantur a Dominica I Adventus.`)}</span></div>`;
+  if(d){const s=pd.s,where=s.kind==="christmas"?T("Christmas Day is counted.","Dies Nativitatis numeratus est."):T(`Day ${s.idx+1} of Advent is counted.`,`Dies ${s.idx+1} Adventus numeratus est.`);
+    return `<div class="done-box" id="doneBox"><p>${k===t?T("Today’s prayers are complete","Preces hodiernae completae"):T("This day’s prayers are complete","Preces huius diei completae")}</p><span class="meta">${where} ${T("Thanks be to God.","Deo gratias.")}</span><button class="link-btn" id="unmarkDoneBtn" style="color:var(--rose);padding:0;min-height:36px">${T("Unmark this day","Diem revoca")}</button></div>`}
+  if(k>t)return `<div class="done-box" id="doneBox"><p>${T("Not yet","Nondum")}</p><span class="meta">${T("This day hasn’t come yet.","Hic dies nondum venit.")}</span></div>`;
+  return `<div class="done-box" id="doneBox"><p>${k===t?T("Finish today’s prayers","Preces hodiernas perfice"):T("Finish this day’s prayers","Preces huius diei perfice")}</p><span class="meta">${T("When you have prayed every part, tap below to count this day.","Omnibus dictis, tange infra ut hic dies numeretur.")}</span><button class="btn primary" id="finishBtn">${T("Amen. Prayers finished","Amen. Preces perfectae")}</button></div>`;
+}
+function bindDone(){
+  const f=$("finishBtn");if(f)f.onclick=()=>{const k=prayDay().k;addDay(k,{src:"app",lang,fam:family});
+    // every section turns gold once the prayers are finished
+    const done=secDone(k);[...$("prayBody").querySelectorAll(":scope > details")].forEach((_,i)=>{if(!done.includes(i+1))done.push(i+1)});saveSec();applySecDone();
+    $("doneSlot").innerHTML=doneBox();bindDone();toast(T("Prayers finished. Thanks be to God.","Preces perfectae. Deo gratias."))};
+  const u=$("unmarkDoneBtn");if(u)u.onclick=()=>{const k=prayDay().k;confirmBox(k===todayK()?"Unmark today?":"Unmark this day?","This day will show as not prayed, and its prayers go back to the start: no gold, nothing lit.","Unmark",()=>{unmarkDay(k);toast("Day unmarked")})};
+}
+/* Opening a section yourself turns every section before it gold (kept for today only, per day of prayers). */
+let secState={day:"",d:{}};try{secState=JSON.parse(localStorage.getItem(LS_KEY+"-sec")||"null")||secState}catch(e){}
+function secDone(k){const t=new Date().toDateString();if(secState.day!==t)secState={day:t,d:{}};return secState.d[k]||(secState.d[k]=[])}
+function saveSec(){try{localStorage.setItem(LS_KEY+"-sec",JSON.stringify(secState))}catch(err){}}
+function applySecDone(){const done=secDone(prayDay().k);
+  [...$("prayBody").querySelectorAll(":scope > details")].forEach((d,i)=>d.classList.toggle("sec-done",done.includes(i+1)))}
+$("prayBody").addEventListener("click",e=>{
+  const sm=e.target.closest("summary");if(!sm)return;const d=sm.parentElement;
+  if(d.parentElement!==$("prayBody")||d.open)return;   // only when you open a section yourself
+  const idx=[...$("prayBody").querySelectorAll(":scope > details")].indexOf(d)+1;if(idx<2)return;
+  const done=secDone(prayDay().k);let changed=false;for(let i=1;i<idx;i++)if(!done.includes(i)){done.push(i);changed=true}
+  if(changed){saveSec();applySecDone()}
+});
+function clearSecGold(k){if(secState.d)delete secState.d[k];saveSec();if(!$("prayOverlay").hidden&&prayDay().k===k)applySecDone()}
+function redrawKeepingPlace(){
+  if($("prayOverlay").hidden)return;
+  const sh=$("prayOverlay").querySelector(".sheet"),y=sh.scrollTop,open=[...$("prayBody").querySelectorAll("details")].map(d=>d.open);
+  drawPrayers();[...$("prayBody").querySelectorAll("details")].forEach((d,i)=>{if(i<open.length)d.open=open[i]});sh.scrollTop=y;
+}
+function openPrayers(k){prayCtx={k};show("prayOverlay");drawPrayers();$("prayOverlay").querySelector(".sheet").scrollTop=0}
+$("prayClose").onclick=()=>hide("prayOverlay");
+const FS_STEPS=[0.85,1,1.15,1.3,1.5,1.75];
+let fsIdx=1;try{const v=parseInt(localStorage.getItem(LS_KEY+"-fs"),10);if(v>=0&&v<FS_STEPS.length)fsIdx=v}catch(e){}
+function applyFs(){$("prayBody").style.setProperty("--ps",FS_STEPS[fsIdx]);$("fsDown").disabled=fsIdx===0;$("fsUp").disabled=fsIdx===FS_STEPS.length-1}
+function stepFs(d){fsIdx=Math.max(0,Math.min(FS_STEPS.length-1,fsIdx+d));try{localStorage.setItem(LS_KEY+"-fs",fsIdx)}catch(e){}applyFs()}
+$("fsDown").onclick=()=>stepFs(-1);$("fsUp").onclick=()=>stepFs(1);applyFs();
+$("langBtn").onclick=()=>{lang=lang==="la"?"en":"la";try{localStorage.setItem(LS_KEY+"-lang",lang)}catch(e){}redrawKeepingPlace();redrawWreaths()};
+
+/* ---------- overlays, toast, celebration ---------- */
+function show(id){$(id).hidden=false}
+function hide(id){$(id).hidden=true}
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o){if(o.id==="badgeOverlay"){badgeQueue=[];}o.hidden=true}}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){badgeQueue=[];document.querySelectorAll(".overlay").forEach(o=>o.hidden=true)}});
+let toastT;
+function toast(msg){let t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)}
+function celebrate(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  for(let i=0;i<40;i++){const p=document.createElement("div");p.className="spark"+(i%5===0?" v":i%7===0?" r":"");
+    p.style.left=Math.random()*100+"vw";p.style.setProperty("--dx",(Math.random()*120-60)+"px");p.style.setProperty("--rot","0deg");
+    const sz=5+Math.random()*6;p.style.width=p.style.height=sz+"px";
+    p.style.animationDuration=(3+Math.random()*3)+"s";p.style.animationDelay=(Math.random()*1.5)+"s";document.body.appendChild(p);setTimeout(()=>p.remove(),8000)}
+}
+
+/* ---------- theme ---------- */
+const THEMES=["auto","light","dark"];let theme="auto";
+try{theme=localStorage.getItem(THEME_KEY)||"auto"}catch(e){}
+function applyTheme(){if(theme==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",theme);
+  $("themeBtn").textContent=theme==="auto"?"Auto":theme==="light"?"Light":"Dark"}
+$("themeBtn").onclick=()=>{theme=THEMES[(THEMES.indexOf(theme)+1)%3];try{localStorage.setItem(THEME_KEY,theme)}catch(e){}applyTheme()};
+applyTheme();
+
+/* ---------- backup / restore ---------- */
+$("exportBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="light-of-advent-backup-"+todayK()+".json";
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+  toast("Backup saved to your downloads");
+};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!d.days||typeof d.days!=="object")throw 0;
+      state=Object.assign(blankState(),d);save();evalBadges(false);calY=null;render();toast("Backup restored");}catch(err){toast("That file isn’t a Light of Advent backup")}
+    e.target.value="";};
+  r.readAsText(f);
+};
+
+/* ---------- intentions journal ---------- */
+function journal(){if(!Array.isArray(state.journal))state.journal=[];return state.journal}
+let jEdit=null,jDel=null;
+function drawJournal(){
+  const all=[...journal()].sort((a,b)=>b.createdAt-a.createdAt),open=all.filter(j=>!j.usedAt),done=all.filter(j=>j.usedAt);
+  const item=j=>{
+    const meta=`Added ${fmtShort(new Date(j.createdAt))}`+(j.usedAt?` · Brought to the wreath ${fmtShort(j.usedAt)}`:"")+(j.text===state.intention?" · Today’s intention":"");
+    if(jEdit===j.id)return `<li class="j-item" data-id="${j.id}"><label class="label" for="jEditBox">Edit intention</label><textarea id="jEditBox">${esc(j.text)}</textarea>
+      <div class="j-actions"><button class="link-btn" data-act="save">Save</button><button class="link-btn" data-act="cancel">Cancel</button></div></li>`;
+    const acts=jDel===j.id?`<span class="meta" style="align-self:center">Delete this entry?</span><button class="link-btn" data-act="cancel">Keep it</button><button class="link-btn" data-act="confirm" style="color:var(--rose)">Delete</button>`
+      :`<button class="link-btn" data-act="today">${j.usedAt?"Pray for this again":"Pray for this today"}</button><button class="link-btn" data-act="edit">Edit</button><button class="link-btn" data-act="del" style="color:var(--rose)">Delete</button>`;
+    return `<li class="j-item${j.usedAt?" done":""}" data-id="${j.id}"><p class="j-text">${esc(j.text)}</p><div class="meta">${meta}</div><div class="j-actions">${acts}</div></li>`;
+  };
+  $("journalList").innerHTML=`<div class="j-head">Waiting to be prayed (${open.length})</div>`+
+    (open.length?`<ul class="j-list">${open.map(item).join("")}</ul>`:`<p class="j-empty">Nothing saved yet. Intentions you add will wait here until you pray them.</p>`)+
+    (done.length?`<div class="j-head" style="margin-top:20px">Brought to the wreath (${done.length})</div><ul class="j-list">${done.map(item).join("")}</ul>`:"");
+}
+$("journalBtn").onclick=()=>{jEdit=null;jDel=null;drawJournal();show("journalOverlay")};
+$("journalClose").onclick=()=>hide("journalOverlay");
+$("journalAdd").onclick=()=>{const t=$("journalInput").value.trim();if(!t){$("journalInput").focus();return}
+  journal().push({id:uidGen(),text:t,createdAt:Date.now()});$("journalInput").value="";save();drawJournal();toast("Added to your journal")};
+$("journalList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const id=b.closest(".j-item").dataset.id,j=journal().find(x=>x.id===id);if(!j)return;
+  const a=b.dataset.act;
+  if(a==="today"){state.intention=j.text;j.usedAt=new Date().toISOString();save();hide("journalOverlay");render();toast("Today’s intention set");return}
+  if(a==="edit"){jEdit=id;jDel=null;drawJournal();$("jEditBox").focus();return}
+  if(a==="save"){const t=$("jEditBox").value.trim();if(t){j.text=t;save()}jEdit=null;drawJournal();return}
+  if(a==="del"){jDel=id;jEdit=null;drawJournal();return}
+  if(a==="confirm"){state.journal=journal().filter(x=>x.id!==id);jDel=null;save();drawJournal();toast("Entry deleted");return}
+  if(a==="cancel"){jEdit=null;jDel=null;drawJournal()}
+});
+
+/* ---------- install to home screen ---------- */
+(function(){
+  const btn=$("installBtn");
+  const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  const onWeb=location.protocol==="https:"||location.hostname==="localhost";
+  const ua=navigator.userAgent;
+  const isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const shareIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  const plusIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+  let deferred=null;
+  if(standalone()||!onWeb)return;              // already installed, or opened as a plain file
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;btn.hidden=false});
+  window.addEventListener("appinstalled",()=>{btn.hidden=true;deferred=null;toast("Installed. Look for the crown of light on your home screen.")});
+  if(isIOS)btn.hidden=false;
+  else setTimeout(()=>{btn.hidden=false},2500); // other browsers: offer the guide
+  function guide(){
+    const steps=isIOS?[
+      `Tap the <strong>Share</strong> button ${shareIcon} in Safari’s toolbar (at the bottom of the screen, or at the top on iPad).`,
+      `Scroll down and tap <strong>Add to Home Screen</strong> ${plusIcon}.`,
+      `Tap <strong>Add</strong>. The crown of light will appear on your home screen.`
+    ]:[
+      `Open your browser’s menu (usually <strong>⋮</strong> or <strong>☰</strong>).`,
+      `Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.`,
+      `Confirm, and the crown of light will appear on your home screen.`
+    ];
+    $("installSteps").innerHTML=steps.map(t=>`<li><span>${t}</span></li>`).join("");
+    show("installOverlay");
+  }
+  btn.onclick=async()=>{
+    if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r&&r.outcome==="accepted")btn.hidden=true;return}
+    guide();
+  };
+  $("installDone").onclick=()=>hide("installOverlay");
+})();
+
+/* ---------- PIN lock ---------- */
+let pinRec=null;try{pinRec=JSON.parse(localStorage.getItem(PIN_KEY)||"null")}catch(e){}
+function h53(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+const hashPin=(pin,salt)=>h53(salt+":"+pin+":candles");
+let lockMode="enter",entry="",firstPin="",fails=0;
+const wrapEl=document.querySelector(".wrap");
+function setLockText(title,msg,err){$("lockTitle").textContent=title;$("lockMsg").textContent=msg||"";$("lockMsg").classList.toggle("err",!!err)}
+function drawDots(){[...$("pinDots").children].forEach((d,i)=>d.classList.toggle("on",i<entry.length))}
+function lock(mode){
+  lockMode=mode||(pinRec?"enter":"create");entry="";drawDots();
+  document.querySelectorAll(".overlay").forEach(o=>o.hidden=true);
+  document.body.classList.add("locked");wrapEl.inert=true;$("lockScreen").hidden=false;
+  $("lockCancel").style.visibility=(lockMode==="change"||lockMode==="clear"||(!REQUIRE_PIN&&lockMode==="create"))?"visible":"hidden";$("forgotBtn").hidden=lockMode!=="enter";
+  if(lockMode==="enter")setLockText("Enter your PIN","");
+  else if(lockMode==="change")setLockText("Enter your current PIN","");
+  else if(lockMode==="clear")setLockText("Clear all history?","Enter your PIN to permanently delete every prayed day, candle, reflection, intention and achievement.",true);
+  else setLockText("Create a 4-digit PIN","You’ll enter it each time you open this page.");
+}
+function unlock(){document.body.classList.remove("locked");wrapEl.inert=false;$("lockScreen").hidden=true;entry="";fails=0;$("changePinBtn").textContent=pinRec?"Change PIN":"Set a PIN"}
+function bad(msg){const d=$("pinDots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");entry="";drawDots();$("lockMsg").textContent=msg;$("lockMsg").classList.add("err")}
+function clearAll(){state=blankState();state.updatedAt=Date.now();editing=false;calY=null;secState={day:"",d:{}};saveSec();save();render();}
+function submitPin(){
+  if(lockMode==="clear"){
+    if(pinRec&&hashPin(entry,pinRec.salt)===pinRec.hash){clearAll();unlock();toast("History cleared")}
+    else bad("Incorrect PIN. Nothing was deleted.");
+    return;
+  }
+  if(lockMode==="enter"||lockMode==="change"){
+    if(pinRec&&hashPin(entry,pinRec.salt)===pinRec.hash){
+      if(lockMode==="change"){lockMode="create";entry="";drawDots();$("lockCancel").style.visibility="visible";setLockText("Choose a new PIN","")}
+      else unlock();
+    }else{fails++;bad(fails>=3?"Incorrect PIN. Take your time.":"Incorrect PIN")}
+  }else if(lockMode==="create"){firstPin=entry;lockMode="confirm";entry="";drawDots();setLockText("Confirm your PIN","Enter the same 4 digits again.")}
+  else if(lockMode==="confirm"){
+    if(entry===firstPin){const salt=Math.random().toString(36).slice(2,10);pinRec={salt,hash:hashPin(entry,salt)};
+      try{localStorage.setItem(PIN_KEY,JSON.stringify(pinRec))}catch(e){}
+      unlock();toast("PIN saved");}
+    else{lockMode="create";bad("Those didn’t match. Choose a PIN again.");$("lockTitle").textContent="Create a 4-digit PIN"}
+  }
+}
+function press(k){
+  if(k==="del"){entry=entry.slice(0,-1);drawDots();return}
+  if(entry.length>=4)return;entry+=k;drawDots();
+  if(entry.length===4)setTimeout(submitPin,140);
+}
+$("keypad").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)press(b.dataset.k)});
+document.addEventListener("keydown",e=>{if($("lockScreen").hidden)return;
+  if(/^[0-9]$/.test(e.key)){e.preventDefault();press(e.key)}else if(e.key==="Backspace"){e.preventDefault();press("del")}},true);
+$("lockCancel").onclick=()=>unlock();
+$("lockNowBtn").onclick=()=>{if(!pinRec&&!REQUIRE_PIN){toast("Set a PIN first to lock the page");lock("create");return}lock()};
+$("clearHistBtn").onclick=()=>{const empty=!Object.keys(state.days).length&&!Object.keys(state.lit).length&&!journal().length&&!Object.keys(state.reflections).length&&!Object.keys(state.andrew).length;
+  if(empty){toast("There’s no history to clear");return}
+  if(pinRec){lock("clear");return}
+  if(REQUIRE_PIN){lock("create");return}
+  confirmBox("Clear all history?","This permanently deletes every prayed day, candle, reflection, intention and achievement on this phone.","Clear history",()=>{clearAll();toast("History cleared")})};
+$("changePinBtn").onclick=()=>lock(pinRec?"change":"create");
+$("forgotBtn").onclick=()=>{
+  const f=$("lockFoot");
+  f.innerHTML=`<span class="meta" style="flex-basis:100%">A forgotten PIN can’t be recovered. You can erase everything on this page and start fresh, then restore a backup if you have one.</span>
+    <button class="link-btn" id="eraseNo">Keep trying</button><button class="link-btn" id="eraseYes" style="color:var(--rose)">Erase and start over</button>`;
+  f.style.flexWrap="wrap";
+  $("eraseNo").onclick=resetFoot;
+  $("eraseYes").onclick=()=>{try{localStorage.removeItem(PIN_KEY);localStorage.removeItem(LS_KEY);localStorage.removeItem(LS_KEY+"-sec")}catch(e){}
+    pinRec=null;clearAll();resetFoot();lock("create");};
+};
+function resetFoot(){const f=$("lockFoot");f.innerHTML=`<button class="link-btn" id="forgotBtn">Forgot PIN?</button>`;f.style.flexWrap="";bindForgot()}
+const forgotHandler=$("forgotBtn").onclick;
+function bindForgot(){$("forgotBtn").onclick=forgotHandler;$("forgotBtn").hidden=lockMode!=="enter"}
+// lock again after the page has been in the background for 2 minutes; redraw when a new day has begun
+let hiddenAt=0,shownDay=todayK();
+document.addEventListener("visibilitychange",()=>{if(document.hidden){hiddenAt=Date.now();return}
+  if(shownDay!==todayK()){shownDay=todayK();calY=null;render()}
+  if(hiddenAt&&Date.now()-hiddenAt>120000&&$("lockScreen").hidden&&pinRec)lock();});
+setInterval(()=>{if(shownDay!==todayK()){shownDay=todayK();calY=null;render()}},60000);
+$("appVersion").textContent="v"+APP_VERSION;
+evalBadges(false);
+render();
+if(pinRec||REQUIRE_PIN)lock();else unlock();
+$("noJsNote").hidden=true;
+/* ---------- installable app support ---------- */
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+  window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+}
+// ask the browser to keep this app's saved data even when storage runs low
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+</script>
+</body>
+</html>
