@@ -110,7 +110,7 @@ textarea{width:100%;box-sizing:border-box;min-height:96px;resize:vertical;border
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .stat{background:var(--bg);border-radius:12px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:82px}
-.stat b{font-family:var(--f-display);font-weight:700;font-size:30px;line-height:1;color:var(--violet)}
+.stat b{font-variant-numeric:lining-nums;font-family:var(--f-display);font-weight:700;font-size:30px;line-height:1;color:var(--violet)}
 .stat span{font-family:var(--f-ui);font-size:12px;color:var(--muted);margin-top:4px;line-height:1.25}
 .stat.hl b{color:var(--rose)}
 
@@ -304,6 +304,7 @@ textarea.notepad{min-height:224px;line-height:32px;padding:4px 12px;margin-top:6
 @keyframes nbpulse{0%,100%{opacity:.35}50%{opacity:1}}
 .wreath-cap{text-align:center;font-family:var(--f-ui);font-size:13px;color:var(--muted);margin:-2px 0 0;min-height:20px}
 .today-set{color:var(--violet)}
+.medal text,.cal-d,.badge-big text{font-variant-numeric:lining-nums}
 @media (max-width:380px){header{flex-wrap:wrap}header h1{white-space:nowrap;font-size:30px}}
 .today-set.gaudete{color:var(--rose)}
 .today-status{display:flex;align-items:center;gap:8px;font-family:var(--f-ui);font-size:15px;font-weight:500;min-height:30px}
@@ -776,7 +777,7 @@ const READINGS = {
 };
 /* ===================== end of editable section ===================== */
 
-const APP_VERSION="1";
+const APP_VERSION="2";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="lightofadvent-data", THEME_KEY="lightofadvent-theme", PIN_KEY="lightofadvent-pin";
 const $=id=>document.getElementById(id);
@@ -863,7 +864,14 @@ function adventSummary(ay){
 function focusAdvent(){const s=season(todayK());if(s.kind!=="none")return s.ay;const d=new Date();return d.getMonth()===0?d.getFullYear()-1:d.getFullYear()}
 function addDay(k,o){
   const t=todayK();let at;if(k===t)at=new Date().toISOString();else{const d=fromDk(k);d.setHours(12,0,0,0);at=d.toISOString()}
-  state.days[k]={at,src:o.src||"mark",lang:o.lang||"en",fam:!!o.fam};save();render();evalBadges(true);
+  state.days[k]={at,src:o.src||"mark",lang:o.lang||"en",fam:!!o.fam};lightFor(k,at);save();render();evalBadges(true);
+}
+// praying a day lights that week's candle (or the Christ candle at Christmas) if it isn't lit yet
+function lightFor(k,at){
+  const s=season(k);let key=null;
+  if(s.kind==="advent")key=`${s.ay}-w${s.week}`;else if(s.kind==="christmas")key=`${s.ay}-c`;
+  if(!key)return;const rec=state.lit[key];
+  if(!rec||dk(rec)>k)state.lit[key]=at;
 }
 // unmarking a day (button, calendar or menu) resets that day's prayers: no gold, nothing lit
 function unmarkDay(k){
@@ -1561,6 +1569,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){hiddenAt=D
   if(hiddenAt&&Date.now()-hiddenAt>120000&&$("lockScreen").hidden&&pinRec)lock();});
 setInterval(()=>{if(shownDay!==todayK()){shownDay=todayK();calY=null;render()}},60000);
 $("appVersion").textContent="v"+APP_VERSION;
+if(!state.litV2){for(const k of prayedKeys())lightFor(k,state.days[k].at);state.litV2=1;save()}
 evalBadges(false);
 render();
 if(pinRec||REQUIRE_PIN)lock();else unlock();
