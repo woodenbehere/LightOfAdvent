@@ -211,7 +211,15 @@ details[open] > summary::after{content:"–"}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot));opacity:.2}}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);font-family:var(--f-ui);font-size:14px;padding:10px 16px;border-radius:99px;z-index:150;max-width:calc(100% - 32px);text-align:center}
 .head-left{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0}
-.head-right{display:flex;align-items:center;gap:8px;flex:none}
+.head-right{display:flex;align-items:center;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.bible-btn{display:inline-flex;align-items:center;gap:2px;min-height:40px;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--bg)}
+.bible-btn button{border:none;background:none;font-family:var(--f-ui);font-size:13px;font-weight:600;letter-spacing:.02em;padding:4px 9px;min-width:40px;min-height:34px;border-radius:99px;color:var(--muted);transition:background .2s,color .2s}
+.bible-btn button[aria-pressed="true"]{background:var(--violet);color:var(--paper)}
+@media (max-width:560px){.sheet-head{flex-wrap:wrap;row-gap:8px}.sheet-head .head-left{flex:1 1 100%;padding-right:52px}.sheet-head .head-right{flex:1 1 100%;justify-content:flex-start;gap:6px}.sheet-head .head-right .close{position:absolute;top:6px;right:0}}
+@media (max-width:380px){.head-right .bible-btn button{padding:4px 8px;min-width:36px}.head-right .fs-ctl button{width:34px}}
+@media (max-width:560px){#prayTitle{font-size:24px;white-space:nowrap}.sheet-head .head-left{flex-wrap:nowrap;gap:8px}}
+@media (max-width:400px){#prayTitle{font-size:21px}.sheet-head .lang-btn span{padding:6px 9px}}
+@media (max-width:350px){#prayTitle{font-size:19px}.sheet-head .head-left{padding-right:48px}.sheet-head .lang-btn span{padding:6px 7px;letter-spacing:.02em}}
 .fs-ctl{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:var(--bg);padding:3px;gap:2px}
 .fs-ctl button{width:38px;height:36px;border:none;border-radius:99px;background:none;color:var(--ink);font-family:var(--f-display);font-weight:600;line-height:1;display:grid;place-items:center}
 .fs-ctl button:active{background:var(--violet-soft)}
@@ -428,7 +436,7 @@ summary .st-t{min-width:0}
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v1</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Light%20of%20Advent" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v3</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Light%20of%20Advent" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -451,7 +459,7 @@ summary .st-t{min-width:0}
 
 <div class="overlay" id="prayOverlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="prayTitle">
-    <div class="sheet-head"><div class="head-left"><h3 id="prayTitle">Advent Prayers</h3><button class="lang-btn" id="langBtn" data-lang="en" aria-label="Show prayers in Latin"><span data-l="en">English</span><span data-l="la">Latin</span></button></div><div class="head-right"><div class="fs-ctl" role="group" aria-label="Text size"><button id="fsDown" aria-label="Smaller prayer text"><span class="fs-a">a</span></button><button id="fsUp" aria-label="Larger prayer text"><span class="fs-A">A</span></button></div><button class="close" id="prayClose" aria-label="Close prayers">×</button></div></div>
+    <div class="sheet-head"><div class="head-left"><h3 id="prayTitle">Advent Prayers</h3><button class="lang-btn" id="langBtn" data-lang="en" aria-label="Show prayers in Latin"><span data-l="en">English</span><span data-l="la">Latin</span></button></div><div class="head-right"><div class="bible-btn" id="bibleBtn" role="group" aria-label="Bible for the Scripture readings"><button data-b="dr" aria-pressed="true" aria-label="Douay-Rheims">DR</button><button data-b="web" aria-pressed="false" aria-label="World English Bible">WEB</button></div><div class="fs-ctl" role="group" aria-label="Text size"><button id="fsDown" aria-label="Smaller prayer text"><span class="fs-a">a</span></button><button id="fsUp" aria-label="Larger prayer text"><span class="fs-A">A</span></button></div><button class="close" id="prayClose" aria-label="Close prayers">×</button></div></div>
     <div id="prayBody"></div>
   </div>
 </div>
@@ -775,9 +783,75 @@ const READINGS = {
     en:"And the angel said to them: Fear not; for, behold, I bring you good tidings of great joy that shall be to all the people: For, this day is born to you a Saviour, who is Christ the Lord, in the city of David. And this shall be a sign unto you. You shall find the infant wrapped in swaddling clothes and laid in a manger. And suddenly there was with the angel a multitude of the heavenly army, praising God and saying: Glory to God in the highest: and on earth peace to men of good will.",
     la:"Et dixit illis angelus: Nolite timere: ecce enim evangelizo vobis gaudium magnum, quod erit omni populo: quia natus est vobis hodie Salvator, qui est Christus Dominus, in civitate David. Et hoc vobis signum: invenietis infantem pannis involutum, et positum in praesepio. Et subito facta est cum angelo multitudo militiae caelestis laudantium Deum, et dicentium: Gloria in altissimis Deo, et in terra pax hominibus bonae voluntatis."}
 };
+// The same readings in the World English Bible (public domain), same order as above.
+// Where a reading is null the Douay-Rheims text is shown instead, marked (DR).
+const READINGS_WEB = {
+  sun1: {ref:"Luke 21:25-28, 33",
+    en:"There will be signs in the sun, moon, and stars; and on the earth anxiety of nations, in perplexity for the roaring of the sea and the waves; men fainting for fear, and for expectation of the things which are coming on the world: for the powers of the heavens will be shaken. Then they will see the Son of Man coming in a cloud with power and great glory. But when these things begin to happen, look up, and lift up your heads, because your redemption is near.” Heaven and earth will pass away, but my words will by no means pass away."},
+  sun2: {ref:"Matthew 11:2-6",
+    en:"Now when John heard in the prison the works of Christ, he sent two of his disciples and said to him, “Are you he who comes, or should we look for another?” Jesus answered them, “Go and tell John the things which you hear and see: the blind receive their sight, the lame walk, the lepers are cleansed, the deaf hear, the dead are raised up, and the poor have good news preached to them. Blessed is he who finds no occasion for stumbling in me.”"},
+  sun3: {ref:"Philippians 4:4-7",
+    en:"Rejoice in the Lord always! Again I will say, “Rejoice!” Let your gentleness be known to all men. The Lord is at hand. In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus."},
+  sun4: {ref:"Luke 3:3-6",
+    en:"He came into all the region around the Jordan, preaching the baptism of repentance for remission of sins. As it is written in the book of the words of Isaiah the prophet, “The voice of one crying in the wilderness, ‘Make ready the way of the Lord. Make his paths straight. Every valley will be filled. Every mountain and hill will be brought low. The crooked will become straight, and the rough ways smooth. All flesh will see God’s salvation.’”"},
+  w1d1: {ref:"Isaiah 2:2-3, 5",
+    en:"It shall happen in the latter days, that the mountain of Yahweh’s house shall be established on the top of the mountains, and shall be raised above the hills; and all nations shall flow to it. Many peoples shall go and say, “Come, let’s go up to the mountain of Yahweh, to the house of the God of Jacob; and he will teach us of his ways, and we will walk in his paths.” For out of Zion the law shall go out, and Yahweh’s word from Jerusalem. House of Jacob, come, and let us walk in the light of Yahweh."},
+  w1d2: {ref:"Isaiah 9:2, 6-7",
+    en:"The people who walked in darkness have seen a great light. Those who lived in the land of the shadow of death, on them the light has shined. For to us a child is born. To us a son is given; and the government will be on his shoulders. His name will be called Wonderful, Counselor, Mighty God, Everlasting Father, Prince of Peace. Of the increase of his government and of peace there shall be no end, on David’s throne, and on his kingdom, to establish it, and to uphold it with justice and with righteousness from that time on, even forever. The zeal of Yahweh of Armies will perform this."},
+  w1d3: {ref:"Isaiah 25:6, 8-9",
+    en:"In this mountain, Yahweh of Armies will make all peoples a feast of choice meat, a feast of choice wines, of choice meat full of marrow, of well refined choice wines. He has swallowed up death forever! The Lord Yahweh will wipe away tears from off all faces. He will take the reproach of his people away from off all the earth, for Yahweh has spoken it. It shall be said in that day, “Behold, this is our God! We have waited for him, and he will save us! This is Yahweh! We have waited for him. We will be glad and rejoice in his salvation!”"},
+  w1d4: {ref:"Isaiah 26:1-4",
+    en:"In that day, this song will be sung in the land of Judah: “We have a strong city. God appoints salvation for walls and bulwarks. Open the gates, that the righteous nation may enter: the one which keeps faith. You will keep whoever’s mind is steadfast in perfect peace, because he trusts in you. Trust in Yahweh forever; for in Yah, Yahweh, is an everlasting Rock."},
+  w1d5: {ref:"Isaiah 29:18-19",
+    en:"In that day, the deaf will hear the words of the book, and the eyes of the blind will see out of obscurity and out of darkness. The humble also will increase their joy in Yahweh, and the poor among men will rejoice in the Holy One of Israel."},
+  w1d6: {ref:"Isaiah 30:19-21",
+    en:"For the people will dwell in Zion at Jerusalem. You will weep no more. He will surely be gracious to you at the voice of your cry. When he hears you, he will answer you. Though the Lord may give you the bread of adversity and the water of affliction, yet your teachers won’t be hidden any more, but your eyes will see your teachers; and when you turn to the right hand, and when you turn to the left, your ears will hear a voice behind you, saying, “This is the way. Walk in it.”"},
+  w2d1: {ref:"Isaiah 35:1-4",
+    en:"The wilderness and the dry land will be glad. The desert will rejoice and blossom like a rose. It will blossom abundantly, and rejoice even with joy and singing. Lebanon’s glory will be given to it, the excellence of Carmel and Sharon. They will see Yahweh’s glory, the excellence of our God. Strengthen the weak hands, and make firm the feeble knees. Tell those who have a fearful heart, “Be strong. Don’t be afraid. Behold, your God will come with vengeance, God’s retribution. He will come and save you."},
+  w2d2: {ref:"Isaiah 40:1-5",
+    en:"“Comfort, comfort my people,” says your God. “Speak comfortably to Jerusalem; and call out to her that her warfare is accomplished, that her iniquity is pardoned, that she has received of Yahweh’s hand double for all her sins.” The voice of one who calls out, “Prepare the way of Yahweh in the wilderness! Make a level highway in the desert for our God. Every valley shall be exalted, and every mountain and hill shall be made low. The uneven shall be made level, and the rough places a plain. Yahweh’s glory shall be revealed, and all flesh shall see it together; for the mouth of Yahweh has spoken it.”"},
+  w2d3: {ref:"Isaiah 40:28-31",
+    en:"Haven’t you known? Haven’t you heard? The everlasting God, Yahweh, The Creator of the ends of the earth, doesn’t faint. He isn’t weary. His understanding is unsearchable. He gives power to the weak. He increases the strength of him who has no might. Even the youths faint and get weary, and the young men utterly fall; But those who wait for Yahweh will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint."},
+  w2d4: {ref:"Isaiah 41:10, 13",
+    en:"Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness. For I, Yahweh your God, will hold your right hand, saying to you, ‘Don’t be afraid. I will help you.’"},
+  w2d5: {ref:"Isaiah 48:17-18",
+    en:"Yahweh, your Redeemer, the Holy One of Israel says: “I am Yahweh your God, who teaches you to profit, who leads you by the way that you should go. Oh that you had listened to my commandments! Then your peace would have been like a river, and your righteousness like the waves of the sea."},
+  w2d6: {ref:"Malachi 4:5-6",
+    en:"Behold, I will send you Elijah the prophet before the great and terrible day of Yahweh comes. He will turn the hearts of the fathers to the children, and the hearts of the children to their fathers, lest I come and strike the earth with a curse.”"},
+  w3d1: {ref:"Numbers 24:17a",
+    en:"I see him, but not now. I see him, but not near. A star will come out of Jacob. A scepter will rise out of Israel."},
+  w3d2: {ref:"Zephaniah 3:14-17",
+    en:"Sing, daughter of Zion! Shout, Israel! Be glad and rejoice with all your heart, daughter of Jerusalem. Yahweh has taken away your judgments. He has thrown out your enemy. The King of Israel, Yahweh, is among you. You will not be afraid of evil any more. In that day, it will be said to Jerusalem, “Don’t be afraid, Zion. Don’t let your hands be weak.” Yahweh, your God, is among you, a mighty one who will save. He will rejoice over you with joy. He will calm you in his love. He will rejoice over you with singing."},
+  w3d3: {ref:"Isaiah 7:10-14",
+    en:"Yahweh spoke again to Ahaz, saying, “Ask a sign of Yahweh your God; ask it either in the depth, or in the height above.” But Ahaz said, “I will not ask, neither will I tempt Yahweh.” He said, “Listen now, house of David. Is it not enough for you to try the patience of men, that you will try the patience of my God also? Therefore the Lord himself will give you a sign. Behold, the virgin will conceive, and bear a son, and shall call his name Immanuel."},
+  w3d4: {ref:"Isaiah 54:10",
+    en:"For the mountains may depart, and the hills be removed; but my loving kindness will not depart from you, and my covenant of peace will not be removed,” says Yahweh who has mercy on you."},
+  w3d5: {ref:"Isaiah 11:1-5",
+    en:"A shoot will come out of the stock of Jesse, and a branch out of his roots will bear fruit. Yahweh’s Spirit will rest on him: the spirit of wisdom and understanding, the spirit of counsel and might, the spirit of knowledge and of the fear of Yahweh. His delight will be in the fear of Yahweh. He will not judge by the sight of his eyes, neither decide by the hearing of his ears; but with righteousness he will judge the poor, and decide with equity for the humble of the earth. He will strike the earth with the rod of his mouth; and with the breath of his lips he will kill the wicked. Righteousness will be the belt of his waist, and faithfulness the belt of his waist."},
+  w3d6: {ref:"Isaiah 45:8",
+    en:"Rain, you heavens, from above, and let the skies pour down righteousness. Let the earth open, that it may produce salvation, and let it cause righteousness to spring up with it. I, Yahweh, have created it."},
+  d17: {ref:"Genesis 49:10",
+    en:"The scepter will not depart from Judah, nor the ruler’s staff from between his feet, until he comes to whom it belongs. To him will the obedience of the peoples be."},
+  d18: {ref:"Jeremiah 23:5-6",
+    en:"“Behold, the days come,” says Yahweh, “that I will raise to David a righteous Branch, and he will reign as king and deal wisely, and will execute justice and righteousness in the land. In his days Judah will be saved, and Israel will dwell safely. This is his name by which he will be called: Yahweh our righteousness."},
+  d19: {ref:"Luke 1:13-17",
+    en:"But the angel said to him, “Don’t be afraid, Zacharias, because your request has been heard, and your wife, Elizabeth, will bear you a son, and you shall call his name John. You will have joy and gladness; and many will rejoice at his birth. For he will be great in the sight of the Lord, and he will drink no wine nor strong drink. He will be filled with the Holy Spirit, even from his mother’s womb. He will turn many of the children of Israel to the Lord, their God. He will go before him in the spirit and power of Elijah, ‘to turn the hearts of the fathers to the children,’ and the disobedient to the wisdom of the just; to prepare a people prepared for the Lord.”"},
+  d20: {ref:"Luke 1:26-28, 30-33",
+    en:"Now in the sixth month, the angel Gabriel was sent from God to a city of Galilee, named Nazareth, to a virgin pledged to be married to a man whose name was Joseph, of David’s house. The virgin’s name was Mary. Having come in, the angel said to her, “Rejoice, you highly favored one! The Lord is with you. Blessed are you among women!” The angel said to her, “Don’t be afraid, Mary, for you have found favor with God. Behold, you will conceive in your womb, and give birth to a son, and will call his name ‘Jesus.’ He will be great, and will be called the Son of the Most High. The Lord God will give him the throne of his father, David, and he will reign over the house of Jacob forever. There will be no end to his Kingdom.”"},
+  d21: {ref:"Luke 1:39-45",
+    en:"Mary arose in those days and went into the hill country with haste, into a city of Judah, and entered into the house of Zacharias and greeted Elizabeth. When Elizabeth heard Mary’s greeting, the baby leaped in her womb, and Elizabeth was filled with the Holy Spirit. She called out with a loud voice, and said, “Blessed are you among women, and blessed is the fruit of your womb! Why am I so favored, that the mother of my Lord should come to me? For behold, when the voice of your greeting came into my ears, the baby leaped in my womb for joy! Blessed is she who believed, for there will be a fulfillment of the things which have been spoken to her from the Lord!”"},
+  d22: {ref:"Luke 1:46-50",
+    en:"Mary said, “My soul magnifies the Lord. My spirit has rejoiced in God my Savior, for he has looked at the humble state of his servant. For behold, from now on, all generations will call me blessed. For he who is mighty has done great things for me. Holy is his name. His mercy is for generations of generations on those who fear him."},
+  d23: {ref:"Luke 1:76-79",
+    en:"And you, child, will be called a prophet of the Most High, for you will go before the face of the Lord to prepare his ways, to give knowledge of salvation to his people by the remission of their sins, because of the tender mercy of our God, whereby the dawn from on high will visit us, to shine on those who sit in darkness and the shadow of death; to guide our feet into the way of peace.”"},
+  d24: {ref:"Matthew 1:18-21",
+    en:"Now the birth of Jesus Christ was like this: After his mother, Mary, was engaged to Joseph, before they came together, she was found pregnant by the Holy Spirit. Joseph, her husband, being a righteous man, and not willing to make her a public example, intended to put her away secretly. But when he thought about these things, behold, an angel of the Lord appeared to him in a dream, saying, “Joseph, son of David, don’t be afraid to take to yourself Mary, your wife, for that which is conceived in her is of the Holy Spirit. She shall give birth to a son. You shall call his name Jesus, for it is he who shall save his people from their sins.”"},
+  d25: {ref:"Luke 2:10-14",
+    en:"The angel said to them, “Don’t be afraid, for behold, I bring you good news of great joy which will be to all the people. For there is born to you today, in David’s city, a Savior, who is Christ the Lord. This is the sign to you: you will find a baby wrapped in strips of cloth, lying in a feeding trough.” Suddenly, there was with the angel a multitude of the heavenly army praising God, and saying, “Glory to God in the highest, on earth peace, good will toward men.”"}
+};
 /* ===================== end of editable section ===================== */
 
-const APP_VERSION="2";
+const APP_VERSION="3";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="lightofadvent-data", THEME_KEY="lightofadvent-theme", PIN_KEY="lightofadvent-pin";
 const $=id=>document.getElementById(id);
@@ -1282,6 +1356,15 @@ let prayCtx={k:todayK()};
 let lang="en";try{lang=localStorage.getItem(LS_KEY+"-lang")==="la"?"la":"en"}catch(e){}
 let family=false;try{family=localStorage.getItem(LS_KEY+"-fam")==="1"}catch(e){}
 const T=(en,la)=>lang==="la"?la:en;
+/* Which Bible the English Scripture readings come from: Douay-Rheims or World English Bible. Latin always uses the Vulgate. */
+let bible="dr";try{bible=localStorage.getItem(LS_KEY+"-bible")==="web"?"web":"dr"}catch(e){}
+function applyBible(){const bb=$("bibleBtn");bb.hidden=lang==="la";bb.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===bible))}
+function scripture(key){
+  const R=READINGS[key];
+  if(lang==="la")return{ref:R.refLa,text:R.la,bible:""};
+  if(bible==="web"){const w=READINGS_WEB[key];if(w&&w.en)return{ref:w.ref,text:w.en,bible:"World English Bible"};return{ref:R.ref+" (DR)",text:R.en,bible:"Douay-Rheims"}}   // no WEB text: show the Douay-Rheims
+  return{ref:R.ref,text:R.en,bible:"Douay-Rheims"};
+}
 function roleTag(who){
   if(family){const r=who==="lead"||who==="v"?T("Leader","Praeses"):who==="all"||who==="r"?T("All","Omnes"):who==="read"?T("Reader","Lector"):"";
     return r?`<span class="role${who==="all"||who==="r"?" all":""}">${r}</span>`:""}
@@ -1294,7 +1377,7 @@ function drawPrayers(){
   const P=lang==="la"?PRAYERS_LA:PRAYERS,pd=prayDay(),k=pd.k,s=pd.s,xmas=s.kind==="christmas";
   $("prayTitle").textContent=T(xmas?"Christmas Prayers":"Advent Prayers",xmas?"Preces Nativitatis":"Preces Adventus");
   const lb=$("langBtn");lb.dataset.lang=lang;lb.setAttribute("aria-label",T("Show prayers in Latin","Show prayers in English"));
-  $("prayBody").lang=lang==="la"?"la":"en";
+  $("prayBody").lang=lang==="la"?"la":"en";applyBible();
   const it=state.intention;
   let h=it?`<div class="pray-intent"><span class="label">${T("Praying for","Pro intentione")}</span><p>${esc(it)}</p></div>`:"";
   if(pd.preview)h+=`<div class="prev-note">${T(`A preview: these are the prayers for the First Sunday of Advent, ${fmtLong(fromDk(k))}.`,`Praevisio: preces Dominicae I Adventus, ${fmtLong(fromDk(k))}.`)}</div>`;
@@ -1306,7 +1389,8 @@ function drawPrayers(){
   let i=1;
   h+=sec(i++,T("Sign of the Cross","Signum Crucis"),"",lines(P.signOfCross));
   if(!xmas&&s.idx===0)h+=sec(i++,T("Blessing of the Wreath","Benedictio Coronae"),T("First Sunday only","Dominica I tantum"),lines(P.blessing));
-  h+=sec(i++,T("Scripture","Lectio"),lang==="la"?R.refLa:R.ref,`<p class="ref-line">${esc(lang==="la"?R.refLa:R.ref)}${lang==="la"?"":" · Douay-Rheims"}</p><p class="ln">${roleTag("read")}${esc(lang==="la"?R.la:R.en)}</p>`);
+  const sc=scripture(readingKey(k));
+  h+=sec(i++,T("Scripture","Lectio"),sc.ref,`<p class="ref-line">${esc(sc.ref)}${sc.bible?" · "+sc.bible:""}</p><p class="ln">${roleTag("read")}${esc(sc.text)}</p>`);
   h+=sec(i++,T(xmas?"Lighting the Christ Candle":"Lighting the Candles","Accensio candelarum"),P.candleRubric[wk],`<p class="rub">${esc(P.candleRubric[wk])}${!pd.preview&&k===todayK()?T(" Tap the wreath as you light them."," Tange coronam dum accendis."):""}</p><div class="wreath-mini" id="sheetWreath">${wreathSvg(k)}</div>`+lines(P.candle[wk])+(xmas?"":lines(P.comeLord)));
   h+=sec(i++,xmas?T("Collect of Christmas","Collecta Nativitatis"):T(`Collect of the ${ORD[wk-1]} Sunday`,`Collecta Dominicae ${ROM[wk-1]}`),wk===3?T("Aurem tuam","Aurem tuam"):xmas?"":T("Excita","Excita"),lines([["lead",P.collect[wk]],["r",P.amen]]));
   const o=oDay(k);if(o)h+=sec(i++,T("O Antiphon","Antiphona O"),P.oAntiphon[o][0],lines([["all",P.oAntiphon[o][1]]]));
@@ -1382,6 +1466,8 @@ const FS_STEPS=[0.85,1,1.15,1.3,1.5,1.75];
 let fsIdx=1;try{const v=parseInt(localStorage.getItem(LS_KEY+"-fs"),10);if(v>=0&&v<FS_STEPS.length)fsIdx=v}catch(e){}
 function applyFs(){$("prayBody").style.setProperty("--ps",FS_STEPS[fsIdx]);$("fsDown").disabled=fsIdx===0;$("fsUp").disabled=fsIdx===FS_STEPS.length-1}
 function stepFs(d){fsIdx=Math.max(0,Math.min(FS_STEPS.length-1,fsIdx+d));try{localStorage.setItem(LS_KEY+"-fs",fsIdx)}catch(e){}applyFs()}
+$("bibleBtn").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b||b.dataset.b===bible)return;bible=b.dataset.b;
+  try{localStorage.setItem(LS_KEY+"-bible",bible)}catch(err){}applyBible();redrawKeepingPlace();toast(bible==="web"?"Verses from the World English Bible":"Verses from the Douay-Rheims")});applyBible();
 $("fsDown").onclick=()=>stepFs(-1);$("fsUp").onclick=()=>stepFs(1);applyFs();
 $("langBtn").onclick=()=>{lang=lang==="la"?"en":"la";try{localStorage.setItem(LS_KEY+"-lang",lang)}catch(e){}redrawKeepingPlace();redrawWreaths()};
 
