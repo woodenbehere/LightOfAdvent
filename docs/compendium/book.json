@@ -1,0 +1,185 @@
+{
+ "parts": [
+  {
+   "id": "start",
+   "title": "Start here",
+   "icon": "📖",
+   "blurb": "What the app does, how the code is laid out, how it's built, and a JavaScript primer.",
+   "items": [
+    {
+     "chapter": "welcome"
+    },
+    {
+     "chapter": "the-app"
+    },
+    {
+     "chapter": "code-layout"
+    },
+    {
+     "chapter": "build-and-tools"
+    },
+    {
+     "chapter": "javascript-primer"
+    },
+    {
+     "folder": "project"
+    }
+   ]
+  },
+  {
+   "id": "foundations",
+   "title": "Foundations",
+   "icon": "🧱",
+   "blurb": "The saved data, how a day is counted, and how the home screen is drawn.",
+   "items": [
+    {
+     "chapter": "saved-data"
+    },
+    {
+     "chapter": "days-and-dates"
+    },
+    {
+     "chapter": "drawing-the-screen"
+    },
+    {
+     "folder": "core"
+    }
+   ]
+  },
+  {
+   "id": "calendar",
+   "title": "The Advent calendar",
+   "icon": "🗓️",
+   "blurb": "The First Sunday of Advent for any year, and what each day of Advent is.",
+   "items": [
+    {
+     "chapter": "the-advent-calendar"
+    },
+    {
+     "chapter": "the-days-of-advent"
+    },
+    {
+     "folder": "season"
+    }
+   ]
+  },
+  {
+   "id": "wreath",
+   "title": "Lighting the wreath",
+   "icon": "🕯️",
+   "blurb": "Drawing the wreath leaf by leaf, and which candles burn on which day.",
+   "items": [
+    {
+     "chapter": "the-wreath"
+    },
+    {
+     "chapter": "lighting-the-candles"
+    },
+    {
+     "folder": "wreath"
+    }
+   ]
+  },
+  {
+   "id": "prayers",
+   "title": "The prayers",
+   "icon": "🙏",
+   "blurb": "The words in English and Latin, three Bibles, the prayers sheet, and praying one prayer at a time.",
+   "items": [
+    {
+     "chapter": "the-words"
+    },
+    {
+     "chapter": "the-prayers-sheet"
+    },
+    {
+     "chapter": "praying-one-at-a-time"
+    },
+    {
+     "folder": "data"
+    },
+    {
+     "folder": "prayers"
+    }
+   ]
+  },
+  {
+   "id": "tracking",
+   "title": "Tracking",
+   "icon": "🏅",
+   "blurb": "The today card, streaks, the Advent calendar, past Advents and the 26 achievements.",
+   "items": [
+    {
+     "chapter": "streaks-and-calendar"
+    },
+    {
+     "chapter": "achievements"
+    },
+    {
+     "folder": "home"
+    },
+    {
+     "folder": "badges"
+    }
+   ]
+  },
+  {
+   "id": "around",
+   "title": "Around the app",
+   "icon": "🔒",
+   "blurb": "Pop-ups, the journal, backups, the PIN, installing and working offline.",
+   "items": [
+    {
+     "chapter": "pin-backup-offline"
+    },
+    {
+     "folder": "ui"
+    },
+    {
+     "folder": "app"
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "title": "The look",
+   "icon": "🎨",
+   "blurb": "Colours in light and dark, the layout folded and unfolded, and every stylesheet.",
+   "items": [
+    {
+     "chapter": "styles-and-themes"
+    },
+    {
+     "folder": "css"
+    }
+   ]
+  }
+ ],
+ "appendix": [
+  {
+   "route": "examples",
+   "title": "Live examples",
+   "icon": "🧪"
+  },
+  {
+   "route": "issues",
+   "title": "Optimizations & corrections",
+   "icon": "🛠️"
+  },
+  {
+   "route": "index",
+   "title": "Index of every function",
+   "icon": "🔤"
+  },
+  {
+   "route": "gallery",
+   "title": "Screenshot gallery",
+   "icon": "🖼️"
+  },
+  {
+   "route": "status",
+   "title": "What's explained so far",
+   "icon": "✅"
+  }
+ ]
+}

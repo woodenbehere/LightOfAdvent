@@ -1,0 +1,77 @@
+/* Advent calendar */
+/* Advent calendar */
+.cal-d.sun {
+  box-shadow: inset 0 0 0 1.6px var(--violet);
+}
+.cal-d.gaud {
+  box-shadow: inset 0 0 0 1.6px var(--rose);
+}
+.cal-d.p1 {
+  background: var(--violet);
+  color: var(--paper);
+}
+.cal-d.p1.gaud {
+  background: var(--rose);
+  color: #fff;
+}
+.cal-d.today {
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 4px var(--gold);
+}
+.cal-d.xmas {
+  color: var(--gold-text);
+  font-weight: 600;
+}
+.cal-d.xmas.p1 {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+.cal-d.pad {
+  visibility: hidden;
+}
+.cal-d .mo {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+:root[data-theme='dark'] .cal-d.p1 {
+  color: #1d1729;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .cal-d.p1 {
+    color: #1d1729;
+  }
+}
+.cal-d.p1 .mo {
+  opacity: 0.9;
+}
+.cal-wk {
+  font-family: var(--f-ui);
+  font-size: 10.5px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  grid-column: 1/-1;
+  margin: 4px 0 -2px;
+}
+.bar i {
+  background: var(--violet);
+}
+.chip {
+  background: var(--violet-soft);
+  color: var(--violet);
+}
+.chip.done {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+.hist-intent {
+  font-style: normal;
+  font-weight: 600;
+}

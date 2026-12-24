@@ -72,6 +72,8 @@ for (const width of [344, 390, 884])
     };
     const shot = async (name, full) => pg.screenshot({ path: path.join(OUT, `${tag}-${name}.png`), fullPage: !!full });
     const tap = sel => pg.evaluate(s => document.querySelector(s).click(), sel);
+    // a fixed evening (Christmas Eve 2026), so every run, and the screenshots in the compendium, show the same Advent day
+    await pg.clock.install({ time: new Date(2026, 11, 24, 19, 30) });
     await pg.goto(URL0);
     await pg.waitForTimeout(300);
 
@@ -95,6 +97,65 @@ for (const width of [344, 390, 884])
       if (!v.includes(want)) throw new Error(`the footer doesn't show ${want} (the version in sw.js)`);
     });
     await pg.waitForTimeout(hasPin ? 1800 : 300); // let any 'PIN saved' message fade
+    /* Sample history, so the screenshots show a well-used app: generic words only, never anyone's real prayers.
+       Last Advent: 18 days. This Advent: every day but two, Sundays as a family, a day in Latin, candles lit on
+       their Sundays, the St. Andrew prayer most days, three reflections and a few journal entries. */
+    await step('sample history', async () => {
+      await pg.evaluate(() => {
+        const s = blankState(),
+          at = (k, h = 19) => new Date(fromDk(k).setHours(h, 30)).toISOString();
+        adventDays(2025)
+          .filter((k, i) => i % 3 !== 2)
+          .slice(0, 18)
+          .forEach(k => (s.days[k] = { at: at(k), src: 'app', lang: 'en', fam: false }));
+        for (const k of adventDays(2026)) {
+          if (k >= '2026-12-24' || k === '2026-12-02' || k === '2026-12-09') continue;
+          const sun = fromDk(k).getDay() === 0;
+          s.days[k] = {
+            at: at(k),
+            src: k === '2026-12-16' ? 'mark' : 'app',
+            lang: k === '2026-12-20' ? 'la' : 'en',
+            fam: sun,
+          };
+          if (k >= '2026-11-30') s.andrew[k] = 15;
+        }
+        [1, 2, 3, 4].forEach(w => (s.lit['2026-w' + w] = at(sundayOf(2026, w), 18)));
+        s.reflections['2026-11-29'] = {
+          text: 'Blessed the wreath together. A good start to Advent.',
+          updatedAt: at('2026-11-29', 20),
+        };
+        s.reflections['2026-12-13'] = {
+          text: 'Rejoice, the Lord is near. The rose candle lit at last.',
+          updatedAt: at('2026-12-13', 20),
+        };
+        s.reflections['2026-12-19'] = {
+          text: 'O Root of Jesse: come to deliver us, and tarry not.',
+          updatedAt: at('2026-12-19', 20),
+        };
+        s.intention = 'For our family, and all who are waiting this Advent';
+        s.journal = [
+          {
+            id: 'a1',
+            text: 'For our family, and all who are waiting this Advent',
+            createdAt: Date.parse(at('2026-11-28')),
+            usedAt: at('2026-11-29'),
+          },
+          { id: 'a2', text: 'For a friend who is unwell', createdAt: Date.parse(at('2026-12-05')) },
+          { id: 'a3', text: 'For travellers coming home for Christmas', createdAt: Date.parse(at('2026-12-18')) },
+        ];
+        s.litV2 = 1;
+        localStorage.setItem(LS_KEY, JSON.stringify(s));
+      });
+      await pg.reload();
+      await pg.waitForTimeout(300);
+      if (hasPin) {
+        for (const d of '1234') await tap(`#keypad [data-k="${d}"]`);
+        await pg.waitForTimeout(400);
+      }
+      if (!(await pg.evaluate(() => $('lockScreen').hidden))) throw new Error('still locked after reload');
+      const n = await pg.evaluate(() => Object.keys(state.days).length);
+      if (n < 30) throw new Error(`sample history not loaded (${n} days)`);
+    });
     await shot('1-home', true);
 
     /* ---- Light of Advent walk-through ---- */

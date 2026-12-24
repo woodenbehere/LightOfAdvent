@@ -1,0 +1,144 @@
+{
+ "390-light-0-pin": {
+  "caption": "The lock screen, creating a PIN (iPhone, light)",
+  "files": [
+   "app/1040",
+   "0090-pin-lock.css",
+   "src/index.template"
+  ]
+ },
+ "390-light-1-home": {
+  "caption": "The home screen on Christmas Eve, with a sample Advent behind it (iPhone, light)",
+  "files": [
+   "home/",
+   "core/0750",
+   "season/",
+   "0010-theme",
+   "0020-mode",
+   "0030-today",
+   "0040-stats",
+   "0050-calendar",
+   "0060-achievements",
+   "0120-advent",
+   "0130-advent",
+   "src/index.template"
+  ]
+ },
+ "390-light-2-wreath": {
+  "caption": "The wreath on Christmas Eve: four candles lit, the Christ candle waiting for Christmas (iPhone, light)",
+  "files": [
+   "wreath/",
+   "home/0500",
+   "0120-advent-wreath.css"
+  ]
+ },
+ "390-light-3-prayers": {
+  "caption": "The prayers sheet partway through: finished sections in gold, the next prayer in its box (iPhone, light)",
+  "files": [
+   "prayers/",
+   "0070-overlays.css",
+   "0072-prayer-rows.css",
+   "0074-bible",
+   "0080-prayer",
+   "0110-gold.css",
+   "0140-prayers.css"
+  ]
+ },
+ "390-light-4-latin": {
+  "caption": "The same prayers in Latin: the Vulgate and the Missal, with the DR | WEB switch hidden (iPhone, light)",
+  "files": [
+   "prayers/0800",
+   "prayers/0810",
+   "data/0020",
+   "data/0030",
+   "0080-prayer"
+  ]
+ },
+ "390-light-5-calendar-day": {
+  "caption": "A day's pop-up from the calendar (iPhone, light)",
+  "files": [
+   "home/0530",
+   "0070-overlays.css"
+  ]
+ },
+ "390-light-6-journal": {
+  "caption": "The intentions journal (iPhone, light)",
+  "files": [
+   "app/1020",
+   "0090-pin-lock.css"
+  ]
+ },
+ "390-light-7-achievement": {
+  "caption": "An achievement card (iPhone, light)",
+  "files": [
+   "badges/",
+   "0060-achievements.css",
+   "0150-medals.css",
+   "ui/0950"
+  ]
+ },
+ "390-dark-0-pin": {
+  "caption": "The lock screen, creating a PIN (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-1-home": {
+  "caption": "The home screen on Christmas Eve, with a sample Advent behind it (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-2-wreath": {
+  "caption": "The wreath on Christmas Eve: four candles lit, the Christ candle waiting for Christmas (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-3-prayers": {
+  "caption": "The prayers sheet partway through: finished sections in gold, the next prayer in its box (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-4-latin": {
+  "caption": "The same prayers in Latin: the Vulgate and the Missal, with the DR | WEB switch hidden (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-5-calendar-day": {
+  "caption": "A day's pop-up from the calendar (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-6-journal": {
+  "caption": "The intentions journal (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-7-achievement": {
+  "caption": "An achievement card (iPhone, dark)",
+  "files": []
+ },
+ "884-light-0-pin": {
+  "caption": "The lock screen, creating a PIN (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-1-home": {
+  "caption": "The home screen on Christmas Eve, with a sample Advent behind it (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-2-wreath": {
+  "caption": "The wreath on Christmas Eve: four candles lit, the Christ candle waiting for Christmas (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-3-prayers": {
+  "caption": "The prayers sheet partway through: finished sections in gold, the next prayer in its box (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-4-latin": {
+  "caption": "The same prayers in Latin: the Vulgate and the Missal, with the DR | WEB switch hidden (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-5-calendar-day": {
+  "caption": "A day's pop-up from the calendar (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-6-journal": {
+  "caption": "The intentions journal (Samsung unfolded, light)",
+  "files": []
+ },
+ "884-light-7-achievement": {
+  "caption": "An achievement card (Samsung unfolded, light)",
+  "files": []
+ }
+}

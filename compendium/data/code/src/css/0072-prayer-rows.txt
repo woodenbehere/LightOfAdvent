@@ -1,0 +1,125 @@
+/* Prayer sheet height, icon rows and the next-prayer box */
+#prayOverlay .sheet {
+  height: 92%;
+}
+.sheet-head {
+  box-shadow:
+    -18px 0 0 var(--paper),
+    18px 0 0 var(--paper);
+} /* cover the side margins too, so gold section numbers don't peek out beside the header */
+.hm-row {
+  display: flex;
+  gap: 2px;
+  margin: 6px 0 10px;
+  max-width: 600px;
+}
+.hm-rose {
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 1;
+  max-width: 40px;
+  padding: 1px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hm-row:not(.many) .hm-rose {
+  flex: 0 0 40px;
+}
+.hm-rose svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hm-rose .hp-o,
+.hm-rose .hp-i {
+  fill: transparent;
+  stroke: var(--bud-edge);
+  stroke-width: 1.6;
+  transition:
+    fill 0.35s,
+    stroke 0.35s;
+}
+.hm-rose .hp-c {
+  fill: none;
+  stroke: var(--bud-edge);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.hm-rose.on .hp-o {
+  fill: var(--rose);
+  stroke: var(--rose-deep);
+}
+.hm-rose.on .hp-i {
+  fill: var(--rose-light);
+  stroke: var(--rose-deep);
+}
+.hm-rose.on .hp-c {
+  stroke: var(--rose-deep);
+}
+.hm-rose.gold .hp-o {
+  fill: var(--gold);
+  stroke: var(--rose-light);
+  stroke-width: 3;
+}
+.hm-rose.gold .hp-i {
+  fill: #e8cc84;
+  stroke: var(--rose-light);
+  stroke-width: 2.6;
+}
+.hm-rose.gold .hp-c {
+  stroke: var(--rose-light);
+}
+.hm-rose.on svg {
+  filter: drop-shadow(0 0 3px var(--glow));
+}
+.hm-rose.pop svg {
+  animation: hmpop 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.3);
+}
+@keyframes hmpop {
+  0% {
+    transform: scale(0.5) rotate(-30deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+.next-prayer {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--violet-soft);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: -2px 0 14px;
+  max-width: none;
+}
+.next-prayer .np-label {
+  display: block;
+  font-family: var(--f-ui);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--violet);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.next-prayer .np-hint {
+  float: right;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--muted);
+}
+.next-prayer .np-of {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--muted);
+}
+.next-prayer .ln:last-child,
+.next-prayer .rub:last-child {
+  margin-bottom: 0;
+} /* steady height, so the page doesn't resize as sections open and close */
