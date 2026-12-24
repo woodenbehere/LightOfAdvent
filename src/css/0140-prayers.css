@@ -1,0 +1,117 @@
+/* Prayer lines, Family mode and the day box */
+/* prayers */
+.prayer .ln {
+  margin: 0 0 0.8em;
+}
+.role {
+  display: inline-block;
+  font-family: var(--f-ui);
+  font-size: calc(11px * var(--ps, 1));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--violet);
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+.role.all {
+  color: var(--rose);
+}
+.vr {
+  font-family: var(--f-ui);
+  font-weight: 600;
+  color: var(--rose);
+  margin-right: 6px;
+}
+.ref-line {
+  font-family: var(--f-ui);
+  font-size: calc(13px * var(--ps, 1));
+  color: var(--muted);
+  margin: 0 0 6px !important;
+}
+.sum-sub {
+  display: block;
+  font-family: var(--f-ui);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+summary .st-t {
+  min-width: 0;
+}
+.fam-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px;
+  background: var(--bg);
+}
+.mode-pill button {
+  border: none;
+  background: none;
+  font-family: var(--f-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border-radius: 99px;
+  color: var(--muted);
+  min-height: 34px;
+}
+.mode-pill button[aria-pressed='true'] {
+  background: var(--violet);
+  color: var(--paper);
+}
+.day-info {
+  background: var(--violet-soft);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-family: var(--f-ui);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.day-info b {
+  font-family: var(--f-display);
+  font-size: 21px;
+  font-weight: 600;
+  display: block;
+  color: var(--violet);
+}
+.day-info.gaudete {
+  background: var(--rose-soft);
+}
+.day-info.gaudete b {
+  color: var(--rose);
+}
+.wreath-mini {
+  max-width: 340px;
+  margin: 0 auto 6px;
+}
+.count15 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0 6px;
+}
+.prev-note {
+  background: var(--note);
+  color: var(--note-ink);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-family: var(--f-ui);
+  font-size: 14px;
+  margin-bottom: 12px;
+}

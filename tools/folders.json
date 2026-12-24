@@ -1,0 +1,11 @@
+{
+  "data": "The words: English and Latin prayer texts, and the Scripture for each day (Douay-Rheims, Vulgate, World English Bible). Edit wording here.",
+  "core": "Setup, saved data, dates, days prayed and streaks, and drawing the home screen.",
+  "season": "The Advent season worked out from the phone's clock: First Sunday, weeks, day titles and which reading goes with each day.",
+  "wreath": "The wreath drawn in SVG, which candles burn on a day, and lighting or taking back a candle.",
+  "home": "The home screen cards: today, intention, notes and stats, the Advent calendar, past Advents, marking a day and reflections.",
+  "ui": "Shared pieces: the confirm box, pop-ups, toast messages and the celebration.",
+  "badges": "Achievements: the list, how each is earned, the medal drawings and the pop-up.",
+  "prayers": "The prayer sheet: drawing the day's prayers, icon rows, the next-prayer box, swipes, the game controller, gold sections, finishing and resuming.",
+  "app": "App-wide features: theme, backup, intentions journal, install, PIN lock and start-up."
+}

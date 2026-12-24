@@ -1,0 +1,46 @@
+/* Medals */
+/* medals */
+.medal .m-vio {
+  fill: #5b2d86;
+  stroke: #3d1c5c;
+  stroke-width: 0.6;
+}
+.medal .m-rose {
+  fill: #d9849f;
+  stroke: #8e3358;
+  stroke-width: 0.6;
+}
+.medal .m-white {
+  fill: #fbf6ea;
+  stroke: #8a7a5a;
+  stroke-width: 0.6;
+}
+.medal .m-flame {
+  fill: #fff4c9;
+  stroke: #e08a1e;
+  stroke-width: 0.8;
+}
+.medal .m-leaf {
+  fill: #2f5c40;
+}
+.medal .m-leaf2 {
+  fill: #4f8a5c;
+}
+.medal .m-star {
+  fill: #fff4c9;
+  stroke: #6f5418;
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+.medal.locked .m-vio,
+.medal.locked .m-rose,
+.medal.locked .m-white,
+.medal.locked .m-flame,
+.medal.locked .m-star {
+  fill: var(--bud);
+  stroke: var(--bud-edge);
+}
+.medal.locked .m-leaf,
+.medal.locked .m-leaf2 {
+  fill: var(--bud-edge);
+}

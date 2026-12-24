@@ -1,0 +1,53 @@
+/* Prayer text size */
+/* prayer text size, set by the a / A buttons */
+#prayBody {
+  --ps: 1;
+}
+#prayBody .prayer {
+  font-size: calc(18.5px * var(--ps));
+}
+#prayBody .prayer .rub {
+  font-size: calc(13px * var(--ps));
+}
+#prayBody .prayer h4 {
+  font-size: calc(12px * var(--ps));
+}
+#prayBody > details > summary {
+  font-size: calc(21px * var(--ps));
+}
+#prayBody details.myst > summary {
+  font-size: calc(18.5px * var(--ps));
+}
+#prayBody .verses {
+  font-size: calc(17px * var(--ps));
+}
+#prayBody .pray-intent p {
+  font-size: calc(19px * var(--ps));
+}
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px;
+  background: var(--bg);
+}
+.lang-btn span {
+  font-family: var(--f-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 6px 11px;
+  border-radius: 99px;
+  color: var(--muted);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.lang-btn[data-lang='en'] span[data-l='en'],
+.lang-btn[data-lang='la'] span[data-l='la'] {
+  background: var(--violet);
+  color: var(--paper);
+}
