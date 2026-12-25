@@ -14,7 +14,7 @@ These come after [[src/css/0050-calendar.css]], so they win:
 | Christmas | a gold number; gold fill when prayed |
 | today | a gold ring outside a thin paper-coloured gap |
 
-The month's short name sits small under the 1st. **`.cal-wk`** is the "Week 1" label across the grid. **`.pad`** is unused.
+The month's short name sits small under the 1st. **`.cal-wk`** is the "Week 1" label across the grid.
 
 @@ ".bar i {"
 The past Advents' bars fill in violet; their chips are violet, or gold for **Every day**.

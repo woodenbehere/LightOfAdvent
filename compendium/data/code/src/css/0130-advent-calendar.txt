@@ -27,9 +27,7 @@
   background: var(--gold);
   color: var(--gold-ink);
 }
-.cal-d.pad {
-  visibility: hidden;
-}
+
 .cal-d .mo {
   position: absolute;
   bottom: -1px;

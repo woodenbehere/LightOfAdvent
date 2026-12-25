@@ -66,11 +66,7 @@
   stroke: #86203a;
   stroke-width: 0.8;
 }
-.medal .m-rosei {
-  fill: #e57f93;
-  stroke: #86203a;
-  stroke-width: 0.6;
-}
+
 .medal .m-leaf {
   fill: #5f7f5e;
 }
@@ -89,8 +85,7 @@
 .medal.locked .m-inks {
   stroke: var(--bud-edge);
 }
-.medal.locked .m-rose,
-.medal.locked .m-rosei {
+.medal.locked .m-rose {
   fill: var(--bud);
   stroke: var(--bud-edge);
 }
@@ -178,9 +173,4 @@
 .chip.done {
   background: var(--rose);
   color: #fff;
-}
-.empty-hist {
-  color: var(--muted);
-  font-style: italic;
-  font-size: 16px;
 }

@@ -12,9 +12,9 @@ The chapter [[the-prayers-sheet|The prayers sheet]] walks through it with screen
 **`drawPrayers()`** writes the whole sheet. First the header and the top of the sheet:
 
 - the title, "Advent Prayers" or "Christmas Prayers";
-- the language switch and the DR | WEB switch set to match;
+- the language switch and the DR | WEB switch set to match (in Latin, the switch's spoken label stays English, "Show prayers in English", as the way back for someone who doesn't read Latin);
 - the intention under "Praying for", if there is one;
-- in a preview, a note saying whose prayers these are;
+- in a preview, a note saying whose prayers these are (*Prospectus* in Latin);
 - the **day box**: the day's title, then "Week 3 · Day 15 of 26 · Rejoice, the Lord is near" (rose on Gaudete Sunday), with the date if it isn't today;
 - the **Just me | Family** switch.
 

@@ -11,7 +11,7 @@ function resumePlace() {
   if (slot) {
     const sec = slot.closest('#prayBody > details');
     if (sec) sec.open = true;
-    t = slot.closest('li') || sec;
+    t = sec;
   } else t = $('doneSlot');
   if (!t) return;
   requestAnimationFrame(() => {
@@ -46,6 +46,7 @@ $('bibleBtn').addEventListener('click', e => {
   } catch (err) {}
   applyBible();
   redrawKeepingPlace();
+  // English only: the DR | WEB switch is hidden while the prayers are in Latin
   toast(bible === 'web' ? 'Verses from the World English Bible' : 'Verses from the Douay-Rheims');
 });
 applyBible();

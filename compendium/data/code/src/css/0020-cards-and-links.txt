@@ -1,33 +1,4 @@
-/* Mode switch */
-/* mode switch */
-.modes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  padding: 4px;
-  box-shadow: var(--shadow);
-}
-.modes button {
-  min-height: 46px;
-  border: none;
-  border-radius: 99px;
-  background: none;
-  font-family: var(--f-ui);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--muted);
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-.modes button[aria-pressed='true'] {
-  background: var(--violet);
-  color: var(--paper);
-}
-
+/* Cards, labels, text boxes and link buttons */
 .card {
   background: var(--paper);
   border-radius: 16px;

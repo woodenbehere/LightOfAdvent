@@ -12,7 +12,7 @@ summary: Reopening the prayers goes straight to the next prayer; the ×, the a /
 | every prayer said, not finished | the Amen button |
 | finished, or a preview | the top |
 
-Progress is saved on every tap and swipe ([[hmSave]]), so this works even after the phone has closed the app. It jumps straight there, with no gliding, and waits one frame (`requestAnimationFrame`) so the opened section has its full height before measuring. (`slot.closest('li')` looks for a list item, which Rose Garden of Mary's sheet has and this one doesn't, so the section itself is used.)
+Progress is saved on every tap and swipe ([[hmSave]]), so this works even after the phone has closed the app. It jumps straight there, with no gliding, and waits one frame (`requestAnimationFrame`) so the opened section has its full height before measuring. The place it scrolls to is the section holding the box (until version 11 it first looked for a list item, as in Rose Garden of Mary's sheet, which this sheet never has).
 
 @@ "$('prayClose').onclick = () => hide('prayOverlay');"
 The × closes the sheet. Nothing is lost: progress is already saved.
@@ -27,7 +27,7 @@ The × closes the sheet. Nothing is lost: progress is already saved.
 **`stepFs(d)`** goes one size smaller or larger and remembers it.
 
 @@ "$('bibleBtn').addEventListener('click', e => {"
-The **DR | WEB** switch: it remembers the choice, redraws the sheet in place, and says "Verses from the World English Bible" (or "the Douay-Rheims").
+The **DR | WEB** switch: it remembers the choice, redraws the sheet in place, and says "Verses from the World English Bible" (or "the Douay-Rheims"). That message stays English on purpose: the switch is hidden while the prayers are in Latin.
 
 @@ "applyBible();"
 The switches are set to their saved state when the app starts.

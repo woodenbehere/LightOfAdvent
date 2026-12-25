@@ -13,4 +13,4 @@ The **Just me | Family** switch, a pill like English | Latin.
 The **day box** at the top of the sheet, violet, or rose on Gaudete Sunday, with the day's title in large type.
 
 @@ ".wreath-mini {"
-The wreath inside the candle section, up to 340 px wide. **`.count15`** is the St. Andrew counter from version 3, replaced by a row of icons and now unused. **`.prev-note`**: the gold note on a preview.
+The wreath inside the candle section, up to 340 px wide. **`.prev-note`**: the gold note on a preview.

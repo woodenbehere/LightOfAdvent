@@ -99,7 +99,7 @@ function earnedDates() {
   if (la) e.latin = at(la);
   const refl = Object.values(state.reflections)
     .filter(r => r && r.text)
-    .map(r => r.updatedAt)
+    .map(r => r.createdAt || r.updatedAt) // older reflections have no createdAt yet
     .sort();
   if (refl.length) e.refl1 = refl[0];
   if (refl.length >= 10) e.refl10 = refl[9];

@@ -181,6 +181,7 @@ for (const width of [344, 390, 884])
       });
     });
     await shot('2-wreath');
+    await pg.evaluate(() => document.querySelectorAll('.toast').forEach(t => (t.hidden = true))); // keep its message out of the next screenshots
     await step('open the prayers and say three', async () => {
       await tap('#prayBtn');
       await pg.waitForTimeout(250);

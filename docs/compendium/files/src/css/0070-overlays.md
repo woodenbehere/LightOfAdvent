@@ -13,16 +13,16 @@ The intention at the top of the prayers.
 The sections: each a `details` with a line between them. The **summary** row has its number in a circle (`.n`) and a + that turns into a − when open (`summary::after`); the browser's own triangle is hidden.
 
 @@ ".prayer {"
-The prayer text: the serif at the chosen size, rubrics small and gray (`.rub`). `ol` and `h4` styles are from apps that use them.
+The prayer text: the serif at the chosen size, rubrics small and gray (`.rub`).
 
 @@ ".dialog {"
-Small dialogs (confirm, mark, reflection): their buttons in a row, the calendar pop-up's date, tick boxes (`.check`). **`.r-list`** is unused here.
+Small dialogs (confirm, mark, reflection): their buttons in a row, the calendar pop-up's date, tick boxes (`.check`).
 
 @@ ".done-box {"
 The **finish box**: a gold panel with its title and the Amen button.
 
-@@ ".nov-info {"
-**`.nov-info`** and **`.petal-fall`** are from the novena and Rose Garden apps and unused; **`@keyframes fall`** is used by the candlelight sparks.
+@@ "@keyframes fall {"
+**`@keyframes fall`** drifts something down while it fades; the candlelight sparks use it.
 
 @@ ".toast {"
 The **toast**: a dark pill near the bottom, clear of the home bar. **`.head-left`** and **`.head-right`** arrange the sheet's header.

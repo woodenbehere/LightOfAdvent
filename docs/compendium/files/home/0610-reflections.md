@@ -18,7 +18,7 @@ summary: A notepad for each day, with a star on the calendar.
 Cancel closes it without saving.
 
 @@ "$('reflSave').onclick = () => {"
-**Save reflection** keeps the text with the time, or removes the reflection if the box was emptied, then redraws (the calendar star appears or goes) and checks the reflection achievements.
+**Save reflection** keeps the text with the time it was saved (`updatedAt`) and the time it was first written (`createdAt`, kept from the first save, so editing an old reflection doesn't move the reflection medals' dates), or removes the reflection if the box was emptied, then redraws (the calendar star appears or goes) and checks the reflection achievements.
 
 @@ "$('reflDelete').onclick = () => {"
 **Delete reflection** needs two taps: the first changes it to "Tap again to delete this reflection", the second deletes.

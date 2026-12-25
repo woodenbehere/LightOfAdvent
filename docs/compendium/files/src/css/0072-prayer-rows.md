@@ -7,7 +7,7 @@ shots: 390-light-3-prayers, 390-dark-3-prayers
 The prayers sheet keeps a **fixed height (92%)**. Otherwise it would shrink as sections close and the "pick up where you left off" position would end up off near the bottom. The sticky header casts its background 18 px out to each side, so a gold section number scrolling under it can't peek out in the margins.
 
 @@ ".hm-row {"
-A row of icons. Each icon (`.hm-rose`) is a square button up to 40 px; in a normal row they keep that size, and in the St. Andrew row (`.many`) they share the width.
+A row of icons. Each icon (`.hm-rose`) is a square button up to 40 px; in a normal row they keep that size, and in the St. Andrew row (`.many`) they share the width. Fifteen in one line would be about 19 px each on a folded phone, too small to tap, so on screens up to 640 px wide the row wraps into two lines of 8 and 7, each cross an eighth of the width (minus the gaps): about 36 px at 344 px wide. Wider screens keep one line.
 
 @@ ".hm-rose svg {"
 Each icon has three states:

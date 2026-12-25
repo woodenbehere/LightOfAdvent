@@ -8,7 +8,7 @@ Anything that can't be undone asks first, through this one dialog.
 **`confirmCb`** and **`confirmCancelCb`** hold what to do on each answer.
 
 @@ confirmBox
-**`confirmBox(title, text, yes, cb, cancelCb)`** fills in the title, the explanation and the wording of the yes button ("Unmark", "Clear history"), remembers the two actions and opens the dialog. The no button always says **Keep it**.
+**`confirmBox(title, text, yes, cb, cancelCb, no)`** fills in the title, the explanation and the wording of both buttons ("Unmark", "Replace"; the no button says **Keep it** unless `no` gives other words, such as *Serva* in Latin), remembers the two actions and opens the dialog.
 
 @@ "$('confirmNo').onclick = () => {"
 **Keep it** closes the dialog and runs the cancel action if there is one; the calendar uses that to reopen its day pop-up.

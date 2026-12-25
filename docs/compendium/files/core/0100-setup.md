@@ -5,7 +5,7 @@ summary: The version, the PIN setting, storage keys, three small helpers, and lo
 The first code after the words. Everything here is used all over the app.
 
 @@ ^
-A leftover from the days when the app was one file: this line marked the end of the editable texts, which now live in the [[data]] folder.
+The file's title. Until version 11 a line from the single-file days followed it, marking the end of the editable texts (which now live in the [[data]] folder); it was removed as a leftover.
 
 @@ APP_VERSION
 **`APP_VERSION`** is filled in by the build from `VERSION` in [[sw.js]], so the footer and the offline cache always agree. See [[build-and-tools|The build and the tools]].

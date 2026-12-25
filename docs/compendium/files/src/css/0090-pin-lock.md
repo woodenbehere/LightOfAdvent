@@ -19,7 +19,7 @@ The rest of this file isn't about the lock. The **footer** in small print.
 The **install guide**'s numbered steps, with gold numbers in circles.
 
 @@ ".j-head {"
-The **intentions journal**: its group headings, entries (an entry brought to the wreath is muted), links and empty note. **`.pick-chips`** is unused.
+The **intentions journal**: its group headings, entries (an entry brought to the wreath is muted), links and empty note.
 
 @@ ".refl-star {"
 The **reflection** star (gold), the preview in the calendar pop-up, and the notepad's tall text box.

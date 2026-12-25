@@ -100,12 +100,7 @@ summary .st-t {
   max-width: 340px;
   margin: 0 auto 6px;
 }
-.count15 {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 8px 0 6px;
-}
+
 .prev-note {
   background: var(--note);
   color: var(--note-ink);

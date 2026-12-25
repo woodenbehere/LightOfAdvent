@@ -16,7 +16,7 @@ function drawPrayers() {
   );
   const lb = $('langBtn');
   lb.dataset.lang = lang;
-  lb.setAttribute('aria-label', T('Show prayers in Latin', 'Show prayers in English'));
+  lb.setAttribute('aria-label', T('Show prayers in Latin', 'Show prayers in English')); // English on purpose: the way back for someone who doesn't read Latin
   $('prayBody').lang = lang === 'la' ? 'la' : 'en';
   applyBible();
   const it = state.intention;
@@ -24,7 +24,7 @@ function drawPrayers() {
     ? `<div class="pray-intent"><span class="label">${T('Praying for', 'Pro intentione')}</span><p>${esc(it)}</p></div>`
     : '';
   if (pd.preview)
-    h += `<div class="prev-note">${T(`A preview: these are the prayers for the First Sunday of Advent, ${fmtLong(fromDk(k))}.`, `Praevisio: preces Dominicae I Adventus, ${fmtLong(fromDk(k))}.`)}</div>`;
+    h += `<div class="prev-note">${T(`A preview: these are the prayers for the First Sunday of Advent, ${fmtLong(fromDk(k))}.`, `Prospectus: preces Dominicae I Adventus, ${fmtLong(fromDk(k))}.`)}</div>`;
   const info = xmas
     ? T('Christmas Day · Christ is born!', 'Dies Nativitatis · Christus natus est!')
     : T(

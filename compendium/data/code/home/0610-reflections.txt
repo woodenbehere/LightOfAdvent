@@ -35,8 +35,16 @@ $('reflCancel').onclick = () => {
 };
 $('reflSave').onclick = () => {
   const t = $('reflText').value.trim();
-  if (t) state.reflections[reflCtx.k] = { text: t, updatedAt: new Date().toISOString() };
-  else delete state.reflections[reflCtx.k];
+  if (t) {
+    const now = new Date().toISOString(),
+      was = state.reflections[reflCtx.k];
+    // createdAt stays from the first save, so editing an old reflection doesn't move the medals' dates
+    state.reflections[reflCtx.k] = {
+      text: t,
+      createdAt: (was && (was.createdAt || was.updatedAt)) || now,
+      updatedAt: now,
+    };
+  } else delete state.reflections[reflCtx.k];
   save();
   render();
   hide('reflOverlay');

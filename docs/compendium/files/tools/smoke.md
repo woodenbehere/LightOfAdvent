@@ -22,7 +22,7 @@ Then it gives the app a **sample history**, so the screenshots show a well-used 
 @@ "/* ---- Light of Advent walk-through ---- */"
 The app's own walk-through:
 
-1. **Light today's candle**, in season: tap the candle waiting to be lit and check one more burns.
+1. **Light today's candle**, in season: tap the candle waiting to be lit and check one more burns. At 7:30 PM on Christmas Eve, with the fourth candle already lit in the sample history, that's the white Christ candle. Its message is then hidden so it doesn't cover the later screenshots.
 2. **Open the prayers and say three**: open the first section and step three prayers; check three are counted.
 3. **Latin hides the DR | WEB switch**.
 4. **Close and reopen picks up where you left off**: the next prayer's section must be open, about 4 px under the header.

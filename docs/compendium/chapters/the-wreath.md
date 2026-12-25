@@ -5,7 +5,7 @@ shots: 390-light-2-wreath, 390-dark-1-home
 ---
 The wreath is drawn entirely in **SVG**: shapes written as text, which the phone draws sharp at any size. There's no picture file; the same code draws it on the today card and in the prayers sheet, at any width, in light and dark.
 
-!shot 390-light-2-wreath | The wreath on Christmas Eve: all four candles lit, the white Christ candle waiting for Christmas
+!shot 390-light-2-wreath | The wreath on Christmas Eve evening: all four candles, and the white Christ candle lit for the vigil
 
 ## Seen from a little above
 

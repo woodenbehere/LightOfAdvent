@@ -2,10 +2,11 @@
 /* ---------- confirm box ---------- */
 let confirmCb = null,
   confirmCancelCb = null;
-function confirmBox(title, text, yes, cb, cancelCb) {
+function confirmBox(title, text, yes, cb, cancelCb, no) {
   $('confirmTitle').textContent = title;
   $('confirmText').textContent = text;
   $('confirmYes').textContent = yes;
+  $('confirmNo').textContent = no || 'Keep it';
   confirmCb = cb;
   confirmCancelCb = cancelCb || null;
   show('confirmOverlay');

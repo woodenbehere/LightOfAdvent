@@ -1,4 +1,36 @@
 {
+ "390-dark-0-pin": {
+  "caption": "The lock screen, creating a PIN (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-1-home": {
+  "caption": "The home screen on Christmas Eve, with a sample Advent behind it (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-2-wreath": {
+  "caption": "The wreath on Christmas Eve: after 4 PM the white Christ candle may be lit too, and all five burn (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-3-prayers": {
+  "caption": "The prayers sheet partway through: finished sections in gold, the next prayer in its box (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-4-latin": {
+  "caption": "The same prayers in Latin: the Vulgate and the Missal, with the DR | WEB switch hidden (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-5-calendar-day": {
+  "caption": "A day's pop-up from the calendar (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-6-journal": {
+  "caption": "The intentions journal (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-7-achievement": {
+  "caption": "An achievement card (iPhone, dark)",
+  "files": []
+ },
  "390-light-0-pin": {
   "caption": "The lock screen, creating a PIN (iPhone, light)",
   "files": [
@@ -25,7 +57,7 @@
   ]
  },
  "390-light-2-wreath": {
-  "caption": "The wreath on Christmas Eve: four candles lit, the Christ candle waiting for Christmas (iPhone, light)",
+  "caption": "The wreath on Christmas Eve: after 4 PM the white Christ candle may be lit too, and all five burn (iPhone, light)",
   "files": [
    "wreath/",
    "home/0500",
@@ -77,38 +109,6 @@
    "ui/0950"
   ]
  },
- "390-dark-0-pin": {
-  "caption": "The lock screen, creating a PIN (iPhone, dark)",
-  "files": []
- },
- "390-dark-1-home": {
-  "caption": "The home screen on Christmas Eve, with a sample Advent behind it (iPhone, dark)",
-  "files": []
- },
- "390-dark-2-wreath": {
-  "caption": "The wreath on Christmas Eve: four candles lit, the Christ candle waiting for Christmas (iPhone, dark)",
-  "files": []
- },
- "390-dark-3-prayers": {
-  "caption": "The prayers sheet partway through: finished sections in gold, the next prayer in its box (iPhone, dark)",
-  "files": []
- },
- "390-dark-4-latin": {
-  "caption": "The same prayers in Latin: the Vulgate and the Missal, with the DR | WEB switch hidden (iPhone, dark)",
-  "files": []
- },
- "390-dark-5-calendar-day": {
-  "caption": "A day's pop-up from the calendar (iPhone, dark)",
-  "files": []
- },
- "390-dark-6-journal": {
-  "caption": "The intentions journal (iPhone, dark)",
-  "files": []
- },
- "390-dark-7-achievement": {
-  "caption": "An achievement card (iPhone, dark)",
-  "files": []
- },
  "884-light-0-pin": {
   "caption": "The lock screen, creating a PIN (Samsung unfolded, light)",
   "files": []
@@ -118,7 +118,7 @@
   "files": []
  },
  "884-light-2-wreath": {
-  "caption": "The wreath on Christmas Eve: four candles lit, the Christ candle waiting for Christmas (Samsung unfolded, light)",
+  "caption": "The wreath on Christmas Eve: after 4 PM the white Christ candle may be lit too, and all five burn (Samsung unfolded, light)",
   "files": []
  },
  "884-light-3-prayers": {

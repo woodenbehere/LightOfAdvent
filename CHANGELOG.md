@@ -2,6 +2,21 @@
 
 Newest first. Each version matches the footer and the cache name in sw.js.
 
+## v11 — 2026-12-25
+
+Fixes for the problems the Code Compendium found:
+
+- **Restoring a backup asks first** when the phone already has history, saying what the backup and the phone each hold ("18 days prayed… 23 days prayed and 3 reflections"), as Rose Garden of Mary does.
+- **A candle lit on an earlier day stays lit**: only a candle lit today can be taken back. Taking back Sunday's candle on Wednesday used to put Sunday to Tuesday in the dark and could remove First Candle or All Four Lit.
+- **The Christ candle can be lit on Christmas Eve** from 4 PM, once the fourth candle burns, for the vigil or after Christmas Eve Mass. It stays lit on Christmas Day.
+- **Clearing history, or erasing after a forgotten PIN, also clears today's prayer taps.**
+- **Latin**: the candle messages and the Unmark question are in Latin with the prayers; three Latin words corrected (*Sequitur* for "Next", *Prospectus* for "A preview", *coepit*). The Latin written for the app still wants a reader who knows ecclesiastical Latin.
+- **"Advents with prayer"** replaces "Advents prayed" (the Advents medals need 7 days in each), and the past Advents list says **Last Advent** from January.
+- **Reflection medals keep their dates** when an old reflection is edited (reflections now keep when they were first written).
+- **The St. Andrew row wraps** into two lines of 8 and 7 on phones, so each cross is about 36 px to tap on a folded Samsung.
+- Removed styles and script left over from sibling apps; two stylesheets renamed to say what they hold (cards and links; footer links).
+- The compendium is updated to match: every changed explanation rewritten, a Christmas Eve choice in the "which candles" live example, new screenshots.
+
 ## v10 — 2026-12-24
 
 - The **Code Compendium** (`compendium/`): every line of the app explained, in 8 parts and 18 chapters, with 14 live examples you can edit and run (the Advent dates for any year, every day of an Advent with its title and reading, the wreath week by week, which candles burn when, all 26 medals, how fast a 4-digit PIN falls…), screenshots with sample history beside the code, search, and a list of 11 problems found while writing it. It installs as its own app, with a CC seal on the crown of light.

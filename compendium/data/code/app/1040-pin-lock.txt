@@ -76,6 +76,8 @@ function clearAll() {
   calY = null;
   secState = { day: '', d: {} };
   saveSec();
+  hmState = { day: '', c: {} }; // today's icon taps go too
+  hmSave();
   save();
   render();
 }
@@ -202,6 +204,7 @@ $('forgotBtn').onclick = () => {
       localStorage.removeItem(PIN_KEY);
       localStorage.removeItem(LS_KEY);
       localStorage.removeItem(LS_KEY + '-sec');
+      localStorage.removeItem(LS_KEY + '-rows');
     } catch (e) {}
     pinRec = null;
     clearAll();

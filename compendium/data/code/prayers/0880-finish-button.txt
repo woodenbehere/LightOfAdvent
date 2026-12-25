@@ -6,7 +6,7 @@ function doneBox() {
     t = todayK(),
     d = state.days[k];
   if (pd.preview)
-    return `<div class="done-box" id="doneBox"><p>${T('Advent has not begun', 'Adventus nondum incepit')}</p><span class="meta">${T(`Days count from the First Sunday of Advent, ${fmtLong(fromDk(k))}.`, `Dies numerantur a Dominica I Adventus.`)}</span></div>`;
+    return `<div class="done-box" id="doneBox"><p>${T('Advent has not begun', 'Adventus nondum coepit')}</p><span class="meta">${T(`Days count from the First Sunday of Advent, ${fmtLong(fromDk(k))}.`, `Dies numerantur a Dominica I Adventus.`)}</span></div>`;
   if (d) {
     const s = pd.s,
       where =
@@ -50,13 +50,18 @@ function bindDone() {
     u.onclick = () => {
       const k = prayDay().k;
       confirmBox(
-        k === todayK() ? 'Unmark today?' : 'Unmark this day?',
-        'This day will show as not prayed, and its prayers go back to the start: no gold, nothing lit.',
-        'Unmark',
+        k === todayK() ? T('Unmark today?', 'Hodiernum diem revocare?') : T('Unmark this day?', 'Hunc diem revocare?'),
+        T(
+          'This day will show as not prayed, and its prayers go back to the start: no gold, nothing lit.',
+          'Hic dies ut non oratus notabitur, et preces eius ab initio incipient: sine auro, nulla candela accensa.'
+        ),
+        T('Unmark', 'Revoca'),
         () => {
           unmarkDay(k);
-          toast('Day unmarked');
-        }
+          toast(T('Day unmarked', 'Dies revocatus'));
+        },
+        null,
+        T('Keep it', 'Serva')
       );
     };
 }

@@ -46,5 +46,5 @@ function drawStats() {
     box(num(st.longest), 'Longest streak') +
     box(`${a.sundays}/4`, 'Sundays prayed') +
     box(num(Object.values(state.reflections).filter(r => r && r.text).length), 'Reflections') +
-    box(num(advs), advs === 1 ? 'Advent prayed' : 'Advents prayed');
+    box(num(advs), advs === 1 ? 'Advent with prayer' : 'Advents with prayer'); // any day prayed; the Advents medals need 7 days in each, in a row
 }

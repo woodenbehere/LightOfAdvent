@@ -16,6 +16,8 @@ interface DayPrayed {
 
 interface Reflection {
   text: string;
+  /** when it was first saved (ISO time); missing on reflections from before v11 */
+  createdAt?: string;
   /** when it was last saved (ISO time) */
   updatedAt: string;
 }

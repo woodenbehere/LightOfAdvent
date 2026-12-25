@@ -23,7 +23,7 @@ The chapter [[achievements|Achievements]] shows all the medals and explains the 
 - **Family**: the first day prayed as a family, and the seventh.
 - **St. Andrew**: the first day the prayer reached 15.
 - **Latin**: the first day prayed in Latin.
-- **Reflections**: the first and the tenth, by when they were last saved.
+- **Reflections**: the first and the tenth, by when each was first written (`createdAt`). Reflections saved before version 11 have no `createdAt` and fall back to when they were last saved; editing them adds it, so their date then stays put.
 
 @@ earnedDates / // Advents in a row
 - **Advents in a row**: Advents with at least 7 days prayed ([[ADVENT_PRAYED_MIN]]), in consecutive years. The date is the seventh day of the Advent that completes the run.

@@ -17,7 +17,7 @@ Some phones also turn controller buttons into key presses (Enter, arrows) or cli
 **`typing()`** is true while a text box has the focus, so the buttons never act while you're writing an intention or reflection.
 
 @@ "function act("
-**`act(dir)`** finds what's on top in the middle of the screen. In the prayers sheet, it steps a prayer ([[padStep]]). On an achievement card, ✕ presses its button. Anywhere else, nothing happens. (`#achNewDone` and `#celebDone` are buttons in Rose Garden of Mary, where this code came from; they don't exist here.)
+**`act(dir)`** finds what's on top in the middle of the screen. In the prayers sheet, it steps a prayer ([[padStep]]). On an achievement card, ✕ presses its button. Anywhere else, nothing happens. Until version 11 it also looked for two buttons that exist only in Rose Garden of Mary, where this code came from; now it looks only for the achievement card's `#badgeOk`.
 
 @@ "function fire("
 **`fire(dir)`** notes the time of the press, acts, and takes the focus off a button that was pressed, so the next ✕ doesn't press it again by keyboard.

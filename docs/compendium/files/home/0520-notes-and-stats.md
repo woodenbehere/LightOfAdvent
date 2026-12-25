@@ -15,4 +15,4 @@ shots: 390-light-1-home
 The wording is deliberately gentle: a missed day is never counted against the person.
 
 @@ drawStats
-**`drawStats()`** fills the six numbers under "Advent 2026" (the Advent from [[focusAdvent]]): days prayed out of the days so far (highlighted), days in a row and the longest streak ([[streaks]]), Sundays prayed out of four, reflections written, and how many different Advents have at least one day prayed.
+**`drawStats()`** fills the six numbers under "Advent 2026" (the Advent from [[focusAdvent]]): days prayed out of the days so far (highlighted), days in a row and the longest streak ([[streaks]]), Sundays prayed out of four, reflections written, and **Advents with prayer**: how many different Advents have at least one day prayed. It was once labelled "Advents prayed", which suggested the **Two/Three/Five Advents** medals; those need at least 7 days in each Advent, in a row ([[ADVENT_PRAYED_MIN]]), so the plainer label avoids promising a medal.

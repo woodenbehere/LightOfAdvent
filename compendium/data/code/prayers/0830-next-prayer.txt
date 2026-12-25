@@ -14,7 +14,7 @@ function updateNext() {
       it = ROWS[key][i],
       N = rowLen(key);
     const of = N > 1 ? ` <span class="np-of">${i + 1} ${T('of', 'ex')} ${N}</span>` : '';
-    sl.innerHTML = `<div class="next-prayer" aria-live="polite"><span class="np-label">${T('Next', 'Proxime')} · ${esc(isAndrew(key) ? T('St. Andrew prayer', 'Oratio S. Andreae') : it.label)}${of}<span class="np-hint" aria-hidden="true">‹ ${T('swipe', 'trahe')} ›</span></span>${it.html}</div>`;
+    sl.innerHTML = `<div class="next-prayer" aria-live="polite"><span class="np-label">${T('Next', 'Sequitur')} · ${esc(isAndrew(key) ? T('St. Andrew prayer', 'Oratio S. Andreae') : it.label)}${of}<span class="np-hint" aria-hidden="true">‹ ${T('swipe', 'trahe')} ›</span></span>${it.html}</div>`;
   });
 }
 $('prayBody').addEventListener('click', e => {
@@ -34,7 +34,7 @@ function setBeads(row, nc) {
     c = rowCount(key),
     N = rowLen(key);
   if (pd.preview) {
-    toast(T('Advent hasn’t begun yet: this is a preview', 'Adventus nondum incepit'));
+    toast(T('Advent hasn’t begun yet: this is a preview', 'Adventus nondum coepit'));
     return;
   }
   if (k > todayK()) return;

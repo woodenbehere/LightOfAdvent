@@ -2,22 +2,52 @@
 // which candles burn on day k
 function wreathState(k) {
   const s = season(k),
-    t = todayK();
+    t = todayK(),
+    crec = s.ay && state.lit[`${s.ay}-c`];
   if (s.kind === 'advent') {
     const N = s.week,
       rec = state.lit[`${s.ay}-w${N}`],
       cur = !!(rec && dk(rec) <= k);
     const lit = [0, 1, 2, 3].map(i => i < N - 1 || (i === N - 1 && cur));
-    return { s, lit, christ: false, next: k === t && !cur ? N - 1 : -1, christNext: false };
+    // on Christmas Eve evening the Christ candle may be lit too (it glows once the fourth candle burns)
+    const christ = !!(crec && dk(crec) <= k),
+      eve = christEve(k);
+    return {
+      s,
+      lit,
+      christ,
+      next: k === t && !cur ? N - 1 : -1,
+      christNext: eve && cur && !christ,
+      litToday: !!(rec && dk(rec) === t),
+    };
   }
   if (s.kind === 'christmas') {
-    const rec = state.lit[`${s.ay}-c`];
-    const c = !!rec;
-    return { s, lit: [1, 1, 1, 1].map(Boolean), christ: c, next: -1, christNext: k === t && !c };
+    const c = !!crec;
+    return {
+      s,
+      lit: [1, 1, 1, 1].map(Boolean),
+      christ: c,
+      next: -1,
+      christNext: k === t && !c,
+      litToday: !!(crec && dk(crec) === t),
+    };
   }
   const all = !!s.tide;
-  return { s, lit: [all, all, all, all], christ: all, next: -1, christNext: false };
+  return { s, lit: [all, all, all, all], christ: all, next: -1, christNext: false, litToday: false };
 }
+// the Christ candle opens from 4 PM on December 24 (the vigil), for today only
+const CHRIST_EVE_HOUR = 16;
+function christEve(k) {
+  return k === todayK() && k.endsWith('-12-24') && new Date().getHours() >= CHRIST_EVE_HOUR;
+}
+// "Sunday", "yesterday": when an earlier day's candle was lit, for the message that it stays lit
+function litOn(iso) {
+  const d = fromDk(dk(iso)),
+    y = addDays(todayK(), -1) === dk(iso);
+  return y ? T('yesterday', 'heri') : lang === 'la' ? WD_LA[d.getDay()] : WD[d.getDay()];
+}
+const ORD_LA = ['prima', 'secunda', 'tertia', 'quarta'];
+const cap = x => x.charAt(0).toUpperCase() + x.slice(1);
 let lightingId = null,
   wreathN = 0;
 function wreathSvg(k) {
@@ -87,13 +117,18 @@ function wreathCaption(k) {
     const N = s.week;
     if (k !== t) return '';
     if (ws.next >= 0) return `Tap the ${CANDLE[ws.next]} to light it`;
-    return `${N === 1 ? 'One candle' : N === 2 ? 'Two candles' : N === 3 ? 'Three candles' : 'All four candles'} burning · tap the newest to take it back`;
+    if (ws.christNext) return 'Christmas Eve · tap the white Christ candle to light it';
+    const burning = `${N === 1 ? 'One candle' : N === 2 ? 'Two candles' : N === 3 ? 'Three candles' : 'All four candles'} burning`;
+    if (ws.christ) return 'All five candles burning · Christ is born';
+    return ws.litToday ? `${burning} · tap the newest to take it back` : burning;
   }
   if (s.kind === 'christmas')
     return k !== t
       ? ''
       : ws.christ
-        ? 'Christ is born. Tap the Christ candle to take it back'
+        ? ws.litToday
+          ? 'Christ is born. Tap the Christ candle to take it back'
+          : 'Christ is born. All five candles burning'
         : 'Tap the white Christ candle to light it';
   return s.tide ? 'The wreath burns through Christmastide' : 'The wreath rests until Advent';
 }
@@ -104,28 +139,58 @@ function onCandle(c, k) {
     return;
   }
   const s = season(k);
-  if (s.kind === 'advent') {
-    const N = s.week;
-    if (c === 'c') {
-      toast(T('The white Christ candle is lit at Christmas', 'Candela Christi in Nativitate accenditur'));
-      return;
-    }
-    const i = +c;
+  if (s.kind === 'advent' && c === 'c' && !christEve(k)) {
+    toast(
+      k.endsWith('-12-24')
+        ? T(
+            'The Christ candle can be lit from 4 PM on Christmas Eve',
+            'Candela Christi in Vigilia Nativitatis vespere accendi potest'
+          )
+        : T('The white Christ candle is lit at Christmas', 'Candela Christi in Nativitate accenditur')
+    );
+    return;
+  }
+  if (s.kind === 'advent' && c !== 'c') {
+    const N = s.week,
+      i = +c,
+      name = T(CANDLE[i], CANDLE_LA[i]);
     if (i < N - 1) {
-      toast(`The ${CANDLE[i]} has burned since the ${ORD[i]} Sunday`);
+      toast(
+        T(
+          `The ${CANDLE[i]} has burned since the ${ORD[i]} Sunday`,
+          `${cap(CANDLE_LA[i])} ardet a Dominica ${ORD_LA[i]}`
+        )
+      );
       return;
     }
     if (i > N - 1) {
-      toast(`The ${CANDLE[i]} is lit on the ${ORD[i]} Sunday, ${fmtShort(fromDk(sundayOf(s.ay, i + 1)))}`);
+      const when = fmtShort(fromDk(sundayOf(s.ay, i + 1)));
+      toast(
+        T(
+          `The ${CANDLE[i]} is lit on the ${ORD[i]} Sunday, ${when}`,
+          `${cap(CANDLE_LA[i])} Dominica ${ORD_LA[i]} accenditur, ${when}`
+        )
+      );
       return;
     }
-    const key = `${s.ay}-w${N}`;
-    if (state.lit[key] && dk(state.lit[key]) <= k) {
+    const key = `${s.ay}-w${N}`,
+      rec = state.lit[key];
+    if (rec && dk(rec) <= k) {
+      // only a candle lit today can be taken back: one lit on an earlier day stays, or earlier days would go dark
+      if (dk(rec) !== t) {
+        toast(
+          T(
+            `The ${name} was lit ${litOn(rec) === 'yesterday' ? 'yesterday' : 'on ' + litOn(rec)} and stays lit this week`,
+            `${cap(name)} ${litOn(rec)} accensa est et hac hebdomada ardet`
+          )
+        );
+        return;
+      }
       delete state.lit[key];
       lightingId = null;
       save();
       redrawWreaths();
-      toast(`The ${CANDLE[i]} is taken back`);
+      toast(T(`The ${name} is taken back`, `${cap(name)} exstincta est`));
       evalBadges(false);
       return;
     }
@@ -134,21 +199,40 @@ function onCandle(c, k) {
     save();
     redrawWreaths();
     lightingId = null;
-    toast(`The ${CANDLE[i]} is lit. Come, Lord Jesus.`);
+    toast(T(`The ${name} is lit. Come, Lord Jesus.`, `${cap(name)} accensa est. Veni, Domine Iesu.`));
     evalBadges(true);
     return;
   }
-  if (s.kind === 'christmas') {
+  if (s.kind === 'christmas' || s.kind === 'advent') {
     if (c !== 'c') {
-      toast('All four candles burn at Christmas. Light the Christ candle in the middle.');
+      toast(
+        T(
+          'All four candles burn at Christmas. Light the Christ candle in the middle.',
+          'In Nativitate quattuor candelae ardent. Accende candelam Christi in medio.'
+        )
+      );
       return;
     }
-    const key = `${s.ay}-c`;
-    if (state.lit[key]) {
+    if (s.kind === 'advent' && !wreathState(k).lit[3]) {
+      toast(T('Light the last violet candle first', 'Prius accende ultimam candelam violaceam'));
+      return;
+    }
+    const key = `${s.ay}-c`,
+      rec = state.lit[key];
+    if (rec) {
+      if (dk(rec) !== t) {
+        toast(
+          T(
+            'The Christ candle was lit on Christmas Eve and stays lit',
+            'Candela Christi in Vigilia accensa est et ardet'
+          )
+        );
+        return;
+      }
       delete state.lit[key];
       save();
       redrawWreaths();
-      toast('The Christ candle is taken back');
+      toast(T('The Christ candle is taken back', 'Candela Christi exstincta est'));
       evalBadges(false);
       return;
     }
@@ -157,14 +241,20 @@ function onCandle(c, k) {
     save();
     redrawWreaths();
     lightingId = null;
-    toast('Christ is born! Glory to God in the highest.');
+    toast(T('Christ is born! Glory to God in the highest.', 'Christus natus est! Gloria in excelsis Deo.'));
     evalBadges(true);
     return;
   }
   toast(
     s.tide
-      ? 'Merry Christmas. The wreath rests after Christmastide until Advent.'
-      : `The wreath rests until Advent begins on ${fmtLong(fromDk(s.next))}`
+      ? T(
+          'Merry Christmas. The wreath rests after Christmastide until Advent.',
+          'Corona post tempus Nativitatis usque ad Adventum quiescit.'
+        )
+      : T(
+          `The wreath rests until Advent begins on ${fmtLong(fromDk(s.next))}`,
+          `Corona quiescit usque ad Adventum, qui incipit ${fmtLong(fromDk(s.next))}`
+        )
   );
 }
 function redrawWreaths() {

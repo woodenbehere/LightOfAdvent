@@ -7,7 +7,7 @@ shots: 390-light-1-home, 390-light-5-calendar-day
 
 ## This Advent's numbers
 
-[[drawStats]] shows six: days prayed (out of the days so far), days in a row, the longest streak, Sundays prayed out of four, reflections, and Advents prayed.
+[[drawStats]] shows six: days prayed (out of the days so far), days in a row, the longest streak, Sundays prayed out of four, reflections, and Advents with prayer (any Advent with a day prayed; the Advents medals ask more, 7 days in each, in a row).
 
 **Days in a row** ([[streaks]]) count back from today, or from yesterday if today isn't prayed yet, so a streak isn't broken until a whole day passes. The **longest** walks every day ever prayed.
 

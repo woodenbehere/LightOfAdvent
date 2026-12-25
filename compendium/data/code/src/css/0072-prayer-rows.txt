@@ -27,6 +27,16 @@
 .hm-row:not(.many) .hm-rose {
   flex: 0 0 40px;
 }
+/* the St. Andrew row's 15 crosses: on a phone, two lines of 8 and 7 so each stays about 36 px or more to tap */
+@media (max-width: 640px) {
+  .hm-row.many {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .hm-row.many .hm-rose {
+    flex: 0 0 calc((100% - 14px) / 8);
+  }
+}
 .hm-rose svg {
   display: block;
   width: 100%;

@@ -1,6 +1,4 @@
 /* Settings, storage keys and the saved data */
-/* ===================== end of editable section ===================== */
-
 const APP_VERSION = '@@VERSION@@';
 const REQUIRE_PIN = true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY = 'lightofadvent-data',

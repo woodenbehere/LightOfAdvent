@@ -15,7 +15,7 @@ The settings the prayers sheet remembers between visits, and the two small funct
 **`family`** is Family mode: `true` puts Leader, All or Reader before each line.
 
 @@ T
-**`T(en, la)`** picks the English or the Latin of a piece of the sheet's own wording ("Next" / "Proxime"), so each phrase is written once with both languages side by side.
+**`T(en, la)`** picks the English or the Latin of a piece of the sheet's own wording ("Next" / "Sequitur"), so each phrase is written once with both languages side by side.
 
 @@ bible
 **`bible`** is `dr` (Douay-Rheims) or `web` (World English Bible), from the DR | WEB switch.

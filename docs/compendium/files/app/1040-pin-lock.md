@@ -33,7 +33,7 @@ The lock screen's state: what it's asking for (`enter`, `create`, `confirm`, `ch
 **`bad(msg)`** shakes the dots, clears them and shows the message. Restarting the shake animation needs the class taken off and the element measured (`void d.offsetWidth`) before putting it back.
 
 @@ clearAll
-**`clearAll()`** empties the history: a blank state, no gold, everything redrawn. Today's icon progress is not cleared (see [Optimizations & corrections](#/issues)).
+**`clearAll()`** empties the history: a blank state, no gold, no icons said today (`hmState`, saved at once so it stays empty after a reload), everything redrawn.
 
 @@ submitPin
 **`submitPin()`** acts on four digits, depending on the mode:
@@ -67,7 +67,7 @@ The padlock in the header locks the app at once (or, with no PIN yet in the blan
 **Change PIN** (or **Set a PIN**).
 
 @@ "$('forgotBtn').onclick = () => {"
-**Forgot PIN?** explains that a PIN can't be recovered, and offers **Erase and start over**: the PIN and the history are removed and a new PIN is created. A backup can then be restored.
+**Forgot PIN?** explains that a PIN can't be recovered, and offers **Erase and start over**: the PIN, the history, the gold sections and today's icon progress are removed and a new PIN is created. A backup can then be restored.
 
 @@ resetFoot
 **`resetFoot()`** puts the **Forgot PIN?** link back after **Keep trying**, and **`bindForgot`** re-attaches its action to the new link.

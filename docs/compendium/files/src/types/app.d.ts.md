@@ -11,7 +11,7 @@ The storage keys, for reference.
 **One day prayed**: when, how (`app` from the Amen button, `mark` from a booklet), the language and whether it was prayed as a family.
 
 @@ "interface Reflection"
-A reflection's text and when it was last saved.
+A reflection's text, when it was first written (`createdAt`, which dates the reflection medals; missing on reflections from before version 11) and when it was last saved.
 
 @@ "interface JournalEntry"
 An intentions journal entry: its id, text, when it was added and when it was last brought to the wreath.
